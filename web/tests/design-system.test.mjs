@@ -212,11 +212,10 @@ test('基础组件是原生控件，不再套 naive-ui', () => {
   assert.doesNotMatch(baseComponents.BaseButton, /:style="buttonStyle"/)
 })
 
-test('P0 页面接入游戏化基元', () => {
-  // 登录页：场景插画 + 吉祥物 + 手账卡片。
-  assert.match(login, /<GameIllustration class="login-scene" name="scene-farm"/)
-  assert.match(login, /<GameIllustration class="login-mascot" name="mascot-happy"/)
-  assert.match(login, /border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
+test('P0 页面接入玻璃基元', () => {
+  // 登录页：去掉场景与吉祥物插画，只留玻璃卡片。
+  assert.doesNotMatch(login, /GameIllustration/)
+  assert.match(login, /border: 1px solid var\(--glass-border\)/)
   // 设置页：目录选中项是玻璃胶囊。
   assert.match(settings, /\.settings-category\[aria-pressed='true'\] \{[\s\S]{0,240}background: var\(--glass-fill-strong\)/)
   // 好友页：筛选卡选中态是玻璃胶囊。

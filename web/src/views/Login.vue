@@ -4,7 +4,6 @@ import api, { getApiErrorMessage } from '@/api'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BrandMark from '@/components/ui/BrandMark.vue'
-import GameIllustration from '@/components/ui/GameIllustration.vue'
 import { useUserStore } from '@/stores/user'
 
 declare const __APP_VERSION_LABEL__: string
@@ -138,9 +137,7 @@ onMounted(() => {
 
 <template>
   <main class="login-container">
-    <GameIllustration class="login-scene" name="scene-farm" />
     <section class="login-card">
-      <GameIllustration class="login-mascot" name="mascot-happy" />
       <header class="logo-area">
         <span class="logo-icon">
           <BrandMark :size="34" />
@@ -238,36 +235,17 @@ onMounted(() => {
   background: var(--app-bg);
 }
 
-.login-scene {
-  position: absolute;
-  inset: auto 0 0;
-  width: 100%;
-  height: 44%;
-  opacity: 0.9;
-  pointer-events: none;
-}
-
-.login-scene :deep(svg) {
-  width: 100%;
-  height: 100% !important;
-}
-
 .login-card {
   position: relative;
   z-index: 1;
   width: min(430px, 100%);
   padding: 30px;
-  border: var(--game-stroke-width) solid var(--game-stroke);
+  border: 1px solid var(--glass-border);
   border-radius: var(--ui-radius-card);
-  background: var(--mat-paper);
-  box-shadow: var(--surface-shadow), var(--game-press-shadow);
-}
-
-.login-mascot {
-  position: absolute;
-  top: -38px;
-  right: 16px;
-  width: 76px;
+  background: var(--surface-1);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .logo-area {
@@ -421,12 +399,6 @@ onMounted(() => {
 
   .login-card {
     padding: 24px 20px;
-  }
-
-  .login-mascot {
-    top: -30px;
-    right: 10px;
-    width: 60px;
   }
 
   .logo-title {

@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 67,
-  "patch": 25,
-  "build": 509,
-  "version": "3.67.25",
-  "updatedAt": "2026-12-19T19:41:30.179Z",
+  "patch": 26,
+  "build": 510,
+  "version": "3.67.26",
+  "updatedAt": "2026-12-19T19:45:34.940Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.67.26",
+      "build": 510,
+      "date": "2026-12-20",
+      "summary": "前端重设计：登录页与奶茶工作台迁到液态玻璃",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.67.25",
       "build": 509,
