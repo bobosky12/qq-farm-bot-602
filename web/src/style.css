@@ -1203,8 +1203,6 @@ select:focus-visible {
 }
 
 .dark .dark\:bg-gray-600 {
-  background-color: var(--ui-surface-soft) !important;
-
   background-color: color-mix(in srgb, var(--ui-surface-soft) 70%, #ffffff 8%) !important;
 }
 

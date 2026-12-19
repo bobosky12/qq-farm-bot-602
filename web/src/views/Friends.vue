@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { FriendInteractionItemDto, FriendInteractionResultDto, WatchlistFriend } from '@/stores/friend'
 import { useIntervalFn } from '@vueuse/core'
-import { NButtonGroup } from 'naive-ui/es/button-group'
 import { NCard } from 'naive-ui/es/card'
 import { NDropdown } from 'naive-ui/es/dropdown'
 import { NModal } from 'naive-ui/es/modal'
@@ -1560,11 +1559,11 @@ async function handleBatchAddKnownFriendGids() {
 
       <div v-else-if="activeTab === 'visitors'" class="space-y-4">
         <div class="flex flex-wrap items-center gap-2">
-          <NButtonGroup size="small">
+          <div class="flex flex-wrap" role="group">
             <BaseButton v-for="item in interactFilters" :key="item.key" :variant="interactFilter === item.key ? 'primary' : 'secondary'" @click="interactFilter = item.key">
               {{ item.label }}
             </BaseButton>
-          </NButtonGroup>
+          </div>
           <BaseButton
             variant="primary"
             size="sm"

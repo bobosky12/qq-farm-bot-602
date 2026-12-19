@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 67,
-  "patch": 20,
-  "build": 505,
-  "version": "3.67.20",
-  "updatedAt": "2026-12-19T17:10:45.970Z",
+  "patch": 21,
+  "build": 506,
+  "version": "3.67.21",
+  "updatedAt": "2026-12-19T17:22:38.419Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.67.21",
+      "build": 506,
+      "date": "2026-12-20",
+      "summary": "前端重设计收口：移除冗余 NButtonGroup 与重复样式声明",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.67.20",
       "build": 505,
