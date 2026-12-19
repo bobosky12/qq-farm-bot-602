@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 67,
-  "patch": 8,
-  "build": 392,
-  "version": "3.67.8",
-  "updatedAt": "2026-12-18T22:22:43.367Z",
+  "patch": 9,
+  "build": 393,
+  "version": "3.67.9",
+  "updatedAt": "2026-12-19T11:24:02.527Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.67.9",
+      "build": 393,
+      "date": "2026-12-19",
+      "summary": "同步上游 li/main（486791d2 → 6579e53b，13 提交）并保留本地改动",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.67.8",
       "build": 392,
