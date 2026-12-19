@@ -1,14 +1,5 @@
-<script lang="ts">
-import type { Ref } from 'vue'
-
-export interface BaseRadioContext {
-  model: Ref<string | number | undefined>
-  name: Ref<string | undefined>
-  disabled: Ref<boolean | undefined>
-}
-</script>
-
 <script setup lang="ts">
+import type { BaseRadioContext } from '@/components/ui/group-context'
 import { provide, toRef } from 'vue'
 
 const props = defineProps<{ name?: string, disabled?: boolean }>()

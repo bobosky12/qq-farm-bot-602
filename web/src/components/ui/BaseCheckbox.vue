@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends string | number = string | number">
-import type { BaseCheckboxGroupContext } from '@/components/ui/BaseCheckboxGroup.vue'
+import type { BaseCheckboxGroupContext } from '@/components/ui/group-context'
 import { computed, inject } from 'vue'
 
 /**

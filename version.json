@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 67,
-  "patch": 19,
-  "build": 503,
-  "version": "3.67.19",
-  "updatedAt": "2026-12-19T17:04:03.880Z",
+  "patch": 20,
+  "build": 505,
+  "version": "3.67.20",
+  "updatedAt": "2026-12-19T17:10:45.970Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.67.20",
+      "build": 505,
+      "date": "2026-12-20",
+      "summary": "前端重设计补齐三：页头铺满、确认统一、牧场盘面与仓库 lint 收口",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.67.19",
       "build": 503,

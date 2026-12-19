@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { BaseRadioContext } from '@/components/ui/BaseRadioGroup.vue'
+import type { BaseRadioContext } from '@/components/ui/group-context'
 import { computed, inject } from 'vue'
 
 const props = defineProps<{ value: string | number, disabled?: boolean }>()

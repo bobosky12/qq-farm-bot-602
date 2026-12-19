@@ -1,13 +1,5 @@
-<script lang="ts">
-import type { Ref } from 'vue'
-
-export interface BaseCheckboxGroupContext<T extends string | number = string | number> {
-  model: Ref<T[] | undefined>
-  toggle: (value: T, checked: boolean) => void
-}
-</script>
-
 <script setup lang="ts" generic="T extends string | number = string | number">
+import type { BaseCheckboxGroupContext } from '@/components/ui/group-context'
 import { provide } from 'vue'
 
 /**

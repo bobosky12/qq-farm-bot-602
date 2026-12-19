@@ -17,6 +17,7 @@ import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseSelect from '@/components/ui/BaseSelect.vue'
 import BaseSwitch from '@/components/ui/BaseSwitch.vue'
+import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
 import { useAccountStore } from '@/stores/account'
 import { normalizeOfflineConfig, useSettingStore } from '@/stores/setting'
 import { useUserStore } from '@/stores/user'
@@ -840,6 +841,7 @@ async function handleResetSystemConfig() {
 
 <template>
   <div class="settings-page page-stack">
+    <FarmPageHeader title="设置" description="账号、策略、自动化与通知。" icon="i-carbon-settings" />
     <div class="settings-workspace">
       <aside class="settings-navigation">
         <div class="settings-navigation-label">

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { CloseFriendDto, CloseFriendRelationOptionDto } from '@/stores/close-friend'
 import { NModal } from 'naive-ui/es/modal'
-import { NPopconfirm } from 'naive-ui/es/popconfirm'
 import { storeToRefs } from 'pinia'
 import { computed, onMounted, ref, watch } from 'vue'
 import ConfirmModal from '@/components/ConfirmModal.vue'
@@ -344,6 +343,22 @@ async function confirmDissolve() {
   dissolveTarget.value = null
 }
 
+const rejectTarget = ref<{ gid: string, name: string } | null>(null)
+
+function askReject(gid: string, name: string) {
+  if (busyGid.value)
+    return
+  rejectTarget.value = { gid, name }
+}
+
+async function confirmReject() {
+  const target = rejectTarget.value
+  if (!target)
+    return
+  await rejectFriend(target.gid)
+  rejectTarget.value = null
+}
+
 function dissolveFriend(gid: string) {
   return runAction(gid, () => closeFriendStore.dissolve(gid), '已解除密友关系')
 }
@@ -553,14 +568,9 @@ onMounted(() => {
               <BaseButton variant="secondary" size="sm" :loading="busyGid === app.gid" :disabled="!!busyGid" @click="acceptFriend(app.gid)">
                 接受
               </BaseButton>
-              <NPopconfirm @positive-click="rejectFriend(app.gid)">
-                <template #trigger>
-                  <BaseButton variant="ghost" size="sm" :disabled="!!busyGid">
-                    拒绝
-                  </BaseButton>
-                </template>
-                拒绝 {{ app.name || `GID:${app.gid}` }} 的密友申请？
-              </NPopconfirm>
+              <BaseButton variant="ghost" size="sm" :disabled="!!busyGid" @click="askReject(app.gid, app.name || '')">
+                拒绝
+              </BaseButton>
             </div>
           </li>
         </ul>
@@ -756,6 +766,17 @@ onMounted(() => {
         :message="`确定要解除与 ${dissolveTarget?.name || `GID:${dissolveTarget?.gid}`} 的密友关系吗？\n解除后亲密度与互助记录会一并失效，需要重新申请并对方同意才能恢复。`"
         @confirm="confirmDissolve"
         @cancel="dissolveTarget = null"
+      />
+
+      <ConfirmModal
+        :show="!!rejectTarget"
+        title="拒绝密友申请"
+        type="danger"
+        confirm-text="拒绝"
+        :loading="!!rejectTarget && busyGid === rejectTarget.gid"
+        :message="`拒绝 ${rejectTarget?.name || `GID:${rejectTarget?.gid}`} 的密友申请？`"
+        @confirm="confirmReject"
+        @cancel="rejectTarget = null"
       />
     </template>
   </div>

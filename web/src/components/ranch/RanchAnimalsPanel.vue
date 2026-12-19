@@ -294,6 +294,15 @@ function target(animal: any) {
   font-weight: var(--fw-650);
 }
 
+/* 牧场栏舍：草地底 + 墨线外框，和农场土地格同一套手账语言。 */
+.ranch-pen {
+  padding: 14px;
+  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: var(--ui-radius-card);
+  background: color-mix(in srgb, var(--scene-grass) 22%, var(--surface-1));
+  box-shadow: var(--game-press-shadow-sm);
+}
+
 .ranch-pen + .ranch-pen {
   margin-top: 18px;
 }

@@ -22,6 +22,7 @@ import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseTextarea from '@/components/ui/BaseTextarea.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
+import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
 import { useAccountStore } from '@/stores/account'
 import { useFriendStore } from '@/stores/friend'
 import { useStatusStore } from '@/stores/status'
@@ -1053,6 +1054,7 @@ async function handleBatchAddKnownFriendGids() {
 
 <template>
   <div class="page-stack friends-page">
+    <FarmPageHeader title="好友" description="好友、黑名单、访客与密友，都在这里。" icon="i-carbon-user-multiple" art="scene-farm" />
     <PageTabs :value="activeTab" @update:value="setActiveTab">
       <NTab v-for="tab in TABS" :key="tab.key" :name="tab.key">
         <span class="inline-flex items-center gap-2">
