@@ -206,8 +206,8 @@ async function logout() {
   min-height: 70px;
   padding: 6px 24px;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--surface-border);
-  background: var(--surface-1);
+  border-bottom: var(--game-stroke-width) solid var(--game-stroke);
+  background: var(--mat-paper);
   position: relative;
   z-index: 30;
 }
@@ -225,7 +225,8 @@ async function logout() {
   height: 30px;
   flex: none;
   place-items: center;
-  border-radius: 9px;
+  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: 10px;
   color: var(--theme-primary);
   background: color-mix(in srgb, var(--theme-primary) 9%, transparent);
   font-size: 18px;
@@ -271,7 +272,7 @@ async function logout() {
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 20px 24px 24px;
+  padding: var(--page-pad-y) var(--page-pad-x) calc(var(--page-pad-y) + 8px);
   scroll-padding-top: 16px;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
@@ -315,7 +316,7 @@ async function logout() {
 }
 @media (min-width: 1800px) {
   .farm-page-content {
-    padding-inline: max(24px, calc((100vw - 1850px) / 2));
+    padding-inline: max(var(--page-pad-x), calc((100vw - 1850px) / 2));
   }
 }
 @media (max-width: 1023px) {
@@ -339,7 +340,8 @@ async function logout() {
     flex: none;
     gap: 2px;
     padding: 3px;
-    border-radius: 12px;
+    border: var(--game-stroke-width) solid var(--game-stroke);
+    border-radius: var(--ui-radius-control);
     background: var(--surface-3);
   }
   .mob-scene-option {
@@ -347,8 +349,8 @@ async function logout() {
     align-items: center;
     gap: 5px;
     padding: 7px 13px;
-    border: none;
-    border-radius: 9px;
+    border: var(--game-stroke-width) solid transparent;
+    border-radius: 10px;
     background: transparent;
     color: var(--ui-muted);
     font-size: 13px;
@@ -361,8 +363,9 @@ async function logout() {
   }
   .mob-scene-option.is-active {
     background: var(--theme-gradient);
-    color: #fff;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--theme-primary) 35%, transparent);
+    border-color: var(--game-stroke);
+    color: var(--theme-on-primary);
+    box-shadow: var(--game-press-shadow-sm);
   }
   .mob-account {
     min-width: 0;
@@ -388,7 +391,7 @@ async function logout() {
     font-size: 13px;
   }
   .farm-page-content {
-    padding: 12px 12px 18px;
+    padding: 16px 16px 22px;
   }
   /* evolution 底部导航：贴底、细边框、当前项用主题淡色。 */
   .farm-mobile-nav {
@@ -398,9 +401,9 @@ async function logout() {
     gap: 2px;
     margin: 0;
     padding: 5px 10px calc(5px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--surface-border);
+    border-top: var(--game-stroke-width) solid var(--game-stroke);
     border-radius: 0;
-    background: var(--surface-1);
+    background: var(--mat-paper);
     box-shadow: none;
   }
   .farm-mobile-nav a {
@@ -425,8 +428,9 @@ async function logout() {
     font-size: 22px;
   }
   .farm-mobile-nav .is-active {
-    color: var(--theme-primary);
-    background: color-mix(in srgb, var(--theme-primary) 9%, transparent);
+    color: var(--theme-on-primary);
+    background: var(--theme-gradient);
+    box-shadow: var(--game-press-shadow-sm);
     font-weight: 650;
   }
 }
@@ -447,7 +451,7 @@ async function logout() {
     font-size: 13px;
   }
   .farm-page-content {
-    padding: 14px 12px 20px;
+    padding: 16px 14px 22px;
   }
 }
 </style>

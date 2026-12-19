@@ -1,14 +1,19 @@
 <script setup lang="ts">
+import GameIllustration from '@/components/ui/GameIllustration.vue'
+
 defineProps<{
   title: string
   description?: string
   icon?: string
   scene?: boolean
+  /** 页头插画（assets/illustrations 下的场景名）；给了就渲染成带插画的牌匾。 */
+  art?: string
 }>()
 </script>
 
 <template>
-  <header class="farm-page-header" :class="{ 'farm-page-header--scene': scene }">
+  <header class="farm-page-header" :class="{ 'farm-page-header--scene': scene, 'has-art': !!art }">
+    <GameIllustration v-if="art" class="farm-page-header-art" :name="art" />
     <div class="farm-page-header-copy">
       <span v-if="icon" class="farm-page-header-icon" aria-hidden="true"><span :class="icon" /></span>
       <div class="min-w-0">
@@ -112,6 +117,38 @@ defineProps<{
 .farm-page-header--scene p {
   color: var(--muted-text);
 }
+
+/* 带插画的牌匾页头：纸面 + 墨线 + 右侧场景插画带 */
+.farm-page-header.has-art {
+  position: relative;
+  overflow: hidden;
+  min-height: 104px;
+  margin-bottom: 8px;
+  padding: 18px 22px;
+  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: var(--ui-radius-card);
+  background: var(--mat-paper);
+  box-shadow: var(--game-press-shadow-sm);
+  isolation: isolate;
+}
+.farm-page-header-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 46%;
+  height: 100%;
+  opacity: 0.92;
+}
+.farm-page-header-art :deep(svg) {
+  width: 100%;
+  height: 100% !important;
+}
+.farm-page-header.has-art .farm-page-header-copy {
+  max-width: 58%;
+}
+.farm-page-header.has-art h1 {
+  font-family: var(--font-display);
+}
 @media (max-width: 639px) {
   .farm-page-header--scene {
     min-height: 80px;
@@ -120,6 +157,13 @@ defineProps<{
   }
   .farm-page-header--scene .farm-page-header-actions {
     width: 100%;
+  }
+  .farm-page-header-art {
+    width: 62%;
+    opacity: 0.5;
+  }
+  .farm-page-header.has-art .farm-page-header-copy {
+    max-width: 100%;
   }
 }
 </style>

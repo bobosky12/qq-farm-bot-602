@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 67,
-  "patch": 11,
-  "build": 396,
-  "version": "3.67.11",
-  "updatedAt": "2026-12-19T12:38:29.687Z",
+  "patch": 12,
+  "build": 397,
+  "version": "3.67.12",
+  "updatedAt": "2026-12-19T12:44:34.271Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.67.12",
+      "build": 397,
+      "date": "2026-12-19",
+      "summary": "前端重设计 Phase 2：外壳与模板（插画页头、墨线外壳、药丸页签）",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.67.11",
       "build": 396,

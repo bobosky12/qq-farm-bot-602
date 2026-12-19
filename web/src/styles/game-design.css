@@ -193,6 +193,17 @@
   height: auto;
 }
 
+/* 页签：药丸 + 选中态墨线与按压阴影（Naive 的页签样式是运行时注入的，必须 !important） */
+.page-tabs .n-tabs-tab {
+  border: var(--game-stroke-width) solid transparent !important;
+}
+
+.page-tabs .n-tabs-tab--active,
+.page-tabs .n-tabs-tab--active:hover {
+  border-color: var(--game-stroke) !important;
+  box-shadow: var(--game-press-shadow-sm);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .game-btn {
     transition: none;

@@ -21,6 +21,8 @@ const sidebar = read('src/components/Sidebar.vue')
 const toast = read('src/components/ToastContainer.vue')
 const illustration = read('src/components/ui/GameIllustration.vue')
 const emptyState = read('src/components/ui/EmptyState.vue')
+const header = read('src/components/ui/FarmPageHeader.vue')
+const layout = read('src/layouts/DefaultLayout.vue')
 const baseComponents = {
   BaseButton: read('src/components/ui/BaseButton.vue'),
   BaseInput: read('src/components/ui/BaseInput.vue'),
@@ -110,8 +112,26 @@ test('插画只用 CSS 变量着色，且不带 id', () => {
 test('页签统一成药丸：选中态用主题色填充', () => {
   assert.match(design, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,160}color: var\(--theme-on-primary\) !important/)
   assert.match(design, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,160}background: var\(--theme-primary\) !important/)
+  assert.match(game, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,160}border-color: var\(--game-stroke\) !important/)
   assert.match(personal, /\.personal-tab\.is-active \{[\s\S]{0,200}background: var\(--theme-primary\)/)
+  assert.match(personal, /\.personal-tab\.is-active \{[\s\S]{0,240}border-color: var\(--game-stroke\)/)
   assert.match(pet, /\.farm-page-tabs > button\[aria-pressed='true'\] \{[\s\S]{0,200}background: var\(--theme-primary\)/)
+  assert.match(pet, /\.farm-page-tabs > button\[aria-pressed='true'\] \{[\s\S]{0,240}border-color: var\(--game-stroke\)/)
+})
+
+test('外壳与页头走游戏化令牌', () => {
+  // 侧栏：墨线分隔，选中项是主题渐变 + 墨线 + 按压。
+  assert.match(sidebar, /border-right: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
+  assert.match(sidebar, /\.farm-nav-item\.is-active \{[\s\S]{0,240}background: var\(--theme-gradient\)/)
+  assert.match(sidebar, /\.farm-nav-item\.is-active \{[\s\S]{0,240}color: var\(--theme-on-primary\)/)
+  // 顶栏与页面容器。
+  assert.match(layout, /border-bottom: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
+  assert.match(layout, /padding: var\(--page-pad-y\) var\(--page-pad-x\)/)
+  // 页头插画牌匾。
+  assert.match(header, /<GameIllustration v-if="art"/)
+  assert.match(header, /\.farm-page-header\.has-art \{[\s\S]{0,240}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
+  assert.match(personal, /art="scene-farm"/)
+  assert.match(pet, /art="scene-ranch"/)
 })
 
 test('基础组件是原生控件，不再套 naive-ui', () => {

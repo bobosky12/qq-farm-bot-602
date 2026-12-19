@@ -307,7 +307,7 @@ onMounted(load)
 
 <template>
   <section class="pet-page flex flex-col gap-3 lg:h-full lg:min-h-0 lg:flex-1 lg:overflow-hidden">
-    <FarmPageHeader scene title="宠物小屋" description="照顾守护伙伴，备好每一天的补给。" icon="i-fas-paw">
+    <FarmPageHeader scene title="宠物小屋" description="照顾守护伙伴，备好每一天的补给。" icon="i-fas-paw" art="scene-ranch">
       <BaseButton variant="primary" size="sm" :loading="pageRefreshing" :disabled="pageRefreshDisabled" aria-label="刷新宠物数据" @click="refreshCurrentPage">
         <span v-if="!pageRefreshing" class="i-carbon-renew mr-1" />刷新
       </BaseButton>
@@ -703,7 +703,7 @@ onMounted(load)
   flex-shrink: 0;
   min-height: 40px;
   padding: 8px 16px;
-  border: 1px solid transparent;
+  border: var(--game-stroke-width) solid transparent;
   border-radius: var(--ui-radius-control);
   background: transparent;
   box-shadow: none;
@@ -721,7 +721,9 @@ onMounted(load)
 
 .farm-page-tabs > button[aria-pressed='true'] {
   color: var(--theme-on-primary);
+  border-color: var(--game-stroke);
   background: var(--theme-primary);
+  box-shadow: var(--game-press-shadow-sm);
   font-weight: 600;
 }
 

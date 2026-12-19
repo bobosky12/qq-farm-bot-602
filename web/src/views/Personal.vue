@@ -37,7 +37,7 @@ watch(currentTab, (tab) => {
 
 <template>
   <div class="personal-page">
-    <FarmPageHeader title="我的农场" description="照看作物，整理背包，收下每一份成长。" icon="i-carbon-sprout" />
+    <FarmPageHeader title="我的农场" description="照看作物，整理背包，收下每一份成长。" icon="i-carbon-sprout" art="scene-farm" />
     <PersonalResourceStrip />
     <div class="personal-tabs" role="tablist" aria-label="个人板块">
       <button
@@ -80,7 +80,7 @@ watch(currentTab, (tab) => {
   align-items: center;
   min-height: 40px;
   padding: 8px 16px;
-  border: 1px solid transparent;
+  border: var(--game-stroke-width) solid transparent;
   border-radius: var(--ui-radius-control);
   background: transparent;
   font-size: 13px;
@@ -96,7 +96,9 @@ watch(currentTab, (tab) => {
 }
 .personal-tab.is-active {
   color: var(--theme-on-primary);
+  border-color: var(--game-stroke);
   background: var(--theme-primary);
+  box-shadow: var(--game-press-shadow-sm);
   font-weight: 600;
 }
 .personal-content {
