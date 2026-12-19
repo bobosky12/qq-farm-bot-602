@@ -5,7 +5,7 @@ import { storeToRefs } from 'pinia'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api'
-import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 import { isMenuActive, menuLink, visibleMenuRoutes } from '@/router/menu'
 import { isRanchMenuActive, ranchMenu } from '@/router/ranch-menu'
 import { useAccountStore } from '@/stores/account'
@@ -299,7 +299,7 @@ watch(
       </div>
       <div class="mt-3 flex items-center justify-between gap-1">
         <span class="text-[11px] text-[var(--muted-text)] tabular-nums">{{ formattedTime }}</span>
-        <ThemeSwitcher />
+        <ThemeToggle />
       </div>
       <div class="mt-2 flex items-center justify-between text-[11px] text-[var(--muted-text)]">
         <span>{{ versionLabel }}</span>
@@ -316,9 +316,9 @@ watch(
   z-index: 50;
   display: flex;
   flex-direction: column;
-  width: min(300px, 88vw);
+  width: min(272px, 90vw);
   height: 100dvh;
-  padding: 18px 14px 14px;
+  padding: 12px;
   border-right: 1px solid var(--surface-border);
   background: var(--farm-sidebar);
   transform: translateX(-100%);
@@ -332,21 +332,20 @@ watch(
   align-items: center;
   gap: 10px;
   min-width: 0;
-  padding: 2px 4px 10px;
+  padding: 4px 4px 12px;
 }
 .farm-brand-logo {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   flex: none;
   overflow: hidden;
-  border-radius: 999px;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
-  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  background: var(--theme-gradient);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--theme-primary) 24%, transparent);
 }
 .farm-brand-logo img {
   width: 100%;
   height: 100%;
-  transform: scale(1.25);
   object-fit: cover;
 }
 .farm-brand-title {
@@ -360,9 +359,9 @@ watch(
 .farm-brand-caption {
   margin-top: 2px;
   color: var(--muted-text);
-  font-size: 11px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  letter-spacing: 0;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  opacity: 0.65;
   /* 场景英文副标题必须单行：QQ RANCH ASSISTANT 比 FARM 长，
      换行会把品牌区撑高，导致农场/牧场左上角高度不一致。 */
   white-space: nowrap;
@@ -377,10 +376,10 @@ watch(
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
-  margin: 0 4px 10px;
+  margin: 0 4px 12px;
   padding: 4px;
   border-radius: 12px;
-  background: var(--surface-2);
+  background: var(--surface-3);
 }
 .farm-scene-option {
   display: inline-flex;
@@ -415,12 +414,12 @@ watch(
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-height: 40px;
   margin-bottom: 2px;
-  padding: 6px 8px;
+  padding: 4px 8px;
   border-radius: 12px;
-  color: var(--theme-text);
+  color: var(--muted-text);
   font-size: 14px;
   font-weight: 500;
   opacity: 1;
@@ -430,15 +429,16 @@ watch(
 }
 .farm-nav-item:hover {
   background: var(--surface-2);
+  color: var(--theme-text);
 }
 .farm-nav-icon {
   display: inline-grid;
   /* 尺寸跟随文字字号：容器 1.55em ≈ 文字行高，图标 1em 与文字同高，避免图标比文字显大。 */
-  width: 1.55em;
-  height: 1.55em;
+  width: 36px;
+  height: 36px;
   flex: none;
   place-items: center;
-  border-radius: 6px;
+  border-radius: 10px;
   color: color-mix(in srgb, var(--theme-text) 58%, transparent);
   font-size: 1em;
   transition:
@@ -483,7 +483,7 @@ watch(
     position: relative;
     z-index: 35;
     flex-shrink: 0;
-    width: 236px;
+    width: 240px;
     height: 100%;
     transform: none;
   }

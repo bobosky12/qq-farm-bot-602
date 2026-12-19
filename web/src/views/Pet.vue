@@ -693,27 +693,36 @@ onMounted(load)
 .farm-page-tabs {
   display: flex;
   flex-wrap: nowrap;
-  gap: 24px;
+  gap: 8px;
   overflow-x: auto;
-  border-bottom: 1px solid var(--surface-border, #e5e7eb);
   background: transparent;
 }
 
 .farm-page-tabs > button {
   position: relative;
   flex-shrink: 0;
-  min-height: 44px;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  border-radius: 0;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-control);
   background: transparent;
   box-shadow: none;
+  color: var(--muted-text);
   font-size: 13px;
+  transition:
+    background 150ms,
+    color 150ms;
+}
+
+.farm-page-tabs > button:hover {
+  color: var(--theme-primary);
+  background: var(--surface-2);
 }
 
 .farm-page-tabs > button[aria-pressed='true'] {
-  border-bottom-color: var(--theme-primary);
-  font-weight: 650;
+  color: var(--theme-on-primary);
+  background: var(--theme-primary);
+  font-weight: 600;
 }
 
 .dog-grid {
@@ -761,13 +770,13 @@ onMounted(load)
 }
 
 .pet-guardian-strip {
-  background: #f4f7ec;
-  border-color: var(--surface-border, #e5e7eb);
+  border-color: var(--surface-border);
+  background: color-mix(in srgb, var(--theme-primary) 6%, var(--surface-1));
 }
 
 .guardian-strip > div:first-child {
   border-radius: 14px;
-  background: #e6efd8;
+  background: color-mix(in srgb, var(--theme-primary) 12%, var(--surface-1));
 }
 
 input[type='number']::-webkit-inner-spin-button,

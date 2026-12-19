@@ -378,10 +378,22 @@ async function handleAccountSaved() {
 }
 .top-account-trigger {
   max-width: min(38vw, 280px);
-  padding: 2px 6px 2px 2px;
-  border: 1px solid var(--surface-border);
-  border-radius: 28px;
-  background: var(--surface-1);
+  padding: 4px 8px 4px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  transition:
+    background 150ms,
+    color 150ms;
+}
+.top-account-trigger:hover {
+  background: var(--surface-2);
+}
+.account-menu-surface {
+  border-color: var(--surface-border) !important;
+  border-radius: 16px !important;
+  background: color-mix(in srgb, var(--surface-1) 97%, transparent) !important;
+  box-shadow: var(--surface-shadow) !important;
 }
 @media (max-width: 639px) {
   .top-account-trigger {

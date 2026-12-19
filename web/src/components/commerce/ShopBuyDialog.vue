@@ -175,7 +175,7 @@ function confirm() {
 }
 .buy-item__owned {
   font-size: 11px;
-  color: #2a9d4b;
+  color: var(--theme-primary);
 }
 .buy-line {
   display: flex;

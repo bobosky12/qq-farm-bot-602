@@ -20,7 +20,7 @@ defineEmits<{
 }>()
 
 // 活动页只有浅色设计，标题栏跟随活动保持浅色，不随全站深色切换。
-const lightOverrides = createNaiveThemeOverrides(false)
+const lightOverrides = createNaiveThemeOverrides('light-blue')
 
 const DAY_MS = 86400000
 

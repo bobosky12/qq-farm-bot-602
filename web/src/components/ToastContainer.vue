@@ -1,40 +1,65 @@
 <script setup lang="ts">
-import { useMessage } from 'naive-ui/es/message'
 import { storeToRefs } from 'pinia'
-import { watch } from 'vue'
 import { useToastStore } from '@/stores/toast'
 
 const toastStore = useToastStore()
 const { toasts } = storeToRefs(toastStore)
-const message = useMessage()
-const displayedIds = new Set<number>()
 
-watch(toasts, (items) => {
-  for (const toast of [...items]) {
-    if (displayedIds.has(toast.id))
-      continue
-
-    displayedIds.add(toast.id)
-    const options = {
-      duration: toast.duration ?? 3000,
-      closable: true,
-      keepAliveOnHover: true,
-    }
-
-    if (toast.type === 'success')
-      message.success(toast.message, options)
-    else if (toast.type === 'error')
-      message.error(toast.message, options)
-    else if (toast.type === 'warning')
-      message.warning(toast.message, options)
-    else
-      message.info(toast.message, options)
-
-    toastStore.remove(toast.id)
+function getIcon(type: string) {
+  switch (type) {
+    case 'success': return 'i-carbon-checkmark-filled text-green-500'
+    case 'error': return 'i-carbon-error-filled text-red-500'
+    case 'warning': return 'i-carbon-warning-filled text-yellow-500'
+    default: return 'i-carbon-information-filled text-blue-500'
   }
-}, { deep: true, immediate: true })
+}
+
+function getBorderColor(type: string) {
+  switch (type) {
+    case 'success': return 'border-green-500'
+    case 'error': return 'border-red-500'
+    case 'warning': return 'border-yellow-500'
+    default: return 'border-blue-500'
+  }
+}
 </script>
 
 <template>
-  <span class="hidden" aria-hidden="true" />
+  <div class="pointer-events-none fixed right-3 top-20 z-[9997] max-w-[calc(100vw-1.5rem)] flex flex-col gap-2 md:right-4 md:top-24">
+    <TransitionGroup name="toast">
+      <div
+        v-for="toast in toasts"
+        :key="toast.id"
+        class="pointer-events-auto max-w-full w-80 flex items-start gap-3 border-l-4 rounded-lg bg-[var(--surface-1)] p-4 shadow-lg transition-all duration-300"
+        :class="getBorderColor(toast.type)"
+        role="status"
+      >
+        <span :class="getIcon(toast.type)" class="mt-0.5 shrink-0 text-xl" aria-hidden="true" />
+        <span class="flex-1 break-words text-sm text-[var(--theme-text)]">
+          {{ toast.message }}
+        </span>
+        <button
+          type="button"
+          class="shrink-0 text-[var(--muted-text)] hover:text-[var(--theme-text)]"
+          aria-label="关闭通知"
+          @click="toastStore.remove(toast.id)"
+        >
+          <span class="i-carbon-close text-lg" />
+        </button>
+      </div>
+    </TransitionGroup>
+  </div>
 </template>
+
+<style scoped>
+.toast-enter-active,
+.toast-leave-active {
+  transition: all 0.3s ease;
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+}
+</style>

@@ -1432,8 +1432,8 @@ async function handleResetSystemConfig() {
   color: var(--theme-primary);
 }
 .settings-category[aria-pressed='true'] {
-  border-color: #e0e9d4;
-  background: #edf3e4;
+  border-color: color-mix(in srgb, var(--theme-primary) 26%, transparent);
+  background: color-mix(in srgb, var(--theme-primary) 12%, var(--surface-1));
   color: var(--theme-primary);
   font-weight: 650;
 }

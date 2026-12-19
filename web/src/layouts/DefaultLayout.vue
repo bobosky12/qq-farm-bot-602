@@ -156,6 +156,7 @@ async function logout() {
         <!-- 桌面端：面包屑 + 账号菜单 + 退出验证 -->
         <div class="farm-topbar-desktop hidden w-full items-center justify-between gap-3 lg:flex">
           <div class="farm-breadcrumb">
+            <span v-if="currentMenu" class="farm-page-icon" aria-hidden="true"><span :class="currentMenu.icon" /></span>
             <span>{{ currentGroup }}</span><span class="opacity-40" aria-hidden="true">/</span>
             <strong>{{ currentLabel }}</strong>
           </div>
@@ -183,10 +184,12 @@ async function logout() {
 
 <style scoped>
 .farm-shell {
+  position: fixed;
+  inset: 0;
   display: flex;
   width: 100%;
   height: 100dvh;
-  overflow: hidden;
+  overflow: clip;
 }
 .farm-workspace {
   display: flex;
@@ -200,11 +203,11 @@ async function logout() {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 76px;
-  padding: 12px 30px;
+  min-height: 70px;
+  padding: 6px 24px;
   flex-shrink: 0;
   border-bottom: 1px solid var(--surface-border);
-  background: var(--farm-header);
+  background: var(--surface-1);
   position: relative;
   z-index: 30;
 }
@@ -215,6 +218,17 @@ async function logout() {
   min-width: 0;
   font-size: 12px;
   color: var(--muted-text);
+}
+.farm-page-icon {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--theme-primary);
+  background: color-mix(in srgb, var(--theme-primary) 9%, transparent);
+  font-size: 18px;
 }
 .farm-breadcrumb strong {
   overflow: hidden;
@@ -236,18 +250,18 @@ async function logout() {
   height: 38px;
   flex: none;
   place-items: center;
-  border: 1px solid var(--surface-border);
+  border: 0;
   border-radius: 10px;
   color: var(--muted-text);
-  background: var(--surface-1);
+  background: transparent;
   font-size: 19px;
   transition:
     color 150ms,
     border-color 150ms;
 }
 .farm-icon-button:hover {
-  border-color: var(--surface-border-strong);
   color: var(--theme-primary);
+  background: var(--surface-2);
 }
 .farm-icon-button:disabled {
   opacity: 0.55;
@@ -257,7 +271,7 @@ async function logout() {
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 24px 30px 30px;
+  padding: 20px 24px 24px;
   scroll-padding-top: 16px;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
@@ -282,7 +296,9 @@ async function logout() {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgb(14 29 20 / 48%);
+  background: rgba(9, 19, 31, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 .farm-skip-link {
   position: fixed;
@@ -299,13 +315,13 @@ async function logout() {
 }
 @media (min-width: 1800px) {
   .farm-page-content {
-    padding-inline: max(30px, calc((100vw - 1850px) / 2));
+    padding-inline: max(24px, calc((100vw - 1850px) / 2));
   }
 }
 @media (max-width: 1023px) {
   .farm-topbar {
-    min-height: 60px;
-    padding: 8px 10px;
+    min-height: 58px;
+    padding: 4px 10px;
     gap: 4px;
   }
   /* 手机顶栏：菜单 + 农场/牧场分段 + 账号胶囊（复刻 App） */
@@ -323,8 +339,8 @@ async function logout() {
     flex: none;
     gap: 2px;
     padding: 3px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--ui-ink) 7%, transparent);
+    border-radius: 12px;
+    background: var(--surface-3);
   }
   .mob-scene-option {
     display: inline-flex;
@@ -332,7 +348,7 @@ async function logout() {
     gap: 5px;
     padding: 7px 13px;
     border: none;
-    border-radius: 999px;
+    border-radius: 9px;
     background: transparent;
     color: var(--ui-muted);
     font-size: 13px;
@@ -344,7 +360,7 @@ async function logout() {
     font-size: 16px;
   }
   .mob-scene-option.is-active {
-    background: var(--theme-primary);
+    background: var(--theme-gradient);
     color: #fff;
     box-shadow: 0 2px 6px color-mix(in srgb, var(--theme-primary) 35%, transparent);
   }
@@ -352,13 +368,14 @@ async function logout() {
     min-width: 0;
     margin-left: auto;
   }
-  /* 账号胶囊：只要头像 + 名字，副标题隐藏（更贴近 App 顶栏） */
+  /* 手机端只保留头像与名称。 */
   .mob-account :deep(.top-account-trigger) {
     gap: 6px;
-    padding: 4px 10px 4px 4px;
-    border-radius: 999px;
-    background: var(--ui-surface);
-    box-shadow: 0 1px 2px rgb(16 24 20 / 6%);
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
   }
   .mob-account :deep(.top-account-trigger > span:first-child) {
     width: 28px;
@@ -373,18 +390,18 @@ async function logout() {
   .farm-page-content {
     padding: 12px 12px 18px;
   }
-  /* 底部导航：浮起圆角条，当前项浅绿胶囊（复刻 App） */
+  /* evolution 底部导航：贴底、细边框、当前项用主题淡色。 */
   .farm-mobile-nav {
     display: flex;
     flex-shrink: 0;
     justify-content: space-around;
     gap: 2px;
-    margin: 0 10px calc(10px + env(safe-area-inset-bottom));
-    padding: 7px 6px;
-    border-top: none;
-    border-radius: 22px;
-    background: var(--ui-surface);
-    box-shadow: 0 8px 24px rgb(16 24 20 / 12%);
+    margin: 0;
+    padding: 5px 10px calc(5px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--surface-border);
+    border-radius: 0;
+    background: var(--surface-1);
+    box-shadow: none;
   }
   .farm-mobile-nav a {
     display: flex;
@@ -396,7 +413,7 @@ async function logout() {
     min-width: 0;
     min-height: 46px;
     padding: 4px 2px;
-    border-radius: 16px;
+    border-radius: 12px;
     font-size: 11px;
     color: var(--ui-subtle);
     text-decoration: none;
@@ -409,7 +426,7 @@ async function logout() {
   }
   .farm-mobile-nav .is-active {
     color: var(--theme-primary);
-    background: color-mix(in srgb, var(--theme-primary) 13%, transparent);
+    background: color-mix(in srgb, var(--theme-primary) 9%, transparent);
     font-weight: 650;
   }
 }

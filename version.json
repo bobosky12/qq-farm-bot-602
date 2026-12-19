@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 67,
-  "patch": 9,
-  "build": 393,
-  "version": "3.67.9",
-  "updatedAt": "2026-12-19T11:24:02.527Z",
+  "patch": 10,
+  "build": 395,
+  "version": "3.67.10",
+  "updatedAt": "2026-12-19T12:33:49.965Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.67.10",
+      "build": 395,
+      "date": "2026-12-19",
+      "summary": "前端整体设计收敛到 evolution 风格（八套主题、药丸页签、原生基础组件）",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.67.9",
       "build": 393,

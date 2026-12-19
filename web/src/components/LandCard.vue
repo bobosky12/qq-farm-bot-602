@@ -970,7 +970,7 @@ function markMutantIconFailed(effect: any) {
   background: #e7e9e6;
 }
 .land-harvestable {
-  border-color: rgba(67, 141, 99, 0.48);
+  border-color: color-mix(in srgb, var(--ui-primary) 48%, transparent);
   box-shadow:
     inset 0 3px 0 var(--ui-primary),
     var(--ui-shadow-sm);

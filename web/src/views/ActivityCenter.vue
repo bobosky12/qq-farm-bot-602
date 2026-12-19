@@ -353,17 +353,17 @@ onUnmounted(() => {
 }
 
 .activity-entry--supported:hover {
-  border-color: rgba(67, 141, 99, 0.3);
+  border-color: color-mix(in srgb, var(--ui-primary) 30%, transparent);
   box-shadow: var(--ui-shadow-md);
   transform: translateY(-1px);
 }
 
 .activity-entry--upcoming {
-  border-color: rgba(186, 125, 27, 0.3);
+  border-color: color-mix(in srgb, var(--ui-warning) 30%, transparent);
 }
 
 .activity-entry--ended {
-  border-color: rgba(89, 102, 97, 0.18);
+  border-color: color-mix(in srgb, var(--ui-muted) 24%, transparent);
   background: var(--ui-surface-soft);
 
   background: color-mix(in srgb, var(--ui-surface-soft) 70%, transparent);
@@ -402,7 +402,7 @@ onUnmounted(() => {
 
 .activity-entry__status {
   padding: 3px 8px;
-  border: 1px solid rgba(67, 141, 99, 0.18);
+  border: 1px solid color-mix(in srgb, var(--ui-primary) 18%, transparent);
   border-radius: 999px;
   color: var(--ui-primary);
   background: var(--ui-primary-soft);
@@ -485,7 +485,7 @@ onUnmounted(() => {
   background: color-mix(in srgb, var(--ui-surface-solid) 54%, transparent);
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(67, 141, 99, 0.35) transparent;
+  scrollbar-color: color-mix(in srgb, var(--ui-primary) 35%, transparent) transparent;
 }
 
 .activity-message {
@@ -557,7 +557,7 @@ onUnmounted(() => {
 .activity-spinner {
   width: 43px;
   height: 43px;
-  border: 3px solid rgba(67, 141, 99, 0.18);
+  border: 3px solid color-mix(in srgb, var(--ui-primary) 18%, transparent);
   border-top-color: var(--ui-primary);
   border-radius: 50%;
   animation: spin 0.85s linear infinite;

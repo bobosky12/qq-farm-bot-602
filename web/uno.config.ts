@@ -1,4 +1,4 @@
-import { defineConfig, presetAttributify, presetIcons, presetUno } from 'unocss'
+import { defineConfig, presetAttributify, presetIcons, presetUno, presetWebFonts } from 'unocss'
 
 const FONT_WEIGHTS = { light: 300, normal: 400, medium: 500, semibold: 600, bold: 700, extrabold: 800, black: 900 }
 
@@ -45,6 +45,16 @@ export default defineConfig({
     'i-fas-gem',
     'i-fas-seedling',
     'i-fas-poop',
+    // evolution 八套主题面板的图标由主题表动态给出，静态扫描不到。
+    'i-carbon-sun',
+    'i-carbon-moon',
+    'i-carbon-favorite',
+    'i-carbon-tree',
+    'i-carbon-close-filled',
+    'i-carbon-color-palette',
+    'i-carbon-close',
+    'i-fas-leaf',
+    'i-fas-crown',
   ],
   theme: {
     fontFamily: {
@@ -98,6 +108,13 @@ export default defineConfig({
         'carbon': () => import('@iconify-json/carbon/icons.json').then(i => i.default),
         'fas': () => import('@iconify-json/fa-solid/icons.json').then(i => i.default),
         'svg-spinners': () => import('@iconify-json/svg-spinners/icons.json').then(i => i.default),
+      },
+    }),
+    presetWebFonts({
+      fonts: {
+        sans: 'DM Sans',
+        serif: 'DM Serif Display',
+        mono: 'DM Mono',
       },
     }),
   ],

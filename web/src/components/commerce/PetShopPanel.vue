@@ -187,8 +187,8 @@ onMounted(load)
   padding: 8px 12px;
   border-radius: 8px;
   font-size: 12px;
-  color: #2a9d4b;
-  background: rgba(42, 157, 75, 0.1);
+  color: var(--theme-primary);
+  background: color-mix(in srgb, var(--theme-primary) 10%, transparent);
 }
 .petshop-section {
   margin-bottom: 12px;
@@ -204,13 +204,13 @@ onMounted(load)
   align-items: center;
   gap: 5px;
   padding: 10px 6px;
-  border: 1px solid var(--ui-divider, rgba(128, 128, 128, 0.2));
+  border: 1px solid var(--surface-border);
   border-radius: 10px;
   text-align: center;
 }
 .pet-item--owned {
-  border-color: #2a9d4b;
-  background: rgba(42, 157, 75, 0.08);
+  border-color: var(--theme-primary);
+  background: color-mix(in srgb, var(--theme-primary) 8%, transparent);
 }
 .pet-item__name {
   font-size: 12px;
@@ -235,11 +235,11 @@ onMounted(load)
   font-size: 11px;
 }
 .pet-item__tag .owned {
-  color: #2a9d4b;
+  color: var(--theme-primary);
   font-weight: 600;
 }
 .pet-item__tag .locked {
-  color: #b25c5c;
+  color: var(--ui-danger);
 }
 .pet-item__buy {
   margin-top: 2px;

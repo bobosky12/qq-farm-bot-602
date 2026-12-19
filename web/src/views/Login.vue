@@ -137,19 +137,12 @@ onMounted(() => {
 
 <template>
   <main class="login-container">
-    <!-- 老版移植：农场风景装饰层（天空/太阳/农田/作物） -->
-    <div class="bg-decoration" aria-hidden="true">
-      <div class="sky-gradient" />
-      <div class="sun-decoration" />
-      <div class="ground-pattern" />
-      <div class="plant-decoration plant-left" />
-      <div class="plant-decoration plant-right" />
-    </div>
-
     <section class="login-card">
       <header class="logo-area">
-        <BrandMark class="logo-icon" :size="58" />
-        <div>
+        <span class="logo-icon">
+          <BrandMark :size="34" />
+        </span>
+        <div class="logo-text">
           <span class="logo-kicker">QQ FARM</span>
           <h1 class="logo-title">
             QQ农场智能助手
@@ -231,160 +224,65 @@ onMounted(() => {
 
 <style scoped>
 .login-container {
-  position: relative;
   display: grid;
   width: 100%;
   min-height: 100dvh;
   place-items: center;
-  overflow: hidden;
   padding: 28px 18px;
-  color: var(--ui-ink);
-  /* 老版移植：农场风景底色（天空 → 麦田）。 */
-  background: linear-gradient(180deg, #cfe8f9 0%, #edf7f9 48%, #fef9e8 55%, #eff8df 100%);
-}
-
-.dark .login-container {
-  background: linear-gradient(180deg, #16241c 0%, #1b2c22 48%, #22301f 55%, #182016 100%);
-}
-
-.bg-decoration {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.sky-gradient {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 56%;
-  background: linear-gradient(180deg, rgba(187, 222, 251, 0.42) 0%, rgba(255, 249, 230, 0.55) 100%);
-}
-
-.ground-pattern {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 45%;
-  opacity: 0.58;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(129, 199, 132, 0.04) 0,
-      rgba(129, 199, 132, 0.04) 40px,
-      rgba(255, 255, 255, 0.12) 40px,
-      rgba(255, 255, 255, 0.12) 80px
-    ),
-    linear-gradient(180deg, #f1f8e9 0%, #dcedc8 100%);
-}
-
-.sun-decoration {
-  position: absolute;
-  top: 8%;
-  right: 12%;
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 224, 130, 0.75) 0%, rgba(255, 213, 79, 0.44) 52%, transparent 72%);
-  filter: blur(1px);
-}
-
-.plant-decoration {
-  position: absolute;
-  bottom: 6%;
-  width: 72px;
-  height: 120px;
-  opacity: 0.18;
-}
-
-.plant-decoration::before,
-.plant-decoration::after {
-  content: '';
-  position: absolute;
-  border-radius: 999px 999px 999px 0;
-  background: #81c784;
-  transform-origin: bottom center;
-}
-
-.plant-decoration::before {
-  left: 28px;
-  bottom: 42px;
-  width: 28px;
-  height: 48px;
-  transform: rotate(34deg);
-}
-
-.plant-decoration::after {
-  left: 12px;
-  bottom: 46px;
-  width: 30px;
-  height: 44px;
-  transform: rotate(-36deg);
-}
-
-.plant-decoration {
-  background: linear-gradient(86deg, transparent 45%, #81c784 47%, #81c784 53%, transparent 55%) bottom center / 30px
-    76px no-repeat;
-}
-
-.plant-left {
-  left: 9%;
-}
-
-.plant-right {
-  right: 9%;
-  transform: scaleX(-1);
+  color: var(--theme-text);
+  background: var(--app-bg);
 }
 
 .login-card {
-  position: relative;
-  z-index: 1;
   width: min(430px, 100%);
   padding: 30px;
-  border: 1px solid var(--ui-border);
-  border-radius: 18px;
-  background: var(--ui-bg);
-
-  background: color-mix(in srgb, var(--ui-bg) 82%, transparent);
-  box-shadow:
-    0 28px 76px rgba(55, 75, 61, 0.16),
-    inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter: blur(24px) saturate(135%);
-  backdrop-filter: blur(24px) saturate(135%);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--ui-radius-card);
+  background: var(--surface-1);
+  box-shadow: var(--surface-shadow);
 }
 
 .logo-area {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--ui-border);
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--surface-border);
 }
 
 .logo-icon {
+  display: grid;
+  width: 56px;
+  height: 56px;
   flex: none;
-  filter: drop-shadow(0 8px 18px rgba(45, 122, 83, 0.24));
+  place-items: center;
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--theme-primary) 10%, var(--surface-1));
+}
+
+.logo-text {
+  min-width: 0;
 }
 
 .logo-kicker {
-  color: var(--ui-primary);
-  font-size: 10px;
+  color: var(--theme-primary);
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0;
 }
 
 .logo-title {
   margin: 2px 0 0;
   font-size: 22px;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0;
 }
 
 .logo-subtitle {
   margin: 5px 0 0;
-  color: var(--ui-muted);
+  color: var(--muted-text);
   font-size: 12px;
 }
 
@@ -406,28 +304,18 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: var(--ui-ink);
+  color: var(--theme-text);
   font-size: 13px;
   font-weight: 600;
 }
 
 .form-label > span {
-  color: var(--ui-primary);
+  color: var(--theme-primary);
 }
 
 .login-card :deep(.base-input) {
   height: 42px;
-  border-color: var(--ui-border);
-  border-radius: 10px;
-  color: var(--ui-ink);
-  background: var(--ui-surface-strong);
-
-  background: color-mix(in srgb, var(--ui-surface-strong) 70%, transparent);
-}
-
-.login-card :deep(.base-input:focus) {
-  border-color: rgba(67, 141, 99, 0.55);
-  box-shadow: 0 0 0 3px rgba(67, 141, 99, 0.1);
+  border-radius: var(--ui-radius-control);
 }
 
 .form-hint {
@@ -448,15 +336,15 @@ onMounted(() => {
 }
 
 .error-message {
-  border-color: rgba(201, 95, 102, 0.18);
+  border-color: color-mix(in srgb, var(--ui-danger) 24%, transparent);
   color: var(--ui-danger);
   background: var(--ui-danger-soft);
 }
 
 .success-message {
-  border-color: rgba(67, 141, 99, 0.18);
-  color: var(--ui-primary);
-  background: var(--ui-primary-soft);
+  border-color: color-mix(in srgb, var(--theme-primary) 24%, transparent);
+  color: var(--theme-primary);
+  background: color-mix(in srgb, var(--theme-primary) 11%, var(--surface-1));
 }
 
 .submit-btn {
@@ -469,8 +357,8 @@ onMounted(() => {
   justify-content: space-between;
   margin-top: 22px;
   padding-top: 17px;
-  border-top: 1px solid var(--ui-border);
-  color: var(--ui-subtle);
+  border-top: 1px solid var(--surface-border);
+  color: var(--muted-text);
   font-size: 10px;
 }
 
@@ -486,34 +374,25 @@ onMounted(() => {
   height: 30px;
   place-items: center;
   border-radius: 8px;
-  color: var(--ui-muted);
+  color: var(--muted-text);
   text-decoration: none;
+  transition:
+    color 0.15s,
+    background 0.15s;
 }
 
 .github-link:hover {
-  color: var(--ui-primary);
-  background: var(--ui-primary-soft);
+  color: var(--theme-primary);
+  background: var(--surface-2);
 }
 
 @media (max-width: 480px) {
   .login-container {
-    align-items: center;
     padding: 16px 12px;
-  }
-
-  .login-container::before {
-    inset: 4%;
-    border-radius: 24px;
   }
 
   .login-card {
     padding: 24px 20px;
-    border-radius: 16px;
-  }
-
-  .logo-icon {
-    width: 52px;
-    height: 52px;
   }
 
   .logo-title {

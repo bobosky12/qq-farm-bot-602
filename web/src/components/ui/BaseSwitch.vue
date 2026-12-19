@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { NSwitch } from 'naive-ui/es/switch'
-
 const props = defineProps<{
   label?: string
   disabled?: boolean
@@ -15,8 +13,11 @@ function toggleFromLabel() {
 </script>
 
 <template>
-  <div class="base-switch">
-    <NSwitch v-model:value="model" :disabled="disabled" size="small" />
+  <div class="base-switch" :class="{ 'is-disabled': disabled }">
+    <label class="relative inline-flex cursor-pointer items-center">
+      <input v-model="model" type="checkbox" class="peer sr-only" :disabled="disabled">
+      <span class="base-switch-rail h-6 w-11 rounded-full bg-[var(--surface-3)] after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:border after:border-[var(--surface-border-strong)] after:rounded-full after:bg-white peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--theme-primary)] after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white" />
+    </label>
     <button
       v-if="label"
       type="button"
@@ -28,3 +29,21 @@ function toggleFromLabel() {
     </button>
   </div>
 </template>
+
+<style scoped>
+.base-switch-rail {
+  position: relative;
+  transition:
+    background 0.18s,
+    box-shadow 0.18s;
+}
+
+.peer:checked + .base-switch-rail {
+  background: var(--theme-gradient);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-primary) 14%, transparent);
+}
+
+.is-disabled {
+  opacity: 0.55;
+}
+</style>

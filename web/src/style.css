@@ -779,7 +779,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid rgba(67, 141, 99, 0.2);
+  outline: 3px solid color-mix(in srgb, var(--theme-primary) 22%, transparent);
   outline-offset: 2px;
 }
 

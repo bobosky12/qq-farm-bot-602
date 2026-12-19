@@ -388,12 +388,12 @@ onUnmounted(() => {
   max-height: calc(100dvh - 24px);
   overflow-y: auto;
   padding: 12px;
-  border: 1px solid rgb(226 232 240);
+  border: 1px solid var(--surface-border);
   border-radius: 12px;
-  background: rgb(255 255 255 / 0.98);
-  color: #334155;
+  background: var(--surface-1);
+  color: var(--theme-text);
   text-align: left;
-  box-shadow: 0 14px 32px rgb(15 23 42 / 0.24);
+  box-shadow: var(--surface-shadow);
 }
 
 .land-bubble.is-positioned {
@@ -407,8 +407,8 @@ onUnmounted(() => {
   width: 12px;
   height: 12px;
   content: '';
-  border-right: 1px solid rgb(226 232 240);
-  border-bottom: 1px solid rgb(226 232 240);
+  border-right: 1px solid var(--surface-border);
+  border-bottom: 1px solid var(--surface-border);
   background: inherit;
   transform: translateX(-50%) rotate(45deg);
 }
@@ -417,13 +417,13 @@ onUnmounted(() => {
   top: -7px;
   bottom: auto;
   border: 0;
-  border-left: 1px solid rgb(226 232 240);
-  border-top: 1px solid rgb(226 232 240);
+  border-left: 1px solid var(--surface-border);
+  border-top: 1px solid var(--surface-border);
 }
 
 .bubble-cell {
   border-radius: 8px;
-  background: rgb(249 250 251 / 1);
+  background: var(--surface-2);
   padding: 8px;
 }
 
@@ -451,13 +451,13 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   border-radius: 6px;
-  color: #94a3b8;
+  color: var(--muted-text);
   font-size: 12px;
 }
 
 .bubble-close:hover {
-  background: rgb(241 245 249 / 1);
-  color: #334155;
+  background: var(--surface-3);
+  color: var(--theme-text);
 }
 
 .bubble-details {
@@ -467,35 +467,15 @@ onUnmounted(() => {
   gap: 6px;
   margin-top: 8px;
   padding: 6px 8px;
-  border-top: 1px solid rgb(226 232 240);
-  color: #64748b;
+  border-top: 1px solid var(--surface-border);
+  color: var(--muted-text);
   font-size: 11px;
   font-weight: 600;
   text-align: left;
 }
 
 .bubble-details:hover {
-  color: #059669;
-}
-
-:global(.dark) .land-bubble {
-  border-color: #475569;
-  background: rgb(31 41 55 / 0.98);
-  color: #e5e7eb;
-}
-
-:global(.dark) .bubble-cell {
-  background: rgb(15 23 42 / 0.6);
-}
-
-:global(.dark) .bubble-details {
-  border-top-color: #475569;
-  color: #94a3b8;
-}
-
-:global(.dark) .bubble-close:hover {
-  background: rgb(51 65 85 / 1);
-  color: #e5e7eb;
+  color: var(--theme-primary);
 }
 
 @media (max-width: 640px) {

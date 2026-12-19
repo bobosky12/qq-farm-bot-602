@@ -45,9 +45,9 @@ defineProps<{
   flex-shrink: 0;
   width: 44px;
   height: 44px;
-  border: 1px solid #dce8ca;
-  border-radius: 8px;
-  background: #eaf2da;
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--theme-primary) 9%, var(--surface-1));
   color: var(--theme-primary);
   font-size: 23px;
 }
@@ -93,30 +93,30 @@ defineProps<{
   min-height: 92px;
   padding: 16px 22px;
   border: 1px solid var(--surface-border);
-  border-radius: 8px;
-  /* 老版移植：农场市集背景图（farm-market.webp）。 */
-  background:
-    linear-gradient(90deg, #fffef6f5, #fffef6d9 42%, #fffef624 85%),
-    url('/backgrounds/farm-market.webp') center 55% / cover;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--theme-primary) 9%, var(--surface-1)),
+    var(--surface-1) 62%
+  );
   isolation: isolate;
 }
 
 .dark .farm-page-header--scene {
-  background:
-    linear-gradient(90deg, rgb(20 30 22 / 88%), rgb(20 30 22 / 72%) 42%, rgb(20 30 22 / 20%) 85%),
-    url('/backgrounds/farm-market.webp') center 55% / cover;
-}
-.farm-page-header--scene .farm-page-header-icon {
-  display: none;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--theme-primary) 12%, var(--surface-1)),
+    var(--surface-1) 62%
+  );
 }
 .farm-page-header--scene p {
-  color: #596e52;
+  color: var(--muted-text);
 }
 @media (max-width: 639px) {
   .farm-page-header--scene {
     min-height: 80px;
     padding: 14px 16px;
-    border-radius: 8px;
+    border-radius: 16px;
   }
   .farm-page-header--scene .farm-page-header-actions {
     width: 100%;

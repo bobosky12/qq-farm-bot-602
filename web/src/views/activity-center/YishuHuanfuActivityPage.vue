@@ -423,7 +423,7 @@ async function onImportShareKey(gid: string, shareKey: string) {
 .yshf-view__spinner {
   width: 36px;
   height: 36px;
-  border: 3px solid rgba(67, 141, 99, 0.18);
+  border: 3px solid color-mix(in srgb, var(--ui-primary) 18%, transparent);
   border-top-color: var(--ui-primary);
   border-radius: 50%;
   animation: yshf-spin 0.85s linear infinite;
