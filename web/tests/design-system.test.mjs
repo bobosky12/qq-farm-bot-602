@@ -242,13 +242,13 @@ test('P1 页面与盘面接入游戏化基元', () => {
   assert.match(ranchAnimalCard, /\.pen \{[\s\S]{0,600}border: 1px solid var\(--glass-border\)/)
 })
 
-test('P2 页面外框跟随游戏化令牌，玩法插画不动', () => {
-  // 活动目录：入口卡与详情外框走墨线与纸面。
-  assert.match(activityCenter, /\.activity-entry \{[\s\S]{0,400}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
-  assert.match(activityDirectory, /\.activity-entry \{[\s\S]{0,400}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
-  assert.match(activityCenter, /\.activity-content \{[\s\S]{0,400}background: var\(--mat-paper\)/)
-  // 活动页头固定浅色底，描边用本地深墨线，不能跟着深色主题变浅。
-  assert.match(activityHeader, /--game-stroke: #2f3b33/)
+test('P2 页面外框跟随玻璃令牌，玩法插画不动', () => {
+  // 活动目录：入口卡与详情外框走玻璃材质。
+  assert.match(activityCenter, /\.activity-entry \{[\s\S]{0,400}border: 1px solid var\(--glass-border\)/)
+  assert.match(activityDirectory, /\.activity-entry \{[\s\S]{0,400}border: 1px solid var\(--glass-border\)/)
+  assert.match(activityCenter, /\.activity-content \{[\s\S]{0,400}background: var\(--surface-1\)/)
+  // 活动页头固定浅色底 + 背景模糊，不跟着深色主题变。
+  assert.match(activityHeader, /backdrop-filter: blur\(20px\) saturate\(135%\)/)
   // 节令页签与配置管理页头。
   assert.match(solarCalendar, /\.season-tabs button\.selected \{[\s\S]{0,240}background: var\(--glass-fill-strong\)/)
   assert.match(configManage, /<FarmPageHeader title="配置管理"/)

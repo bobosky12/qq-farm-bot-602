@@ -210,11 +210,13 @@ onUnmounted(() => {
   min-height: calc(100dvh - 72px);
   overflow: auto;
   padding: 24px;
-  border: var(--game-stroke-width) solid var(--game-stroke);
+  border: 1px solid var(--glass-border);
   border-radius: var(--ui-radius-card);
   color: var(--ui-ink);
-  background: var(--mat-paper);
-  box-shadow: var(--game-press-shadow-sm);
+  background: var(--surface-1);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .picker-back {
@@ -226,10 +228,11 @@ onUnmounted(() => {
   display: grid;
   place-items: center;
   padding: 0;
-  border: var(--game-stroke-width) solid var(--game-stroke);
-  border-radius: var(--ui-radius-control);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
   color: var(--ui-primary);
-  background: var(--ui-surface);
+  background: var(--glass-fill-strong);
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
   line-height: 0;
   cursor: pointer;
 }
@@ -341,19 +344,21 @@ onUnmounted(() => {
   justify-content: flex-start;
   gap: 0;
   padding: 16px;
-  border: var(--game-stroke-width) solid var(--game-stroke);
-  border-radius: var(--ui-radius-control);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--ui-radius-inner);
   color: var(--ui-ink);
   text-align: left;
-  background: var(--mat-paper);
-  box-shadow: var(--game-press-shadow-sm);
+  background: var(--surface-1);
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   cursor: pointer;
   appearance: none;
 }
 
 .activity-entry--supported:hover {
   border-color: var(--theme-primary);
-  box-shadow: var(--game-press-shadow);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
   transform: translateY(-2px);
 }
 
@@ -362,8 +367,8 @@ onUnmounted(() => {
 }
 
 .activity-entry--ended {
-  border-color: var(--game-stroke-soft);
-  background: var(--ui-surface-soft);
+  border-color: var(--surface-border);
+  background: var(--surface-3);
 }
 
 .activity-entry:disabled {
@@ -475,9 +480,11 @@ onUnmounted(() => {
   inset: calc(110px + env(safe-area-inset-top)) 24px 24px 260px;
   overflow-x: hidden;
   overflow-y: auto;
-  border: var(--game-stroke-width) solid var(--game-stroke);
+  border: 1px solid var(--glass-border);
   border-radius: var(--ui-radius-card);
-  background: var(--mat-paper);
+  background: var(--surface-1);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--ui-primary) 35%, transparent) transparent;

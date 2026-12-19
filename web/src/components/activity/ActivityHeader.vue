@@ -98,8 +98,6 @@ const meta = computed(() => {
   --ui-border: rgba(58, 86, 68, 0.1);
   --ui-warning: #b07a32;
   --ui-warning-soft: #fbf2e3;
-  /* 活动页固定浅色底，描边不能跟着深色主题变浅，否则在浅底上看不见。 */
-  --game-stroke: #2f3b33;
 
   position: absolute;
   z-index: 20;
@@ -109,7 +107,7 @@ const meta = computed(() => {
   align-items: center;
   gap: 12px;
   padding: env(safe-area-inset-top) 22px 0 18px;
-  border-bottom: var(--game-stroke-width) solid var(--game-stroke);
+  border-bottom: 1px solid rgba(58, 86, 68, 0.08);
   color: var(--ui-ink);
   background: var(--ui-bg);
 

@@ -773,19 +773,21 @@ function openActivity(activity: ActivityDirectoryItemDto) {
   justify-content: flex-start;
   gap: 0;
   padding: 16px;
-  border: var(--game-stroke-width) solid var(--game-stroke);
-  border-radius: var(--ui-radius-control);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--ui-radius-inner);
   color: var(--ui-ink);
   text-align: left;
-  background: var(--mat-paper);
-  box-shadow: var(--game-press-shadow-sm);
+  background: var(--surface-1);
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   cursor: pointer;
   appearance: none;
 }
 
 .activity-entry--supported:hover {
   border-color: var(--theme-primary);
-  box-shadow: var(--game-press-shadow);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
   transform: translateY(-2px);
 }
 
@@ -794,8 +796,8 @@ function openActivity(activity: ActivityDirectoryItemDto) {
 }
 
 .activity-entry--ended {
-  border-color: var(--game-stroke-soft);
-  background: var(--ui-surface-soft);
+  border-color: var(--surface-border);
+  background: var(--surface-3);
 }
 
 .activity-entry:disabled {

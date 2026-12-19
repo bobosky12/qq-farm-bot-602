@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 67,
-  "patch": 23,
-  "build": 508,
-  "version": "3.67.23",
-  "updatedAt": "2026-12-19T19:36:25.551Z",
+  "patch": 25,
+  "build": 509,
+  "version": "3.67.25",
+  "updatedAt": "2026-12-19T19:41:30.179Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.67.25",
+      "build": 509,
+      "date": "2026-12-20",
+      "summary": "前端重设计：活动页外框迁到液态玻璃",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.67.23",
       "build": 508,
