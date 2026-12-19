@@ -186,7 +186,7 @@ onUnmounted(() => sequence++)
             <span class="i-carbon-arrow-left" />
           </template>
         </NButton>
-        <span class="text-sm text-gray-500">按当前账号读取节令进度</span>
+        <span class="text-sm text-[var(--muted-text)]">按当前账号读取节令进度</span>
       </div>
       <NButton :loading="busy" :disabled="!currentAccountId || !connected" @click="request()">
         <template #icon>

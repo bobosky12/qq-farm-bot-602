@@ -408,7 +408,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-if="loading && !status" class="py-6 text-center text-gray-500">
+  <div v-if="loading && !status" class="py-6 text-center text-[var(--muted-text)]">
     <span class="i-svg-spinners-90-ring-with-bg inline-block text-2xl" />
   </div>
   <div v-else-if="status" class="sync-workspace">
@@ -609,7 +609,7 @@ onBeforeUnmount(() => {
       <pre v-if="status.job.recentLogs.length" class="sync-job__log">{{ status.job.recentLogs.slice(-6).join('\n') }}</pre>
     </div>
 
-    <div v-if="actionError" role="alert" class="text-xs text-red-600 dark:text-red-400">
+    <div v-if="actionError" role="alert" class="text-xs text-[var(--ui-danger)]">
       {{ actionError }}
     </div>
 

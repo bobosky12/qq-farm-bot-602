@@ -626,10 +626,10 @@ function interactionFailures() {
 }
 
 const summaryItems = computed(() => [
-  { key: 'harvestable', label: '可收', icon: 'i-carbon-wheat text-amber-600 dark:text-amber-400', value: Number(summary.value?.harvestable) || 0 },
-  { key: 'growing', label: '生长', icon: 'i-carbon-sprout text-green-600 dark:text-green-400', value: Number(summary.value?.growing) || 0 },
-  { key: 'empty', label: '空闲', icon: 'text-gray-500', path: 'M12 4 22 9 12 14 2 9 12 4ZM2 14l10 5 10-5', value: Number(summary.value?.empty) || 0 },
-  { key: 'dead', label: '枯萎', icon: 'text-red-600 dark:text-red-400', path: 'M12 21V11c0-4-2-6-5-6M7 5c-3 0-4 2-4 5 3 0 5-1 5-4M12 15c0-3 2-5 5-5m0 0c3 0 4 2 4 5-3 0-5-1-5-4M8 21h8', value: Number(summary.value?.dead) || 0 },
+  { key: 'harvestable', label: '可收', icon: 'i-carbon-wheat text-[var(--ui-warning)]', value: Number(summary.value?.harvestable) || 0 },
+  { key: 'growing', label: '生长', icon: 'i-carbon-sprout text-[var(--ui-success)]', value: Number(summary.value?.growing) || 0 },
+  { key: 'empty', label: '空闲', icon: 'text-[var(--muted-text)]', path: 'M12 4 22 9 12 14 2 9 12 4ZM2 14l10 5 10-5', value: Number(summary.value?.empty) || 0 },
+  { key: 'dead', label: '枯萎', icon: 'text-[var(--ui-danger)]', path: 'M12 21V11c0-4-2-6-5-6M7 5c-3 0-4 2-4 5 3 0 5-1 5-4M12 15c0-3 2-5 5-5m0 0c3 0 4 2 4 5-3 0-5-1-5-4M8 21h8', value: Number(summary.value?.dead) || 0 },
 ])
 
 // 列数取土地数量的因数，让每一行都排满：24 块地可排成 8×3、6×4、4×6 等。
@@ -879,12 +879,12 @@ onUnmounted(() => {
 
 <template>
   <div class="personal-panel">
-    <div class="personal-panel__card cartoon-card farm-card rounded-2xl bg-white shadow-lg dark:bg-gray-800 !p-0">
+    <div class="personal-panel__card cartoon-card farm-card rounded-2xl bg-[var(--surface-1)] shadow-lg !p-0">
       <!-- Header with Title and Actions -->
-      <div class="farm-head panel-sticky flex shrink-0 flex-col flex-wrap gap-3 border-b border-gray-100 p-4 lg:flex-row lg:items-center lg:justify-between dark:border-gray-700 sm:p-5" :class="{ 'is-selecting': selecting }">
+      <div class="farm-head panel-sticky flex shrink-0 flex-col flex-wrap gap-3 border-b border-[var(--surface-border)] p-4 lg:flex-row lg:items-center lg:justify-between sm:p-5" :class="{ 'is-selecting': selecting }">
         <div class="farm-heading flex items-center justify-between gap-3">
           <h3 class="flex items-center gap-2 text-lg font-bold">
-            <span class="i-carbon-sprout text-green-600" /> 土地详情
+            <span class="i-carbon-sprout text-[var(--ui-success)]" /> 土地详情
           </h3>
           <div class="land-view-switch" role="group" aria-label="土地展示方案">
             <button
@@ -912,16 +912,16 @@ onUnmounted(() => {
                 </NButton>
               </template>
               <div class="w-60 space-y-3">
-                <div class="grid grid-cols-2 gap-2 text-xs text-gray-500">
+                <div class="grid grid-cols-2 gap-2 text-xs text-[var(--muted-text)]">
                   <span>可收 {{ loaded && !error ? (summary?.harvestable || 0) : '--' }}</span>
                   <span>生长 {{ loaded && !error ? (summary?.growing || 0) : '--' }}</span>
                   <span>空闲 {{ loaded && !error ? (summary?.empty || 0) : '--' }}</span>
                   <span>枯萎 {{ loaded && !error ? (summary?.dead || 0) : '--' }}</span>
                 </div>
-                <div v-if="loaded && !error && career" class="flex flex-col gap-2 border-t border-gray-100 pt-3 text-xs dark:border-gray-700">
+                <div v-if="loaded && !error && career" class="flex flex-col gap-2 border-t border-[var(--surface-border)] pt-3 text-xs">
                   <CareerHarvestSteal :career="career" compact />
                 </div>
-                <div class="grid grid-cols-2 gap-2 border-t border-gray-100 pt-3 dark:border-gray-700">
+                <div class="grid grid-cols-2 gap-2 border-t border-[var(--surface-border)] pt-3">
                   <NButton size="small" :loading="ripenAllPreviewLoading || ripenAllRunning" :disabled="operating || fertilizePending || farmingLandId !== null || batchPending || !currentAccountRunning || !loaded || !!error" :title="ripenAllRunning ? ripenAllProgress : '催熟全部作物，先预览化肥消耗'" @click="requestRipenAll">
                     催熟
                   </NButton>
@@ -929,7 +929,7 @@ onUnmounted(() => {
                     {{ op.label }}
                   </NButton>
                 </div>
-                <div class="border-t border-gray-100 pt-3 dark:border-gray-700">
+                <div class="border-t border-[var(--surface-border)] pt-3">
                   <NButton size="small" block :loading="interactionUsePending" :disabled="!currentAccountRunning" @click="cleanFarmSocialItems">
                     清理互动道具{{ cleanableFarmSocialEvents.length ? `（${cleanableFarmSocialEvents.length}）` : '' }}
                   </NButton>
@@ -996,7 +996,7 @@ onUnmounted(() => {
             aria-label="自动刷新秒数"
           >
             <template #suffix>
-              <span class="text-xs text-gray-400">秒</span>
+              <span class="text-xs text-[var(--muted-text)]">秒</span>
             </template>
           </NInputNumber>
         </div>
@@ -1006,7 +1006,7 @@ onUnmounted(() => {
       </div>
 
       <!-- Summary：左侧是当前土地状态，右侧是生涯数据；颜色只留给图标 -->
-      <div class="farm-summary shrink-0 border-b border-gray-100 px-4 py-3 dark:border-gray-700 sm:px-5">
+      <div class="farm-summary shrink-0 border-b border-[var(--surface-border)] px-4 py-3 sm:px-5">
         <div class="farm-summary__states">
           <span v-for="item in summaryItems" :key="item.key" class="farm-state" :class="{ 'is-zero': item.value === 0 }">
             <svg v-if="item.path" :class="item.icon" class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1037,7 +1037,7 @@ onUnmounted(() => {
       <div class="personal-panel__card p-4 sm:p-5">
         <div v-if="loading || !currentAccountId || !currentAccountRunning || error || !loaded || !lands?.length" class="personal-panel__scroll custom-scrollbar" role="region" aria-label="土地状态" tabindex="0">
           <div v-if="loading" class="flex justify-center py-12">
-            <div class="i-svg-spinners-90-ring-with-bg text-4xl text-green-500" />
+            <div class="i-svg-spinners-90-ring-with-bg text-4xl text-[var(--ui-success)]" />
           </div>
 
           <EmptyState v-else-if="!currentAccountId" bare title="请先选择账号" description="添加并选择账号后查看土地" icon="i-carbon-user-avatar" />
@@ -1115,8 +1115,8 @@ onUnmounted(() => {
             <div
               class="mb-4 flex flex-wrap items-center justify-between gap-2 border rounded-xl px-3 py-2 text-sm"
               :class="cleanableFarmSocialEvents.length > 0
-                ? 'border-emerald-200 bg-emerald-50/85 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-100'
-                : 'border-gray-200 bg-gray-50/70 text-gray-600 dark:border-gray-700 dark:bg-gray-900/40 dark:text-gray-300'"
+                ? 'border-[color-mix(in_srgb,var(--ui-success)_40%,transparent)] bg-[color-mix(in_srgb,var(--ui-success-soft)_85%,transparent)] text-[var(--ui-success)]'
+                : 'border-[var(--surface-border)] bg-[color-mix(in_srgb,var(--surface-2)_70%,transparent)] text-[var(--muted-text)]'"
             >
               <span class="flex items-center gap-2">
                 <span :class="cleanableFarmSocialEvents.length > 0 ? 'i-carbon-pedestrian-child' : 'i-carbon-information'" />
@@ -1200,12 +1200,12 @@ onUnmounted(() => {
               {{ kind === 'normal' ? '普通' : '有机' }}
             </span>
             <strong>{{ fertilizerHours(pendingRipenAll.preview.cost[kind]) }} 小时</strong>
-            <span :class="{ 'text-red-500': pendingRipenAll.preview.inventory[kind] < pendingRipenAll.preview.cost[kind] }">
+            <span :class="{ 'text-[var(--ui-danger)]': pendingRipenAll.preview.inventory[kind] < pendingRipenAll.preview.cost[kind] }">
               {{ fertilizerHours(pendingRipenAll.preview.inventory[kind]) }} 小时
             </span>
           </template>
         </div>
-        <p v-if="!pendingRipenAll.preview.sufficient" class="mt-3 text-red-500">
+        <p v-if="!pendingRipenAll.preview.sufficient" class="mt-3 text-[var(--ui-danger)]">
           化肥不足，无法催熟全部
         </p>
         <div v-if="pendingRipenAll.preview.skipped.length" class="mt-3 max-h-32 overflow-y-auto text-left text-xs">

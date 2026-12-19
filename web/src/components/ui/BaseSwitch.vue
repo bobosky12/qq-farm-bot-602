@@ -16,7 +16,7 @@ function toggleFromLabel() {
   <div class="base-switch" :class="{ 'is-disabled': disabled }">
     <label class="relative inline-flex cursor-pointer items-center">
       <input v-model="model" type="checkbox" class="peer sr-only" :disabled="disabled">
-      <span class="base-switch-rail h-6 w-11 rounded-full bg-[var(--surface-3)] after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:border after:border-[var(--game-stroke)] after:rounded-full after:bg-white peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--theme-primary)] after:transition-all after:content-[''] peer-checked:after:translate-x-full" />
+      <span class="base-switch-rail h-6 w-11 rounded-full bg-[var(--surface-3)] after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:border after:border-[var(--game-stroke)] after:rounded-full after:bg-[var(--surface-1)] peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--theme-primary)] after:transition-all after:content-[''] peer-checked:after:translate-x-full" />
     </label>
     <button
       v-if="label"

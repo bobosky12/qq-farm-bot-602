@@ -500,7 +500,7 @@ function handleClearChannel() {
           </p>
         </template>
 
-        <p v-if="dingTalkInlineError" class="text-xs text-red-600 dark:text-red-400">
+        <p v-if="dingTalkInlineError" class="text-xs text-[var(--ui-danger)]">
           {{ dingTalkInlineError }}
         </p>
 
@@ -522,7 +522,7 @@ function handleClearChannel() {
           />
         </div>
 
-        <p v-if="channelActionError" role="alert" class="text-xs text-red-600 dark:text-red-400">
+        <p v-if="channelActionError" role="alert" class="text-xs text-[var(--ui-danger)]">
           {{ channelActionError }}
         </p>
       </div>

@@ -93,7 +93,7 @@ const connectionStatus = computed(() => {
   if (!systemConnected.value) {
     return {
       text: '系统离线',
-      color: 'bg-red-500',
+      color: 'bg-[var(--ui-danger)]',
       pulse: false,
     }
   }
@@ -101,7 +101,7 @@ const connectionStatus = computed(() => {
   if (!currentAccount.value?.id) {
     return {
       text: '请添加账号',
-      color: 'bg-gray-400',
+      color: 'bg-[var(--surface-3)]',
       pulse: false,
     }
   }
@@ -110,14 +110,14 @@ const connectionStatus = computed(() => {
   if (isConnected) {
     return {
       text: '运行中',
-      color: 'bg-green-500',
+      color: 'bg-[var(--ui-success)]',
       pulse: true,
     }
   }
 
   return {
     text: '未连接',
-    color: 'bg-gray-400',
+    color: 'bg-[var(--surface-3)]',
     pulse: false,
   }
 })

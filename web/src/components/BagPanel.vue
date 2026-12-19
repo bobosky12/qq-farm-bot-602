@@ -207,10 +207,10 @@ function mutantTypeLabel(item: any) {
 function getPriceClass(item: any) {
   const priceId = Number(item?.priceId || 0)
   if (priceId === 1005)
-    return 'text-amber-400 dark:text-amber-300'
+    return 'text-[var(--ui-warning)]'
   if (priceId === 1002)
-    return 'text-sky-400 dark:text-sky-300'
-  return 'text-gray-400'
+    return 'text-[var(--ui-blue)]'
+  return 'text-[var(--muted-text)]'
 }
 
 function canSell(item: any) {
@@ -654,7 +654,7 @@ watch(selectedCategory, () => {
         <span class="i-carbon-box" /> 背包
       </h2>
       <div class="flex items-center gap-2">
-        <div v-if="items.length" class="text-sm text-gray-500">
+        <div v-if="items.length" class="text-sm text-[var(--muted-text)]">
           共 {{ items.length }} 种物品
         </div>
         <NButton
@@ -677,11 +677,11 @@ watch(selectedCategory, () => {
       <span class="i-carbon-circle-dash animate-spin text-4xl" />
     </div>
 
-    <div v-else-if="!currentAccountId" class="farm-card rounded-xl p-8 text-center text-gray-500">
+    <div v-else-if="!currentAccountId" class="farm-card rounded-xl p-8 text-center text-[var(--muted-text)]">
       请选择账号后查看背包
     </div>
 
-    <div v-else-if="statusError" class="rounded-xl bg-red-50 p-8 text-center text-red-500 dark:bg-red-900/20" style="border: 2px solid rgba(239, 68, 68, 0.2)">
+    <div v-else-if="statusError" class="rounded-xl bg-[var(--ui-danger-soft)] p-8 text-center text-[var(--ui-danger)]" style="border: 2px solid rgba(239, 68, 68, 0.2)">
       <div class="mb-2 text-lg font-bold">
         获取数据失败
       </div>
@@ -693,7 +693,7 @@ watch(selectedCategory, () => {
     <EmptyState v-else-if="!status?.connection?.connected" title="账号未运行" description="启动账号后读取背包物品" icon="i-carbon-connection-signal-off" />
 
     <div v-else class="personal-panel__card bag-panel-card farm-card rounded-2xl">
-      <div v-if="items.length === 0" class="farm-card rounded-xl p-8 text-center text-gray-500">
+      <div v-if="items.length === 0" class="farm-card rounded-xl p-8 text-center text-[var(--muted-text)]">
         无可展示物品
       </div>
 

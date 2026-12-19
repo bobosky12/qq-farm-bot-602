@@ -31,6 +31,10 @@
     var(--theme-primary) 100%
   );
 
+  /* 深色遮罩：弹窗与浮层的背景罩，不随主题变浅 */
+  --scrim-rgb: 9, 19, 31;
+  --scrim: rgb(9 19 31);
+
   /* 场景氛围色：插画与页头场景用。只带一点主题色，避免草地变成粉色。 */
   --scene-sky: color-mix(in srgb, var(--theme-primary) 10%, #d8efff);
   --scene-cloud: color-mix(in srgb, #ffffff 88%, var(--scene-sky));

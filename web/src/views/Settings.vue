@@ -870,13 +870,13 @@ async function handleResetSystemConfig() {
 
         <!-- 农场设置：原「账号设置」的农场模块（种植/土地/好友/偷菜/商人/日常） -->
         <div v-else-if="activeTab === 'farm-config'" class="space-y-4">
-          <div v-if="settingsLoading" class="py-4 text-center text-gray-500">
+          <div v-if="settingsLoading" class="py-4 text-center text-[var(--muted-text)]">
             <span class="i-carbon-circle-dash mx-auto mb-2 inline-block animate-spin text-2xl" />
             <p>加载中...</p>
           </div>
 
-          <div v-else-if="!currentAccountId || loadedAccountId !== currentAccountId" class="py-8 text-center text-gray-500">
-            <div class="i-carbon-settings mx-auto mb-2 text-3xl text-gray-400" />
+          <div v-else-if="!currentAccountId || loadedAccountId !== currentAccountId" class="py-8 text-center text-[var(--muted-text)]">
+            <div class="i-carbon-settings mx-auto mb-2 text-3xl text-[var(--muted-text)]" />
             <p>{{ currentAccountId ? '农场设置加载失败，请切换账号或刷新页面重试' : '请先选择账号' }}</p>
           </div>
 
@@ -899,13 +899,13 @@ async function handleResetSystemConfig() {
 
         <!-- 牧场设置：原「账号设置」的牧场模块（养殖/饲料/好友/偷取/集市/日常） -->
         <div v-else-if="activeTab === 'ranch-config'" class="space-y-4">
-          <div v-if="settingsLoading" class="py-4 text-center text-gray-500">
+          <div v-if="settingsLoading" class="py-4 text-center text-[var(--muted-text)]">
             <span class="i-carbon-circle-dash mx-auto mb-2 inline-block animate-spin text-2xl" />
             <p>加载中...</p>
           </div>
 
-          <div v-else-if="!currentAccountId || loadedAccountId !== currentAccountId" class="py-8 text-center text-gray-500">
-            <div class="i-carbon-settings mx-auto mb-2 text-3xl text-gray-400" />
+          <div v-else-if="!currentAccountId || loadedAccountId !== currentAccountId" class="py-8 text-center text-[var(--muted-text)]">
+            <div class="i-carbon-settings mx-auto mb-2 text-3xl text-[var(--muted-text)]" />
             <p>{{ currentAccountId ? '牧场设置加载失败，请切换账号或刷新页面重试' : '请先选择账号' }}</p>
           </div>
 
@@ -928,13 +928,13 @@ async function handleResetSystemConfig() {
 
         <!-- 活动设置：原「账号设置」的活动模块（节令小札/牧歌初启/奶茶/快乐不独享） -->
         <div v-else-if="activeTab === 'activity-config'" class="space-y-4">
-          <div v-if="settingsLoading" class="py-4 text-center text-gray-500">
+          <div v-if="settingsLoading" class="py-4 text-center text-[var(--muted-text)]">
             <span class="i-carbon-circle-dash mx-auto mb-2 inline-block animate-spin text-2xl" />
             <p>加载中...</p>
           </div>
 
-          <div v-else-if="!currentAccountId || loadedAccountId !== currentAccountId" class="py-8 text-center text-gray-500">
-            <div class="i-carbon-settings mx-auto mb-2 text-3xl text-gray-400" />
+          <div v-else-if="!currentAccountId || loadedAccountId !== currentAccountId" class="py-8 text-center text-[var(--muted-text)]">
+            <div class="i-carbon-settings mx-auto mb-2 text-3xl text-[var(--muted-text)]" />
             <p>{{ currentAccountId ? '活动设置加载失败，请切换账号或刷新页面重试' : '请先选择账号' }}</p>
           </div>
 
@@ -957,22 +957,22 @@ async function handleResetSystemConfig() {
 
         <!-- 通知设置 -->
         <div v-else-if="activeTab === 'notification'" class="space-y-4">
-          <h3 class="text-lg text-gray-900 font-bold dark:text-gray-100">
+          <h3 class="text-lg text-[var(--theme-text)] font-bold">
             通知设置
           </h3>
-          <p class="text-xs text-gray-500 -mt-2 dark:text-gray-400">
+          <p class="text-xs text-[var(--muted-text)] -mt-2">
             账号离线后的推送渠道与清理策略
           </p>
           <section class="farm-card rounded-lg p-4">
             <div class="mb-4 flex items-start gap-3">
-              <div class="h-9 w-9 flex shrink-0 items-center justify-center rounded-lg bg-green-50 text-green-600 dark:bg-green-900/25 dark:text-green-400">
+              <div class="h-9 w-9 flex shrink-0 items-center justify-center rounded-lg bg-[var(--ui-success-soft)] text-[var(--ui-success)]">
                 <span class="i-carbon-notification text-xl" />
               </div>
               <div>
-                <h4 class="text-base text-gray-900 font-bold dark:text-gray-100">
+                <h4 class="text-base text-[var(--theme-text)] font-bold">
                   下线提醒
                 </h4>
-                <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                <p class="mt-0.5 text-xs text-[var(--muted-text)]">
                   配置账号离线后的通知与清理
                 </p>
               </div>
@@ -993,24 +993,24 @@ async function handleResetSystemConfig() {
             <QQBotPushSettings class="mt-4" />
 
             <fieldset class="mt-4">
-              <legend class="mb-2 text-sm text-gray-700 font-medium dark:text-gray-300">
+              <legend class="mb-2 text-sm text-[var(--theme-text)] font-medium">
                 通知类型
               </legend>
               <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div class="flex items-center justify-between gap-3">
-                  <span class="text-sm text-gray-600 dark:text-gray-400">账号离线</span>
+                  <span class="text-sm text-[var(--muted-text)]">账号离线</span>
                   <BaseSwitch v-model="localOffline.notificationTypes!.offline" label="账号离线" />
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                  <span class="text-sm text-gray-600 dark:text-gray-400">神秘商人到货</span>
+                  <span class="text-sm text-[var(--muted-text)]">神秘商人到货</span>
                   <BaseSwitch v-model="localOffline.notificationTypes!.mysteryArrival" label="神秘商人到货" />
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                  <span class="text-sm text-gray-600 dark:text-gray-400">神秘商人自动购买</span>
+                  <span class="text-sm text-[var(--muted-text)]">神秘商人自动购买</span>
                   <BaseSwitch v-model="localOffline.notificationTypes!.mysteryPurchase" label="神秘商人自动购买" />
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                  <span class="text-sm text-gray-600 dark:text-gray-400">稀有商店购买</span>
+                  <span class="text-sm text-[var(--muted-text)]">稀有商店购买</span>
                   <BaseSwitch v-model="localOffline.notificationTypes!.rareShopPurchase" label="稀有商店购买" />
                 </div>
               </div>
@@ -1039,7 +1039,7 @@ async function handleResetSystemConfig() {
               />
             </div>
 
-            <div class="mt-3 flex justify-end gap-2 border-t pt-3 dark:border-gray-700">
+            <div class="mt-3 flex justify-end gap-2 border-t pt-3">
               <BaseButton
                 variant="primary"
                 size="sm"
@@ -1064,34 +1064,34 @@ async function handleResetSystemConfig() {
 
         <!-- 全局设置 -->
         <div v-else-if="activeTab === 'system-settings'" class="space-y-4">
-          <h3 class="text-lg text-gray-900 font-bold dark:text-gray-100">
+          <h3 class="text-lg text-[var(--theme-text)] font-bold">
             全局设置
           </h3>
-          <p class="text-xs text-gray-500 -mt-2 dark:text-gray-400">
+          <p class="text-xs text-[var(--muted-text)] -mt-2">
             服务器连接、时区与客户端设备参数，保存后下次登录生效
           </p>
 
           <section class="farm-card rounded-lg p-4">
             <div class="mb-4 flex items-start gap-3">
-              <div class="h-9 w-9 flex shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-900/25 dark:text-blue-400">
+              <div class="h-9 w-9 flex shrink-0 items-center justify-center rounded-lg bg-[var(--ui-blue-soft)] text-[var(--ui-blue)]">
                 <span class="i-carbon-settings-adjust text-xl" />
               </div>
               <div>
-                <h4 class="text-base text-gray-900 font-bold dark:text-gray-100">
+                <h4 class="text-base text-[var(--theme-text)] font-bold">
                   运行环境
                 </h4>
-                <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                <p class="mt-0.5 text-xs text-[var(--muted-text)]">
                   服务器连接、时区与客户端设备参数
                 </p>
               </div>
             </div>
 
-            <div v-if="systemConfigLoading" class="py-8 text-center text-gray-500">
+            <div v-if="systemConfigLoading" class="py-8 text-center text-[var(--muted-text)]">
               <span class="i-svg-spinners-90-ring-with-bg inline-block text-2xl" />
             </div>
             <div v-else class="space-y-3">
-              <div v-if="devicePresets.length" class="border border-gray-200 rounded-lg bg-gray-50/70 p-3 dark:border-gray-700 dark:bg-gray-900/30">
-                <label class="mb-2 block text-sm text-gray-700 font-medium dark:text-gray-300">设备预设</label>
+              <div v-if="devicePresets.length" class="border border-[var(--surface-border)] rounded-lg bg-[color-mix(in_srgb,var(--surface-2)_70%,transparent)] p-3">
+                <label class="mb-2 block text-sm text-[var(--theme-text)] font-medium">设备预设</label>
                 <div class="flex flex-wrap gap-2">
                   <NButton
                     v-for="preset in devicePresets"
@@ -1120,15 +1120,15 @@ async function handleResetSystemConfig() {
                     label="系统时区"
                     :options="timeZoneOptions"
                   />
-                  <p class="mt-1 text-xs text-gray-500 leading-relaxed dark:text-gray-400">
+                  <p class="mt-1 text-xs text-[var(--muted-text)] leading-relaxed">
                     礼包、任务、安静时段和日志均以此时区为准。
                   </p>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div class="border border-gray-200 rounded-lg bg-gray-50/70 p-3 dark:border-gray-700 dark:bg-gray-900/30">
-                  <label class="mb-2 block text-sm text-gray-700 font-medium dark:text-gray-300">平台</label>
+                <div class="border border-[var(--surface-border)] rounded-lg bg-[color-mix(in_srgb,var(--surface-2)_70%,transparent)] p-3">
+                  <label class="mb-2 block text-sm text-[var(--theme-text)] font-medium">平台</label>
                   <div class="flex flex-wrap gap-2">
                     <NButton
                       v-for="option in platformOptions"
@@ -1142,8 +1142,8 @@ async function handleResetSystemConfig() {
                     </NButton>
                   </div>
                 </div>
-                <div class="border border-gray-200 rounded-lg bg-gray-50/70 p-3 dark:border-gray-700 dark:bg-gray-900/30">
-                  <label class="mb-2 block text-sm text-gray-700 font-medium dark:text-gray-300">系统</label>
+                <div class="border border-[var(--surface-border)] rounded-lg bg-[color-mix(in_srgb,var(--surface-2)_70%,transparent)] p-3">
+                  <label class="mb-2 block text-sm text-[var(--theme-text)] font-medium">系统</label>
                   <div class="flex flex-wrap gap-2">
                     <NButton
                       v-for="option in osOptions"
@@ -1204,7 +1204,7 @@ async function handleResetSystemConfig() {
                 />
               </div>
 
-              <div class="flex justify-end gap-2 border-t pt-3 dark:border-gray-700">
+              <div class="flex justify-end gap-2 border-t pt-3">
                 <BaseButton variant="primary" size="sm" :loading="systemConfigSaving" @click="handleResetSystemConfig">
                   重置
                 </BaseButton>
@@ -1217,14 +1217,14 @@ async function handleResetSystemConfig() {
 
           <section class="farm-card rounded-lg p-4">
             <div class="mb-4 flex items-start gap-3">
-              <div class="h-9 w-9 flex shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-900/25 dark:text-amber-400">
+              <div class="h-9 w-9 flex shrink-0 items-center justify-center rounded-lg bg-[var(--ui-warning-soft)] text-[var(--ui-warning)]">
                 <span class="i-carbon-password text-xl" />
               </div>
               <div>
-                <h4 class="text-base text-gray-900 font-bold dark:text-gray-100">
+                <h4 class="text-base text-[var(--theme-text)] font-bold">
                   修改管理员密码
                 </h4>
-                <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                <p class="mt-0.5 text-xs text-[var(--muted-text)]">
                   更新后台管理登录凭据
                 </p>
               </div>
@@ -1251,7 +1251,7 @@ async function handleResetSystemConfig() {
               />
             </div>
 
-            <div class="mt-3 flex items-center justify-end border-t pt-3 dark:border-gray-700">
+            <div class="mt-3 flex items-center justify-end border-t pt-3">
               <BaseButton
                 variant="primary"
                 size="sm"
@@ -1271,14 +1271,14 @@ async function handleResetSystemConfig() {
                这里用本地 farm-card 风格补一层，保持与本分区其它卡片一致。 -->
           <section class="farm-card rounded-lg p-4">
             <div class="mb-4 flex items-start gap-3">
-              <div class="h-9 w-9 flex shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-900/25 dark:text-emerald-400">
+              <div class="h-9 w-9 flex shrink-0 items-center justify-center rounded-lg bg-[var(--ui-success-soft)] text-[var(--ui-success)]">
                 <span class="i-carbon-cloud-download text-xl" />
               </div>
               <div class="min-w-0">
-                <h3 class="text-base text-gray-900 font-semibold dark:text-gray-100">
+                <h3 class="text-base text-[var(--theme-text)] font-semibold">
                   官方资源同步
                 </h3>
-                <p class="text-xs text-gray-500 dark:text-gray-400">
+                <p class="text-xs text-[var(--muted-text)]">
                   从官方 CDN 拉取新版配置表、物品与作物图标及变异贴图，写入独立覆盖层并热重载生效
                 </p>
               </div>
@@ -1289,40 +1289,40 @@ async function handleResetSystemConfig() {
 
         <!-- 连接设备 -->
         <div v-else-if="activeTab === 'system'" class="space-y-4">
-          <h3 class="text-lg text-gray-900 font-bold dark:text-gray-100">
+          <h3 class="text-lg text-[var(--theme-text)] font-bold">
             连接设备
           </h3>
-          <p class="text-xs text-gray-500 -mt-2 dark:text-gray-400">
+          <p class="text-xs text-[var(--muted-text)] -mt-2">
             添加账号时可用的扫码登录方式与 NapCat 接口参数
           </p>
 
           <section class="farm-card rounded-lg p-4">
             <div class="mb-4 flex items-start gap-3">
-              <div class="h-9 w-9 flex shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600 dark:bg-violet-900/25 dark:text-violet-400">
+              <div class="h-9 w-9 flex shrink-0 items-center justify-center rounded-lg bg-[var(--ui-violet-soft)] text-[var(--ui-violet)]">
                 <span class="i-carbon-login text-xl" />
               </div>
               <div>
-                <h4 class="text-base text-gray-900 font-bold dark:text-gray-100">
+                <h4 class="text-base text-[var(--theme-text)] font-bold">
                   登录设置
                 </h4>
-                <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                <p class="mt-0.5 text-xs text-[var(--muted-text)]">
                   控制添加账号时可用的扫码登录方式
                 </p>
               </div>
             </div>
 
             <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <div class="border border-gray-200 rounded-lg bg-gray-50/70 p-3 dark:border-gray-700 dark:bg-gray-900/30">
+              <div class="border border-[var(--surface-border)] rounded-lg bg-[color-mix(in_srgb,var(--surface-2)_70%,transparent)] p-3">
                 <BaseSwitch v-model="localLoginSettings.wechatQrLogin" label="微信扫码登录" />
               </div>
-              <div class="border border-gray-200 rounded-lg bg-gray-50/70 p-3 dark:border-gray-700 dark:bg-gray-900/30">
+              <div class="border border-[var(--surface-border)] rounded-lg bg-[color-mix(in_srgb,var(--surface-2)_70%,transparent)] p-3">
                 <BaseSwitch v-model="localLoginSettings.qqQrLogin" label="QQ扫码登录" />
               </div>
             </div>
 
             <div
               v-if="localLoginSettings.qqQrLogin"
-              class="grid grid-cols-1 mt-4 gap-3 border border-gray-200 rounded-lg bg-gray-50/70 p-4 sm:grid-cols-2 dark:border-gray-700 dark:bg-gray-900/30"
+              class="grid grid-cols-1 mt-4 gap-3 border border-[var(--surface-border)] rounded-lg bg-[color-mix(in_srgb,var(--surface-2)_70%,transparent)] p-4 sm:grid-cols-2"
             >
               <BaseInput
                 v-model="localLoginSettings.napCatEndpoint"
@@ -1338,7 +1338,7 @@ async function handleResetSystemConfig() {
               />
             </div>
 
-            <div class="mt-3 flex justify-end border-t pt-3 dark:border-gray-700">
+            <div class="mt-3 flex justify-end border-t pt-3">
               <BaseButton
                 variant="primary"
                 size="sm"

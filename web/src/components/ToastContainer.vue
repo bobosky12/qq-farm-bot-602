@@ -7,19 +7,19 @@ const { toasts } = storeToRefs(toastStore)
 
 function getIcon(type: string) {
   switch (type) {
-    case 'success': return 'i-carbon-checkmark-filled text-green-500'
-    case 'error': return 'i-carbon-error-filled text-red-500'
-    case 'warning': return 'i-carbon-warning-filled text-yellow-500'
-    default: return 'i-carbon-information-filled text-blue-500'
+    case 'success': return 'i-carbon-checkmark-filled text-[var(--ui-success)]'
+    case 'error': return 'i-carbon-error-filled text-[var(--ui-danger)]'
+    case 'warning': return 'i-carbon-warning-filled text-[var(--ui-warning)]'
+    default: return 'i-carbon-information-filled text-[var(--ui-blue)]'
   }
 }
 
 function getBorderColor(type: string) {
   switch (type) {
-    case 'success': return 'border-green-500'
-    case 'error': return 'border-red-500'
-    case 'warning': return 'border-yellow-500'
-    default: return 'border-blue-500'
+    case 'success': return 'border-[color-mix(in_srgb,var(--ui-success)_40%,transparent)]'
+    case 'error': return 'border-[color-mix(in_srgb,var(--ui-danger)_40%,transparent)]'
+    case 'warning': return 'border-[color-mix(in_srgb,var(--ui-warning-fill)_40%,transparent)]'
+    default: return 'border-[color-mix(in_srgb,var(--ui-blue)_40%,transparent)]'
   }
 }
 </script>

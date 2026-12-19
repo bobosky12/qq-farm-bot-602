@@ -80,11 +80,11 @@ const feedHint = computed(() => {
 })
 
 const summary = computed(() => [
-  { key: 'harvest', label: '可收获', icon: 'i-carbon-wheat text-amber-600 dark:text-amber-400', value: animals.value.filter(({ animal }) => animal.canHarvest).length },
-  { key: 'produce', label: '可生产', icon: 'i-carbon-circle-dash text-green-600 dark:text-green-400', value: animals.value.filter(({ animal }) => animal.canProduce).length },
+  { key: 'harvest', label: '可收获', icon: 'i-carbon-wheat text-[var(--ui-warning)]', value: animals.value.filter(({ animal }) => animal.canHarvest).length },
+  { key: 'produce', label: '可生产', icon: 'i-carbon-circle-dash text-[var(--ui-success)]', value: animals.value.filter(({ animal }) => animal.canProduce).length },
   // 数的是「因缺草卡住成长」的动物只数，不是牧草库存，和下方 stock 里的「牧草」不是同一个量。
-  { key: 'blocked', label: '因缺草受阻', unit: '只', icon: 'i-carbon-warning-alt text-amber-600 dark:text-amber-400', value: animals.value.filter(({ animal }) => animal.grassBlocked).length },
-  { key: 'clean', label: '待清理', icon: 'i-carbon-clean text-violet-500 dark:text-violet-300', value: hazards.value },
+  { key: 'blocked', label: '因缺草受阻', unit: '只', icon: 'i-carbon-warning-alt text-[var(--ui-warning)]', value: animals.value.filter(({ animal }) => animal.grassBlocked).length },
+  { key: 'clean', label: '待清理', icon: 'i-carbon-clean text-[var(--ui-violet)]', value: hazards.value },
 ].map(item => ({ unit: '', ...item })))
 const stock = computed(() => [
   { key: 'grass', label: '牧草', image: RANCH_IMAGE(7001), value: formatCount(state.value?.grass ?? 0) },
@@ -108,7 +108,7 @@ function target(animal: any) {
       <div class="personal-panel__card farm-card rounded-2xl !p-0">
         <div class="ranch-head panel-sticky">
           <h3 class="flex items-center gap-2 text-lg font-bold">
-            <span class="i-carbon-pet-image-o text-green-600" /> 动物详情
+            <span class="i-carbon-pet-image-o text-[var(--ui-success)]" /> 动物详情
             <small class="ranch-head__count">{{ animals.length }} / {{ capacity }}</small>
           </h3>
           <div class="ranch-actions">
@@ -145,7 +145,7 @@ function target(animal: any) {
               <img :src="item.image" alt="">{{ item.label }}<b>{{ item.value }}</b>
             </span>
           </div>
-          <p v-if="busyHint || (animals.length && feedHint)" class="w-full text-xs text-gray-500 dark:text-gray-400" role="status">
+          <p v-if="busyHint || (animals.length && feedHint)" class="w-full text-xs text-[var(--muted-text)]" role="status">
             {{ busyHint || feedHint }}
           </p>
         </div>

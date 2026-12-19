@@ -78,6 +78,23 @@ function collectSourceFiles(dir = new URL('../src/', import.meta.url), acc = [])
   return acc
 }
 
+/** 与 evolution 逐字锁定的文件：有对照测试钉住，保留上游原样的调色板类。 */
+const FROZEN_FILES = new Set([
+  'components/CheckCountdowns.vue',
+  'components/DailyEarnings.vue',
+  'components/SessionRuntimeStatus.vue',
+  'components/overview/ResourceBalances.vue',
+  'components/settings/HarvestLinkSettings.vue',
+  'components/ranch/RanchPanel.vue',
+  'components/pet/travel/TravelPanel.vue',
+  'components/pet/travel/TravelAtlas.vue',
+  'components/pet/travel/TravelParty.vue',
+  'components/pet/travel/TravelPostcards.vue',
+])
+
+const PALETTE_UTIL_RE = /(?:[a-z-]+:)*(?:text|bg|border|ring|divide|from|to|via|fill|stroke)-(?:gray|slate|zinc|neutral|stone|green|emerald|red|rose|amber|yellow|orange|blue|sky|indigo|violet|purple|pink|teal|cyan|lime|fuchsia)-\d{2,3}(?:\/\d{1,3})?/g
+const SRC_ROOT = new URL('../src/', import.meta.url)
+
 /**
  * 已知「用了但源码里没有定义」的令牌：
  * - Naive UI 运行时注入的内部变量；
@@ -272,6 +289,31 @@ test('Naive UI 依赖只减不增', () => {
   const buttonFiles = sources.filter(source => /naive-ui\/es\/button/.test(source)).length
   assert.ok(naiveFiles <= 65, `引用 naive-ui 的文件数涨到 ${naiveFiles}（基线 65）`)
   assert.ok(buttonFiles <= 45, `引用 NButton 的文件数涨到 ${buttonFiles}（基线 45），简单按钮请用 BaseButton`)
+})
+
+test('调色板工具类已全部换成令牌（冻结文件除外）', () => {
+  const offenders = []
+  const whiteOffenders = []
+  for (const file of collectSourceFiles()) {
+    // 只看模板与脚本里的工具类用法；style.css 里的是给冻结文件兜底的兼容选择器。
+    if (!/\.(?:vue|ts)$/.test(file.pathname))
+      continue
+    const rel = decodeURIComponent(file.href.slice(SRC_ROOT.href.length))
+    if (FROZEN_FILES.has(rel))
+      continue
+    const source = readFileSync(file, 'utf8')
+    // <style> 块里的选择器不是工具类用法。
+    const template = source.replace(/<style[\s\S]*?<\/style>/g, '')
+    const hits = [...new Set([...template.matchAll(PALETTE_UTIL_RE)].map(match => match[0]))]
+    if (hits.length)
+      offenders.push(`${rel}: ${hits.join(', ')}`)
+    for (const match of template.matchAll(/(?:class|:class)="([^"]*\btext-white\b[^"]*)"/g)) {
+      if (!/bg-\[(?:var\(--scrim\)|rgb\(var\(--scrim-rgb\))/.test(match[1]))
+        whiteOffenders.push(`${rel}: ${match[1].slice(0, 80)}`)
+    }
+  }
+  assert.deepEqual(offenders, [], '仍有调色板工具类没换成令牌')
+  assert.deepEqual(whiteOffenders, [], 'text-white 只能用在遮罩底上')
 })
 
 test('页面 chrome 不再残留农场绿硬编码', () => {

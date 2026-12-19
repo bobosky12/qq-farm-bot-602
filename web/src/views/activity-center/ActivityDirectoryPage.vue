@@ -327,7 +327,7 @@ function openActivity(activity: ActivityDirectoryItemDto) {
 <template>
   <section class="activity-picker page-stack">
     <div class="page-toolbar">
-      <span class="text-sm text-gray-500">{{ pickerSummary }}</span>
+      <span class="text-sm text-[var(--muted-text)]">{{ pickerSummary }}</span>
       <NButton :loading="loading" :disabled="!currentAccountId" @click="load(true)">
         <template #icon>
           <span class="i-carbon-renew" />

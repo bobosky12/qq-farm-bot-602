@@ -215,7 +215,7 @@ onUnmounted(() => {
           查看当前版本，获取并安装可用更新。账号和设置会保留。
         </p>
       </div>
-      <span class="rounded-full bg-gray-100 px-3 py-1 text-xs dark:bg-gray-800" role="status" aria-live="polite">{{ phaseLabel }}</span>
+      <span class="rounded-full bg-[var(--surface-2)] px-3 py-1 text-xs" role="status" aria-live="polite">{{ phaseLabel }}</span>
     </div>
 
     <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm">
@@ -249,7 +249,7 @@ onUnmounted(() => {
       服务正在重启，连接断开是正常现象，正在等待它回来…
     </p>
 
-    <p v-if="error" class="text-sm text-red-600" role="alert">
+    <p v-if="error" class="text-sm text-[var(--ui-danger)]" role="alert">
       {{ error }}
     </p>
 
