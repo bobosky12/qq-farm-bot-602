@@ -7,6 +7,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import api, { getApiErrorMessage } from '@/api'
 import ConfirmModal from '@/components/ConfirmModal.vue'
 import BaseSelect from '@/components/ui/BaseSelect.vue'
+import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
 import OverflowTooltip from '@/components/ui/OverflowTooltip.vue'
 import { vLazySrc } from '@/directives/lazy-src'
 import { useToastStore } from '@/stores/toast'
@@ -370,6 +371,7 @@ function itemDescription(item: any): string {
 
 <template>
   <div class="space-y-5">
+    <FarmPageHeader title="配置管理" description="种子、果实与道具的本地配置表。" icon="i-carbon-settings" />
     <div class="border farm-card border-gray-200 rounded-2xl bg-white shadow-md dark:border-gray-700 dark:bg-gray-800">
       <!-- 搜索 + 筛选 -->
       <div class="catalog-toolbar flex flex-wrap items-center gap-2 border-b border-gray-100 p-4 dark:border-gray-700">

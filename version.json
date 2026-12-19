@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 67,
-  "patch": 15,
-  "build": 399,
-  "version": "3.67.15",
-  "updatedAt": "2026-12-19T14:42:26.679Z",
+  "patch": 16,
+  "build": 500,
+  "version": "3.67.16",
+  "updatedAt": "2026-12-19T14:46:32.642Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.67.16",
+      "build": 500,
+      "date": "2026-12-19",
+      "summary": "前端重设计 Phase 5：P2 页面外框（活动目录与子页、节令、配置管理）",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.67.15",
       "build": 399,

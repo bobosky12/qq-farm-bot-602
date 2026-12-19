@@ -389,7 +389,7 @@ onUnmounted(() => sequence++)
   align-items: center;
   gap: 6px;
   padding: 0 14px;
-  border: 1px solid transparent;
+  border: var(--game-stroke-width) solid transparent;
   border-radius: 999px;
   color: var(--ui-muted);
   background: transparent;
@@ -407,15 +407,14 @@ onUnmounted(() => sequence++)
   background: var(--ui-surface-soft);
 }
 .season-tabs button.selected {
-  border-color: var(--ui-surface-soft);
-
-  border-color: color-mix(in srgb, var(--ui-primary) 30%, transparent);
-  color: var(--ui-primary);
-  background: var(--ui-primary-soft);
+  border-color: var(--game-stroke);
+  color: var(--theme-on-primary);
+  background: var(--theme-primary);
+  box-shadow: var(--game-press-shadow-sm);
   font-weight: var(--fw-600);
 }
 .season-tabs button.selected small {
-  color: var(--ui-primary);
+  color: var(--theme-on-primary);
 }
 .season-tabs button:disabled {
   cursor: wait;

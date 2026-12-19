@@ -33,6 +33,11 @@ const ranch = read('src/views/Ranch.vue')
 const farmScene = read('src/components/FarmScene.vue')
 const farmLandCard = read('src/components/FarmLandCard.vue')
 const ranchAnimalCard = read('src/components/ranch/RanchAnimalCard.vue')
+const activityCenter = read('src/views/ActivityCenter.vue')
+const activityDirectory = read('src/views/activity-center/ActivityDirectoryPage.vue')
+const activityHeader = read('src/components/activity/ActivityHeader.vue')
+const solarCalendar = read('src/views/SolarCalendar.vue')
+const configManage = read('src/views/ConfigManage.vue')
 const baseComponents = {
   BaseButton: read('src/components/ui/BaseButton.vue'),
   BaseInput: read('src/components/ui/BaseInput.vue'),
@@ -183,6 +188,18 @@ test('P1 页面与盘面接入游戏化基元', () => {
   // 卡片视图的土地卡与牧场栏舍卡走墨线与按压。
   assert.match(farmLandCard, /\.plot \{[\s\S]{0,400}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
   assert.match(ranchAnimalCard, /\.pen \{[\s\S]{0,400}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
+})
+
+test('P2 页面外框跟随游戏化令牌，玩法插画不动', () => {
+  // 活动目录：入口卡与详情外框走墨线与纸面。
+  assert.match(activityCenter, /\.activity-entry \{[\s\S]{0,400}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
+  assert.match(activityDirectory, /\.activity-entry \{[\s\S]{0,400}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
+  assert.match(activityCenter, /\.activity-content \{[\s\S]{0,400}background: var\(--mat-paper\)/)
+  // 活动页头固定浅色底，描边用本地深墨线，不能跟着深色主题变浅。
+  assert.match(activityHeader, /--game-stroke: #2f3b33/)
+  // 节令页签与配置管理页头。
+  assert.match(solarCalendar, /\.season-tabs button\.selected \{[\s\S]{0,240}background: var\(--theme-primary\)/)
+  assert.match(configManage, /<FarmPageHeader title="配置管理"/)
 })
 
 test('外壳、侧栏与通知都挂在主题令牌上', () => {
