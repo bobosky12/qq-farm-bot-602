@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { NButton } from 'naive-ui/es/button'
 import { storeToRefs } from 'pinia'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import api, { getApiErrorMessage } from '@/api'
@@ -8,6 +7,7 @@ import { formatCount, RANCH_IMAGE, useRanchActions } from '@/components/ranch/ra
 import RanchAmountDialog from '@/components/ranch/RanchAmountDialog.vue'
 import RanchAnimalCard from '@/components/ranch/RanchAnimalCard.vue'
 import RanchGate from '@/components/ranch/RanchGate.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { useAccountStore } from '@/stores/account'
 import { useRanchStore } from '@/stores/ranch'
@@ -353,17 +353,17 @@ async function reloadList() {
           <span class="i-carbon-search" aria-hidden="true" />
           <input v-model="query" type="search" placeholder="搜索好友" aria-label="搜索好友">
         </label>
-        <NButton secondary size="small" :disabled="!currentAccountId" :title="showBlacklist ? '返回好友列表' : '牧场黑名单'" :aria-label="showBlacklist ? '返回好友列表' : '牧场黑名单'" @click="toggleBlacklistView">
+        <BaseButton variant="secondary" size="sm" :disabled="!currentAccountId" :title="showBlacklist ? '返回好友列表' : '牧场黑名单'" :aria-label="showBlacklist ? '返回好友列表' : '牧场黑名单'" @click="toggleBlacklistView">
           <template #icon>
             <span class="i-carbon-subtract-alt" />
           </template>
           {{ showBlacklist ? '返回好友' : '牧场黑名单' }}
-        </NButton>
-        <NButton secondary circle :title="showBlacklist ? '刷新黑名单' : '刷新好友'" :aria-label="showBlacklist ? '刷新黑名单' : '刷新好友'" :loading="showBlacklist ? blacklistLoading : loading && !loadingGid" :disabled="showBlacklist ? blacklistBusy : disabled && !loading" @click="showBlacklist ? loadBlacklist() : reloadList()">
+        </BaseButton>
+        <BaseButton variant="secondary" :title="showBlacklist ? '刷新黑名单' : '刷新好友'" :aria-label="showBlacklist ? '刷新黑名单' : '刷新好友'" :loading="showBlacklist ? blacklistLoading : loading && !loadingGid" :disabled="showBlacklist ? blacklistBusy : disabled && !loading" circle @click="showBlacklist ? loadBlacklist() : reloadList()">
           <template #icon>
             <span class="i-carbon-renew" />
           </template>
-        </NButton>
+        </BaseButton>
       </div>
     </div>
 
@@ -375,9 +375,9 @@ async function reloadList() {
         读取黑名单中…
       </p>
       <EmptyState v-else-if="blacklistError" title="牧场黑名单读取失败" :description="blacklistError" tone="error" icon="i-carbon-warning-alt">
-        <NButton secondary @click="loadBlacklist">
+        <BaseButton variant="secondary" @click="loadBlacklist">
           重新读取
-        </NButton>
+        </BaseButton>
       </EmptyState>
       <EmptyState v-else-if="!blacklistItems.length" title="黑名单为空" icon="i-carbon-subtract-alt" />
       <div v-else class="blacklist__list">
@@ -390,9 +390,9 @@ async function reloadList() {
             <strong class="block truncate text-sm">{{ item.name }}</strong>
             <span class="text-xs text-[var(--muted-text)]">GID {{ item.gid }}</span>
           </div>
-          <NButton size="small" secondary :disabled="blacklistBusy" @click="toggleBlacklist(item.gid)">
+          <BaseButton variant="secondary" size="sm" :disabled="blacklistBusy" @click="toggleBlacklist(item.gid)">
             移出黑名单
-          </NButton>
+          </BaseButton>
         </div>
       </div>
     </div>
@@ -477,58 +477,29 @@ async function reloadList() {
                     </span>
                   </div>
                   <div class="friend-overview__actions">
-                    <NButton
-                      v-if="entry.canHelpProduce"
-                      size="small"
-                      type="primary"
-                      secondary
-                      :disabled="disabled"
-                      @click="requestDirect('produceFriend', { hostGid: entry.gid })"
-                    >
+                    <BaseButton v-if="entry.canHelpProduce" variant="secondary" size="sm" :disabled="disabled" @click="requestDirect('produceFriend', { hostGid: entry.gid })">
                       <template #icon>
                         <span class="i-carbon-circle-dash" aria-hidden="true" />
                       </template>
                       帮忙生产
-                    </NButton>
-                    <NButton
-                      v-if="entry.detail.feedMachine"
-                      size="small"
-                      :type="entry.grassLimit > 0 ? 'primary' : 'default'"
-                      secondary
-                      :disabled="disabled || !entry.grassLimit"
-                      @click="openGrassDialog(entry.gid)"
-                    >
+                    </BaseButton>
+                    <BaseButton v-if="entry.detail.feedMachine" :variant="entry.grassLimit > 0 ? 'primary' : 'secondary'" size="sm" :disabled="disabled || !entry.grassLimit" @click="openGrassDialog(entry.gid)">
                       <template #icon>
                         <span class="i-carbon-wheat" />
                       </template>
                       {{ entry.grassRoom <= 0 ? '牧草已满' : !entry.grassLimit ? '牧草库存不足' : '赠送牧草' }}
-                    </NButton>
-                    <NButton
-                      size="small"
-                      :type="entry.detail.cleanableHazards > 0 ? 'primary' : 'default'"
-                      secondary
-                      :disabled="disabled || !entry.detail.cleanableHazards"
-                      @click="request('cleanFriend', { hostGid: entry.gid })"
-                    >
+                    </BaseButton>
+                    <BaseButton :variant="entry.detail.cleanableHazards > 0 ? 'primary' : 'secondary'" size="sm" :disabled="disabled || !entry.detail.cleanableHazards" @click="request('cleanFriend', { hostGid: entry.gid })">
                       <template #icon>
                         <span class="i-carbon-clean" />
                       </template>
                       {{ entry.detail.cleanableHazards > 0 ? `一键清理 (${entry.detail.cleanableHazards})` : '一键清理' }}
-                    </NButton>
-                    <NButton
-                      size="small"
-                      quaternary
-                      circle
-                      title="刷新好友牧场"
-                      aria-label="刷新好友牧场"
-                      :loading="loadingGid === entry.gid"
-                      :disabled="disabled"
-                      @click="refreshFriend(entry.gid)"
-                    >
+                    </BaseButton>
+                    <BaseButton variant="ghost" size="sm" title="刷新好友牧场" aria-label="刷新好友牧场" :loading="loadingGid === entry.gid" :disabled="disabled" circle @click="refreshFriend(entry.gid)">
                       <template #icon>
                         <span class="i-carbon-renew" />
                       </template>
-                    </NButton>
+                    </BaseButton>
                   </div>
                 </div>
               </div>
@@ -544,19 +515,12 @@ async function reloadList() {
                       蚊子 <b>{{ pen.mosquitoes }} / {{ pen.mosquitoLimit }}</b>
                     </span>
                   </div>
-                  <NButton
-                    size="small"
-                    :type="pen.mosquitoRoom > 0 && entry.detail.mosquitoRemaining > 0 ? 'primary' : 'default'"
-                    secondary
-                    :disabled="disabled || !pen.mosquitoRoom || !entry.detail.mosquitoRemaining"
-                    :aria-label="`向好友${pen.name}放蚊子`"
-                    @click="request('putMosquito', { hostGid: entry.gid, ranchId: pen.id })"
-                  >
+                  <BaseButton :variant="pen.mosquitoRoom > 0 && entry.detail.mosquitoRemaining > 0 ? 'primary' : 'secondary'" size="sm" :disabled="disabled || !pen.mosquitoRoom || !entry.detail.mosquitoRemaining" :aria-label="`向好友${pen.name}放蚊子`" @click="request('putMosquito', { hostGid: entry.gid, ranchId: pen.id })">
                     <template #icon>
                       <span class="i-carbon-debug" />
                     </template>
                     放蚊子
-                  </NButton>
+                  </BaseButton>
                 </header>
                 <div v-if="pen.animals.length" class="friend-pen__animals">
                   <RanchAnimalCard
@@ -584,12 +548,12 @@ async function reloadList() {
                       可偷
                     </span>
                   </div>
-                  <NButton size="small" type="primary" :disabled="disabled || !entry.detail.canSteal" @click="request('steal', { hostGid: entry.gid })">
+                  <BaseButton size="sm" :disabled="disabled || !entry.detail.canSteal" @click="request('steal', { hostGid: entry.gid })">
                     <template #icon>
                       <span class="i-carbon-shopping-bag" />
                     </template>
                     一键偷取
-                  </NButton>
+                  </BaseButton>
                 </header>
                 <div v-if="entry.shelves.length" class="friend-shelves__grid">
                   <div v-for="shelf in entry.shelves" :key="shelf.key" class="shelf" :class="{ 'is-stealable': shelf.canSteal }">

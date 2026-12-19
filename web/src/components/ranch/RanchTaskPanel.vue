@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { NButton } from 'naive-ui/es/button'
 import { NTab, NTabs } from 'naive-ui/es/tabs'
 import { storeToRefs } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import DailyOverview from '@/components/DailyOverview.vue'
 import { useRanchLoader } from '@/components/ranch/ranch-shared'
 import RanchGate from '@/components/ranch/RanchGate.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
 import { useAccountStore } from '@/stores/account'
 import { useRanchStore } from '@/stores/ranch'
 import { useStatusStore } from '@/stores/status'
@@ -92,11 +92,11 @@ watch([currentAccountId, isConnected], refreshGifts, { immediate: true })
           成长任务
         </NTab>
       </NTabs>
-      <NButton circle quaternary size="small" title="刷新任务" aria-label="刷新任务" :loading="loading || dailyGiftsLoading" @click="refresh">
+      <BaseButton variant="ghost" size="sm" title="刷新任务" aria-label="刷新任务" :loading="loading || dailyGiftsLoading" circle @click="refresh">
         <template #icon>
           <span class="i-carbon-renew" />
         </template>
-      </NButton>
+      </BaseButton>
     </div>
 
     <RanchGate @retry="refreshRanch">

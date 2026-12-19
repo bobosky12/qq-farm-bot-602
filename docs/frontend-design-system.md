@@ -32,14 +32,22 @@
 ## 3. 基础组件（`src/components/ui/`）
 
 `BaseButton`（`game-btn` 变体）、`BaseInput`、`BaseSelect`、`BaseSwitch`、`BaseTextarea`、
-`EmptyState`、`FarmPageHeader`（`art` 插画参数）、`GameIllustration`、`SegmentedTabs`、
-`BrandMark`、`HourInput`、`OverflowTooltip`。
+`BaseCheckbox`、`BaseCheckboxGroup`、`BaseRadio`、`BaseRadioGroup`、`EmptyState`、
+`FarmPageHeader`（`art` 插画参数）、`GameIllustration`、`SegmentedTabs`、`BrandMark`、
+`HourInput`、`OverflowTooltip`。
 
 规则：
 
 - 基础组件不依赖 naive-ui，颜色只用令牌。
 - 统一支持 `size`、变体、`loading`、`disabled`、图标位。
 - 键盘可达与焦点环由组件负责，页面不要各写一遍。
+
+补充能力：
+
+- `BaseButton`：`variant` 含 `warning`，`circle` 做圆形图标按钮。
+- `BaseInput`：`#prefix` / `#suffix` 插槽、`show-count`（配 `maxlength`）、`precision`（数字小数位）。
+- `BaseCheckbox`：单独使用是布尔模型；放进 `BaseCheckboxGroup` 时按 `value` 增删组成员。
+- `BaseRadio`：必须放在 `BaseRadioGroup` 里，由组持有模型。
 
 ## 4. 五个页面模板
 
@@ -68,22 +76,22 @@
   `--ui-font-mono`、`--ui-success`、`--ui-success-soft`。
 - 守卫测试会扫描全部 `var(--x)`，出现没有定义的名字就失败；动态写入的令牌登记在测试的白名单里。
 
-## 7. Naive UI 依赖清点（Phase 6 基线）
+## 7. Naive UI 依赖清点（补齐二之后的基线）
 
-| 模块 | 文件数 | 处理建议 |
+按钮与表单控件已全部换成基础组件：`NButton` 换 `BaseButton`，`NInput` / `NInputNumber` 换 `BaseInput`，
+`NSelect` 换 `BaseSelect`，`NSwitch` 换 `BaseSwitch`，`NCheckbox` / `NCheckboxGroup` 换
+`BaseCheckbox` / `BaseCheckboxGroup`，`NRadio` / `NRadioGroup` 换 `BaseRadio` / `BaseRadioGroup`。
+
+| 模块 | 文件数 | 说明 |
 | --- | --- | --- |
-| button | 45 | 简单按钮逐步换成 `BaseButton` |
 | modal | 16 | 保留 |
 | card | 15 | 保留（外框已由设计层接管） |
 | tabs | 12 | 保留（`PageTabs` 已接管外观） |
-| input-number | 7 | 视情况换成 `BaseInput` |
-| checkbox | 5 | 保留 |
 | dropdown / popover | 4 / 3 | 保留 |
-| input / switch / select | 3 / 3 / 3 | 视情况换成基础组件 |
 | notification / pagination / config-provider | 2 / 2 / 2 | 保留 |
-| 其余（themes、radio、spin、time-picker、message、locales、global-style、dialog、popconfirm、tooltip、button-group） | 各 1 | 保留 |
+| 其余（themes、spin、time-picker、message、locales、global-style、dialog、popconfirm、tooltip、button-group） | 各 1 | 保留 |
 
-守卫测试锁住基线：引用 naive-ui 的文件数不超过 65，引用 `naive-ui/es/button` 的不超过 45，只减不增。
+守卫测试：引用 naive-ui 的文件数不超过 41；按钮与表单控件的标签必须为 0。
 
 ## 8. 同步上游时
 

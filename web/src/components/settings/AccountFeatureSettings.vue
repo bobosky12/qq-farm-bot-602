@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { FertilizerTimeUnit } from '@/utils/fertilizer-time'
-import { NCheckbox } from 'naive-ui/es/checkbox'
 import { storeToRefs } from 'pinia'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import MilkTeaActivityPanel from '@/components/settings/MilkTeaActivityPanel.vue'
@@ -8,6 +7,7 @@ import StrategySettingsPanel from '@/components/settings/StrategySettingsPanel.v
 import StrategyTimingPanel from '@/components/settings/StrategyTimingPanel.vue'
 import YishuHuanfuActivityPanel from '@/components/settings/YishuHuanfuActivityPanel.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
+import BaseCheckbox from '@/components/ui/BaseCheckbox.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseSelect from '@/components/ui/BaseSelect.vue'
 import BaseSwitch from '@/components/ui/BaseSwitch.vue'
@@ -1266,17 +1266,17 @@ function cancel() {
                             <span class="travel-whitelist__uid">{{ option.value }}</span>
                           </div>
                           <span class="travel-whitelist__col-act">
-                            <NCheckbox
-                              :checked="travelInviteUids.includes(option.value)"
+                            <BaseCheckbox
+                              :model-value="travelInviteUids.includes(option.value)"
                               :aria-label="`邀请 ${option.name} 同游`"
-                              @update:checked="(checked: boolean) => toggleTravelUid('invite', option.value, checked)"
+                              @update:model-value="value => toggleTravelUid('invite', option.value, Boolean(value))"
                             />
                           </span>
                           <span class="travel-whitelist__col-act">
-                            <NCheckbox
-                              :checked="travelAcceptUids.includes(option.value)"
+                            <BaseCheckbox
+                              :model-value="travelAcceptUids.includes(option.value)"
                               :aria-label="`接受 ${option.name} 的同游邀请`"
-                              @update:checked="(checked: boolean) => toggleTravelUid('accept', option.value, checked)"
+                              @update:model-value="value => toggleTravelUid('accept', option.value, Boolean(value))"
                             />
                           </span>
                         </div>

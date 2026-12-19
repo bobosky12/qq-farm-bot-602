@@ -2,12 +2,13 @@
 import type { RequestTicket } from '@/utils/request-guard'
 import { NCard } from 'naive-ui/es/card'
 import { NModal } from 'naive-ui/es/modal'
-import { NRadio, NRadioGroup } from 'naive-ui/es/radio'
 import { NTab, NTabs } from 'naive-ui/es/tabs'
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import api, { getApiErrorMessage } from '@/api'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
+import BaseRadio from '@/components/ui/BaseRadio.vue'
+import BaseRadioGroup from '@/components/ui/BaseRadioGroup.vue'
 import BaseSelect from '@/components/ui/BaseSelect.vue'
 import BaseTextarea from '@/components/ui/BaseTextarea.vue'
 import { createRequestGuard } from '@/utils/request-guard'
@@ -821,16 +822,16 @@ onBeforeUnmount(() => {
             class="farm-input"
           />
 
-          <NRadioGroup v-if="!editData" v-model:value="form.platform" name="account-platform">
+          <BaseRadioGroup v-if="!editData" v-model="form.platform" name="account-platform">
             <div class="flex gap-5">
-              <NRadio value="qq">
+              <BaseRadio value="qq">
                 QQ 小程序
-              </NRadio>
-              <NRadio value="wx">
+              </BaseRadio>
+              <BaseRadio value="wx">
                 微信小程序
-              </NRadio>
+              </BaseRadio>
             </div>
-          </NRadioGroup>
+          </BaseRadioGroup>
 
           <div class="flex justify-end gap-2 pt-4">
             <BaseButton variant="outline" @click="close">

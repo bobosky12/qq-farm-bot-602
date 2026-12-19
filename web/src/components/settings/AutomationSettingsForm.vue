@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { SettingsState } from '@/stores/setting'
-import { NCheckbox, NCheckboxGroup } from 'naive-ui/es/checkbox'
 import { storeToRefs } from 'pinia'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
+import BaseCheckbox from '@/components/ui/BaseCheckbox.vue'
+import BaseCheckboxGroup from '@/components/ui/BaseCheckboxGroup.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseSelect from '@/components/ui/BaseSelect.vue'
 import BaseSwitch from '@/components/ui/BaseSwitch.vue'
@@ -602,17 +603,17 @@ const ranchFeedStages = [
         <div class="mb-2 text-sm text-[var(--ui-warning)] font-medium">
           施肥范围
         </div>
-        <NCheckboxGroup v-model:value="settings.automation.fertilizer_land_types">
+        <BaseCheckboxGroup v-model="settings.automation.fertilizer_land_types">
           <div class="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
-            <NCheckbox
+            <BaseCheckbox
               v-for="option in fertilizerLandTypeOptions"
               :key="option.value"
               :value="option.value"
             >
               {{ option.label }}
-            </NCheckbox>
+            </BaseCheckbox>
           </div>
-        </NCheckboxGroup>
+        </BaseCheckboxGroup>
         <p class="mt-2 text-xs text-[var(--muted-text)]">
           仅对选中土地类型的地块执行施肥策略。
         </p>
@@ -883,17 +884,17 @@ const ranchFeedStages = [
                   <span class="travel-whitelist__uid">{{ option.value }}</span>
                 </div>
                 <span class="travel-whitelist__col-act">
-                  <NCheckbox
-                    :checked="selectedInviteUids.includes(option.value)"
+                  <BaseCheckbox
+                    :model-value="selectedInviteUids.includes(option.value)"
                     :aria-label="`邀请 ${option.name} 同游`"
-                    @update:checked="(checked: boolean) => toggleWhitelistUid('invite', option.value, checked)"
+                    @update:model-value="value => toggleWhitelistUid('invite', option.value, Boolean(value))"
                   />
                 </span>
                 <span class="travel-whitelist__col-act">
-                  <NCheckbox
-                    :checked="selectedAcceptUids.includes(option.value)"
+                  <BaseCheckbox
+                    :model-value="selectedAcceptUids.includes(option.value)"
                     :aria-label="`接受 ${option.name} 的同游邀请`"
-                    @update:checked="(checked: boolean) => toggleWhitelistUid('accept', option.value, checked)"
+                    @update:model-value="value => toggleWhitelistUid('accept', option.value, Boolean(value))"
                   />
                 </span>
               </div>
@@ -1029,17 +1030,17 @@ const ranchFeedStages = [
               刷新好友
             </BaseButton>
           </div>
-          <NCheckboxGroup v-model:value="selectedFriendGids">
+          <BaseCheckboxGroup v-model="selectedFriendGids">
             <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
-              <NCheckbox
+              <BaseCheckbox
                 v-for="option in friendChoices"
                 :key="option.value"
                 :value="option.value"
               >
                 {{ option.label }}
-              </NCheckbox>
+              </BaseCheckbox>
             </div>
-          </NCheckboxGroup>
+          </BaseCheckboxGroup>
           <p v-if="friendsError" class="mt-2 text-xs text-[var(--ui-danger)]">
             {{ friendsError }}
           </p>

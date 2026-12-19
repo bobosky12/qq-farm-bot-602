@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import type { BuyDialogItem } from '@/components/commerce/ShopBuyDialog.vue'
 import type { ActivityDecorDto, DecorItemDto, ShopDecorDto } from '@/stores/commerce'
-import { NButton } from 'naive-ui/es/button'
 import { NCard } from 'naive-ui/es/card'
 import { storeToRefs } from 'pinia'
 import { computed, onMounted, ref, watch } from 'vue'
 import CommerceItemImage from '@/components/commerce/CommerceItemImage.vue'
 import RarityStars from '@/components/commerce/RarityStars.vue'
 import ShopBuyDialog from '@/components/commerce/ShopBuyDialog.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { useAccountStore } from '@/stores/account'
 import { useCommerceStore } from '@/stores/commerce'
@@ -121,9 +121,9 @@ onMounted(load)
             已拥有 {{ totalOwned }} 件 · 已装备 {{ totalEquipped }} 件 · 点击装扮可切换装备 · 活动限时获取 {{ activityOwned }}/{{ activityTotal }} 件
           </div>
         </div>
-        <NButton size="small" :loading="decorLoading" :disabled="!currentAccountId" @click="load">
+        <BaseButton variant="secondary" size="sm" :loading="decorLoading" :disabled="!currentAccountId" @click="load">
           刷新
-        </NButton>
+        </BaseButton>
       </div>
     </NCard>
 
@@ -187,12 +187,9 @@ onMounted(load)
             </div>
             <div class="decor-item__tag">
               <span v-if="g.owned" class="owned">已拥有</span>
-              <NButton
-                v-else size="tiny" type="primary" :disabled="!g.unlocked || !!purchasingGoodsId"
-                :loading="purchasingGoodsId === g.goodsId" @click="openBuy(g)"
-              >
+              <BaseButton v-else size="sm" :disabled="!g.unlocked || !!purchasingGoodsId" :loading="purchasingGoodsId === g.goodsId" @click="openBuy(g)">
                 {{ g.unlocked ? '购买' : '未解锁' }}
-              </NButton>
+              </BaseButton>
             </div>
           </div>
         </div>

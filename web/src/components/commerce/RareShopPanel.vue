@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { RareShopSlotDto } from '@/stores/commerce'
-import { NButton } from 'naive-ui/es/button'
 import { NCard } from 'naive-ui/es/card'
 import { NModal } from 'naive-ui/es/modal'
 import { storeToRefs } from 'pinia'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import CommerceItemImage from '@/components/commerce/CommerceItemImage.vue'
 import CommerceShopBar from '@/components/commerce/CommerceShopBar.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { useAccountStore } from '@/stores/account'
 import { useCommerceStore } from '@/stores/commerce'
@@ -175,20 +175,12 @@ onBeforeUnmount(() => {
           服务端广告刷新次数：{{ adRemaining }}
         </p>
       </div>
-      <NButton
-        type="primary"
-        secondary
-        size="small"
-        :loading="rareRefreshing"
-        :disabled="!currentAccountId || !rare || rareRefreshing || adRemaining <= 0"
-        :title="adRemaining <= 0 ? '本周期看广告刷新次数已用完' : '看广告刷新稀有货架，每轮货架仅一次'"
-        @click="refreshByAd"
-      >
+      <BaseButton variant="secondary" size="sm" :loading="rareRefreshing" :disabled="!currentAccountId || !rare || rareRefreshing || adRemaining <= 0" :title="adRemaining <= 0 ? '本周期看广告刷新次数已用完' : '看广告刷新稀有货架，每轮货架仅一次'" @click="refreshByAd">
         <template #icon>
           <span class="i-carbon-video" />
         </template>
         看广告刷新
-      </NButton>
+      </BaseButton>
     </div>
 
     <ul class="rare-notes">
@@ -218,9 +210,9 @@ onBeforeUnmount(() => {
       <span class="i-svg-spinners-90-ring-with-bg" />
     </div>
     <EmptyState v-else-if="!rare && error" tone="error" title="稀有商店读取失败" :description="error" icon="i-carbon-warning-alt">
-      <NButton secondary @click="load">
+      <BaseButton variant="secondary" @click="load">
         重新读取
-      </NButton>
+      </BaseButton>
     </EmptyState>
     <EmptyState v-else-if="!rare?.goods.length" title="当前没有稀有种子" description="可点击上方「看广告刷新」换架后再来购买" icon="i-carbon-flash" />
     <section v-else class="rare-grid" aria-live="polite">
@@ -252,16 +244,9 @@ onBeforeUnmount(() => {
             <CommerceItemImage :src="slot.price.image" :alt="slot.price.name" size="sm" />
             <strong>{{ slotTotal(slot).toLocaleString() }}</strong>
           </div>
-          <NButton
-            size="small"
-            :type="canBuy(slot) ? 'primary' : 'default'"
-            :secondary="!canBuy(slot)"
-            :disabled="!canBuy(slot)"
-            :loading="rarePurchasingIndex === slot.index"
-            @click="choose(slot)"
-          >
+          <BaseButton :variant="canBuy(slot) ? 'primary' : 'secondary'" size="sm" :disabled="!canBuy(slot)" :loading="rarePurchasingIndex === slot.index" @click="choose(slot)">
             {{ soldOut(slot) ? '已售罄' : '购买' }}
-          </NButton>
+          </BaseButton>
         </div>
       </article>
     </section>
@@ -311,12 +296,12 @@ onBeforeUnmount(() => {
         </template>
         <template #footer>
           <div class="rare-dialog__actions">
-            <NButton secondary @click="selected = null">
+            <BaseButton variant="secondary" @click="selected = null">
               取消
-            </NButton>
-            <NButton type="primary" :loading="rarePurchasingIndex !== null" @click="confirmPurchase">
+            </BaseButton>
+            <BaseButton :loading="rarePurchasingIndex !== null" @click="confirmPurchase">
               确定购买
-            </NButton>
+            </BaseButton>
           </div>
         </template>
       </NCard>

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { useMediaQuery } from '@vueuse/core'
-import { NButton } from 'naive-ui/es/button'
-import { NInput } from 'naive-ui/es/input'
 import { NPagination } from 'naive-ui/es/pagination'
 import { computed, onMounted, ref, watch } from 'vue'
 import api, { getApiErrorMessage } from '@/api'
 import ConfirmModal from '@/components/ConfirmModal.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
+import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseSelect from '@/components/ui/BaseSelect.vue'
 import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
 import OverflowTooltip from '@/components/ui/OverflowTooltip.vue'
@@ -375,8 +375,8 @@ function itemDescription(item: any): string {
     <div class="border farm-card border-[var(--surface-border)] rounded-2xl bg-[var(--surface-1)] shadow-md">
       <!-- 搜索 + 筛选 -->
       <div class="catalog-toolbar flex flex-wrap items-center gap-2 border-b border-[var(--surface-border)] p-4">
-        <NInput
-          v-model:value="searchKeyword"
+        <BaseInput
+          v-model="searchKeyword"
           class="catalog-search"
           clearable
           :placeholder="activeTab === 'seeds' ? '搜索种子...' : activeTab === 'fruits' ? '搜索果实...' : '搜索道具...'"
@@ -384,7 +384,7 @@ function itemDescription(item: any): string {
           <template #prefix>
             <span class="i-carbon-search" />
           </template>
-        </NInput>
+        </BaseInput>
         <!-- 种子筛选 -->
         <BaseSelect
           v-show="activeTab === 'seeds'"
@@ -547,17 +547,9 @@ function itemDescription(item: any): string {
                   </td>
                   <td class="sticky right-0 bg-[var(--surface-1)] px-4 py-2 text-center shadow-[-1px_0_0_0_rgba(0,0,0,0.05)]">
                     <div class="flex items-center justify-center gap-1">
-                      <NButton
-                        quaternary
-                        circle
-                        size="small"
-                        type="warning"
-                        title="加入/移出黑名单"
-                        aria-label="加入或移出黑名单"
-                        @click="handleToggleBlacklist(item.seedId)"
-                      >
+                      <BaseButton variant="ghost" size="sm" title="加入/移出黑名单" aria-label="加入或移出黑名单" circle @click="handleToggleBlacklist(item.seedId)">
                         🚫
-                      </NButton>
+                      </BaseButton>
                     </div>
                   </td>
                 </tr>
@@ -599,17 +591,10 @@ function itemDescription(item: any): string {
               </div>
             </div>
             <div class="mt-3 flex justify-end border-t border-[var(--surface-border)] pt-2">
-              <NButton
-                quaternary
-                size="small"
-                type="warning"
-                title="加入/移出黑名单"
-                aria-label="加入或移出黑名单"
-                @click="handleToggleBlacklist(item.seedId)"
-              >
+              <BaseButton variant="ghost" size="sm" title="加入/移出黑名单" aria-label="加入或移出黑名单" @click="handleToggleBlacklist(item.seedId)">
                 <span class="i-carbon-user-x-ray mr-1" />
                 黑名单
-              </NButton>
+              </BaseButton>
             </div>
           </div>
         </div>

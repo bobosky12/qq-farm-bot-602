@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { NButton } from 'naive-ui/es/button'
 import { NTab, NTabs } from 'naive-ui/es/tabs'
 import { storeToRefs } from 'pinia'
 import { computed, onMounted, ref, watch } from 'vue'
 import DailyOverview from '@/components/DailyOverview.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
 import { useFarmAutoRefreshInterval } from '@/composables/useFarmAutoRefresh'
 import { useAccountStore } from '@/stores/account'
 import { useStatusStore } from '@/stores/status'
@@ -84,11 +84,11 @@ function formatTaskProgress(task: any) {
           成长任务
         </NTab>
       </NTabs>
-      <NButton circle quaternary size="small" title="刷新任务" aria-label="刷新任务" :loading="dailyGiftsLoading" :disabled="!currentAccountId || !isConnected" @click="refresh">
+      <BaseButton variant="ghost" size="sm" title="刷新任务" aria-label="刷新任务" :loading="dailyGiftsLoading" :disabled="!currentAccountId || !isConnected" circle @click="refresh">
         <template #icon>
           <span class="i-carbon-renew" />
         </template>
-      </NButton>
+      </BaseButton>
     </div>
     <div v-if="dailyGiftsError" class="flex shrink-0 items-center justify-between gap-3 farm-card rounded-xl p-4 text-sm" role="alert">
       <span>{{ dailyGiftsError }}</span>

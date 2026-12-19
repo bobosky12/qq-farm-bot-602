@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { OfflineConfig, PushChannelChange } from '@/stores/setting'
-import { NButton } from 'naive-ui/es/button'
 import { storeToRefs } from 'pinia'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -1093,17 +1092,9 @@ async function handleResetSystemConfig() {
               <div v-if="devicePresets.length" class="border border-[var(--surface-border)] rounded-lg bg-[color-mix(in_srgb,var(--surface-2)_70%,transparent)] p-3">
                 <label class="mb-2 block text-sm text-[var(--theme-text)] font-medium">设备预设</label>
                 <div class="flex flex-wrap gap-2">
-                  <NButton
-                    v-for="preset in devicePresets"
-                    :key="preset.id"
-                    size="small"
-                    :type="selectedPresetId === preset.id ? 'primary' : 'default'"
-                    :secondary="selectedPresetId !== preset.id"
-                    :title="preset.description"
-                    @click="applyDevicePreset(preset.id)"
-                  >
+                  <BaseButton v-for="preset in devicePresets" :key="preset.id" :variant="selectedPresetId === preset.id ? 'primary' : 'secondary'" size="sm" :title="preset.description" @click="applyDevicePreset(preset.id)">
                     {{ preset.name }}
-                  </NButton>
+                  </BaseButton>
                 </div>
               </div>
 
@@ -1130,31 +1121,17 @@ async function handleResetSystemConfig() {
                 <div class="border border-[var(--surface-border)] rounded-lg bg-[color-mix(in_srgb,var(--surface-2)_70%,transparent)] p-3">
                   <label class="mb-2 block text-sm text-[var(--theme-text)] font-medium">平台</label>
                   <div class="flex flex-wrap gap-2">
-                    <NButton
-                      v-for="option in platformOptions"
-                      :key="option.value"
-                      size="small"
-                      :type="localSystemConfig.platform === option.value ? 'primary' : 'default'"
-                      :secondary="localSystemConfig.platform !== option.value"
-                      @click="localSystemConfig.platform = option.value"
-                    >
+                    <BaseButton v-for="option in platformOptions" :key="option.value" :variant="localSystemConfig.platform === option.value ? 'primary' : 'secondary'" size="sm" @click="localSystemConfig.platform = option.value">
                       {{ option.label }}
-                    </NButton>
+                    </BaseButton>
                   </div>
                 </div>
                 <div class="border border-[var(--surface-border)] rounded-lg bg-[color-mix(in_srgb,var(--surface-2)_70%,transparent)] p-3">
                   <label class="mb-2 block text-sm text-[var(--theme-text)] font-medium">系统</label>
                   <div class="flex flex-wrap gap-2">
-                    <NButton
-                      v-for="option in osOptions"
-                      :key="option.value"
-                      size="small"
-                      :type="localSystemConfig.deviceInfo.os === option.value ? 'primary' : 'default'"
-                      :secondary="localSystemConfig.deviceInfo.os !== option.value"
-                      @click="localSystemConfig.deviceInfo.os = option.value; localSystemConfig.os = option.value"
-                    >
+                    <BaseButton v-for="option in osOptions" :key="option.value" :variant="localSystemConfig.deviceInfo.os === option.value ? 'primary' : 'secondary'" size="sm" @click="localSystemConfig.deviceInfo.os = option.value; localSystemConfig.os = option.value">
                       {{ option.label }}
-                    </NButton>
+                    </BaseButton>
                   </div>
                 </div>
               </div>

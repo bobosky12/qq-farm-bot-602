@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { NButton } from 'naive-ui/es/button'
 import { NCard } from 'naive-ui/es/card'
-import { NInputNumber } from 'naive-ui/es/input-number'
 import { NModal } from 'naive-ui/es/modal'
 import { storeToRefs } from 'pinia'
 import { computed, nextTick, ref, watch } from 'vue'
@@ -12,6 +10,7 @@ import BookTile from '@/components/illustrated/BookTile.vue'
 import BookToolbar from '@/components/illustrated/BookToolbar.vue'
 import IllustratedAutomationSwitches from '@/components/illustrated/IllustratedAutomationSwitches.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
+import BaseInput from '@/components/ui/BaseInput.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { vLazySrc } from '@/directives/lazy-src'
 import { useAccountStore } from '@/stores/account'
@@ -348,9 +347,9 @@ watch([currentAccountId, isConnected], refresh, { immediate: true })
       <span class="i-svg-spinners-90-ring-with-bg" />
     </div>
     <EmptyState v-else-if="error" tone="error" title="图鉴读取失败" :description="error" icon="i-carbon-warning-alt">
-      <NButton secondary @click="refresh">
+      <BaseButton variant="secondary" @click="refresh">
         重新读取
-      </NButton>
+      </BaseButton>
     </EmptyState>
     <template v-else-if="book">
       <BookOverview
@@ -373,11 +372,11 @@ watch([currentAccountId, isConnected], refresh, { immediate: true })
           <BaseButton v-if="book.claimable" variant="primary" :loading="claiming" :disabled="loading" @click="claimRewards">
             领取奖励
           </BaseButton>
-          <NButton secondary :loading="loading" aria-label="刷新图鉴" title="刷新图鉴" @click="refresh">
+          <BaseButton variant="secondary" :loading="loading" aria-label="刷新图鉴" title="刷新图鉴" @click="refresh">
             <template #icon>
               <span class="i-carbon-renew" />
             </template>
-          </NButton>
+          </BaseButton>
         </template>
         <template v-if="isMutant">
           <span class="book-chip-label">当前加成</span>
@@ -461,12 +460,12 @@ watch([currentAccountId, isConnected], refresh, { immediate: true })
           </p>
           <template #footer>
             <div class="flex justify-end gap-2">
-              <NButton secondary :disabled="buyAllRunning" @click="buyAllDialogOpen = false">
+              <BaseButton variant="secondary" :disabled="buyAllRunning" @click="buyAllDialogOpen = false">
                 取消
-              </NButton>
-              <NButton type="primary" :loading="buyAllRunning" :disabled="buyableMissingItems.length <= 0" @click="runBuyAllMissing">
+              </BaseButton>
+              <BaseButton :loading="buyAllRunning" :disabled="buyableMissingItems.length <= 0" @click="runBuyAllMissing">
                 开始购买
-              </NButton>
+              </BaseButton>
             </div>
           </template>
         </NCard>
@@ -484,7 +483,7 @@ watch([currentAccountId, isConnected], refresh, { immediate: true })
             </div>
             <label class="seed-purchase__row">
               <span>购买批次</span>
-              <NInputNumber v-model:value="purchaseCount" :min="1" :max="purchaseMax" :precision="0" class="w-36" :disabled="purchasingSeedId !== null" />
+              <BaseInput v-model="purchaseCount" type="number" :min="1" :max="purchaseMax" :precision="0" class="w-36" :disabled="purchasingSeedId !== null" />
             </label>
             <div class="seed-purchase__row seed-purchase__total">
               <span>合计</span>
@@ -493,12 +492,12 @@ watch([currentAccountId, isConnected], refresh, { immediate: true })
           </div>
           <template #footer>
             <div class="flex justify-end gap-2">
-              <NButton secondary :disabled="purchasingSeedId !== null" @click="purchaseDialogOpen = false">
+              <BaseButton variant="secondary" :disabled="purchasingSeedId !== null" @click="purchaseDialogOpen = false">
                 取消
-              </NButton>
-              <NButton type="primary" :loading="purchasingSeedId !== null" :disabled="!purchaseValid" @click="purchaseSeed">
+              </BaseButton>
+              <BaseButton :loading="purchasingSeedId !== null" :disabled="!purchaseValid" @click="purchaseSeed">
                 确认购买
-              </NButton>
+              </BaseButton>
             </div>
           </template>
         </NCard>
@@ -541,9 +540,9 @@ watch([currentAccountId, isConnected], refresh, { immediate: true })
           </div>
           <IllustratedAutomationSwitches />
           <template v-if="book.claimable" #footer>
-            <NButton block type="primary" :loading="claiming" :disabled="loading || claiming" @click="claimRewards">
+            <BaseButton block :loading="claiming" :disabled="loading || claiming" @click="claimRewards">
               领取奖励
-            </NButton>
+            </BaseButton>
           </template>
         </NCard>
       </NModal>

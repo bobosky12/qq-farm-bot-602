@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { FriendInteractionItemDto, FriendInteractionResultDto, WatchlistFriend } from '@/stores/friend'
 import { useIntervalFn } from '@vueuse/core'
-import { NButton } from 'naive-ui/es/button'
 import { NButtonGroup } from 'naive-ui/es/button-group'
 import { NCard } from 'naive-ui/es/card'
 import { NDropdown } from 'naive-ui/es/dropdown'
@@ -1176,14 +1175,9 @@ async function handleBatchAddKnownFriendGids() {
                 <h3 class="text-lg text-[var(--theme-text)] font-semibold">
                   QQ 好友自动同步
                 </h3>
-                <NButton
-                  text
-                  type="primary"
-                  size="tiny"
-                  @click="openGidListModal"
-                >
+                <BaseButton variant="text" size="sm" @click="openGidListModal">
                   {{ knownFriendGidCount }} 个 GID
-                </NButton>
+                </BaseButton>
               </div>
               <p class="mt-1 text-sm text-[var(--muted-text)]">
                 系统会从最近访客补充 GID。游戏明确提示好友关系失效时，会从扫描名单移除该 GID。
@@ -1338,43 +1332,36 @@ async function handleBatchAddKnownFriendGids() {
               </div>
 
               <div class="friend-actions" @click.stop @keydown.stop>
-                <NButton size="small" :type="friendCanSteal(friend) ? 'primary' : 'default'" secondary @click="handleOp(friend.gid, 'steal', $event)">
+                <BaseButton :variant="friendCanSteal(friend) ? 'primary' : 'secondary'" size="sm" @click="handleOp(friend.gid, 'steal', $event)">
                   <template #icon>
                     <span class="i-carbon-shopping-bag" />
                   </template>
                   偷取
-                </NButton>
-                <NButton size="small" :type="friendNeedsCare(friend) ? 'primary' : 'default'" secondary @click="handleOp(friend.gid, 'farming', $event)">
+                </BaseButton>
+                <BaseButton :variant="friendNeedsCare(friend) ? 'primary' : 'secondary'" size="sm" @click="handleOp(friend.gid, 'farming', $event)">
                   <template #icon>
                     <span class="i-carbon-sprout" />
                   </template>
                   务农
-                </NButton>
-                <NButton size="small" secondary @click="handleOp(friend.gid, 'bad', $event)">
+                </BaseButton>
+                <BaseButton variant="secondary" size="sm" @click="handleOp(friend.gid, 'bad', $event)">
                   <template #icon>
                     <span class="i-carbon-debug" />
                   </template>
                   捣乱
-                </NButton>
-                <NButton
-                  size="small"
-                  secondary
-                  :type="watchlistGidSet.has(Number(friend.gid)) ? 'warning' : 'default'"
-                  :loading="watchlistSavingGid === Number(friend.gid)"
-                  :title="watchlistGidSet.has(Number(friend.gid)) ? '取消重点监控' : '重点监控：更敏感盯梢、成熟优先偷、提前60秒布控'"
-                  @click="handleToggleWatchlist(friend, $event)"
-                >
+                </BaseButton>
+                <BaseButton :variant="watchlistGidSet.has(Number(friend.gid)) ? 'warning' : 'secondary'" size="sm" :loading="watchlistSavingGid === Number(friend.gid)" :title="watchlistGidSet.has(Number(friend.gid)) ? '取消重点监控' : '重点监控：更敏感盯梢、成熟优先偷、提前60秒布控'" @click="handleToggleWatchlist(friend, $event)">
                   <template #icon>
                     <span :class="watchlistGidSet.has(Number(friend.gid)) ? 'i-carbon-star-filled' : 'i-carbon-star'" />
                   </template>
                   {{ watchlistGidSet.has(Number(friend.gid)) ? '已重点' : '重点监控' }}
-                </NButton>
+                </BaseButton>
                 <NDropdown trigger="click" placement="bottom-end" :options="friendMoreOptions(friend)" @select="(key: string) => handleFriendMore(key, friend)">
-                  <NButton size="small" quaternary circle title="更多操作" aria-label="更多操作">
+                  <BaseButton variant="ghost" size="sm" title="更多操作" aria-label="更多操作" circle>
                     <template #icon>
                       <span class="i-carbon-overflow-menu-horizontal" />
                     </template>
-                  </NButton>
+                  </BaseButton>
                 </NDropdown>
               </div>
 
@@ -1387,31 +1374,25 @@ async function handleBatchAddKnownFriendGids() {
                   <span class="i-carbon-sprout" />
                   土地详情
                 </div>
-                <NButton
-                  size="small"
-                  secondary
-                  :loading="!!friendLandsLoading[friend.gid]"
-                  :disabled="!currentAccountId"
-                  @click="refreshFriendLands(friend.gid)"
-                >
+                <BaseButton variant="secondary" size="sm" :loading="!!friendLandsLoading[friend.gid]" :disabled="!currentAccountId" @click="refreshFriendLands(friend.gid)">
                   <template #icon>
                     <span class="i-carbon-renew" />
                   </template>
                   刷新土地
-                </NButton>
+                </BaseButton>
               </div>
               <div v-if="friendLandsLoading[friend.gid]" class="flex justify-center py-6">
                 <div class="i-svg-spinners-90-ring-with-bg text-2xl text-[var(--ui-success)]" />
               </div>
               <EmptyState v-else-if="friendLandsError[friend.gid]" bare tone="error" title="土地读取失败" :description="friendLandsError[friend.gid]" icon="i-carbon-warning-alt">
-                <NButton size="small" secondary @click="refreshFriendLands(friend.gid)">
+                <BaseButton variant="secondary" size="sm" @click="refreshFriendLands(friend.gid)">
                   重新读取
-                </NButton>
+                </BaseButton>
               </EmptyState>
               <EmptyState v-else-if="!friendLandsLoaded[friend.gid]" bare title="尚未读取土地" icon="i-carbon-data-view-alt">
-                <NButton size="small" secondary @click="refreshFriendLands(friend.gid)">
+                <BaseButton variant="secondary" size="sm" @click="refreshFriendLands(friend.gid)">
                   读取土地
-                </NButton>
+                </BaseButton>
               </EmptyState>
               <template v-else>
                 <div
@@ -1427,9 +1408,9 @@ async function handleBatchAddKnownFriendGids() {
                   </div>
                   <div v-else-if="interactionItemsError" class="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--ui-danger)]">
                     <span>{{ interactionItemsError }}</span>
-                    <NButton size="small" secondary type="error" @click="currentAccountId && friendStore.fetchInteractionItems(currentAccountId)">
+                    <BaseButton variant="danger" size="sm" @click="currentAccountId && friendStore.fetchInteractionItems(currentAccountId)">
                       重新读取
-                    </NButton>
+                    </BaseButton>
                   </div>
                   <template v-else-if="interactionItems.length > 0">
                     <div class="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
@@ -1469,18 +1450,18 @@ async function handleBatchAddKnownFriendGids() {
                         </div>
                       </div>
                       <div class="flex shrink-0 flex-wrap gap-2 xl:max-w-72 xl:justify-end">
-                        <NButton v-if="selectedInteractionItem?.targetKind !== 'farm'" size="small" secondary :disabled="!selectedInteractionItem || interactionUsePending" @click="selectAllInteractionLands(friend.gid)">
+                        <BaseButton v-if="selectedInteractionItem?.targetKind !== 'farm'" variant="secondary" size="sm" :disabled="!selectedInteractionItem || interactionUsePending" @click="selectAllInteractionLands(friend.gid)">
                           全选可用
-                        </NButton>
-                        <NButton v-if="selectedInteractionItem?.targetKind !== 'farm'" size="small" secondary :disabled="selectedInteractionIds(friend.gid).length === 0 || interactionUsePending" @click="setSelectedInteractionIds(friend.gid, [])">
+                        </BaseButton>
+                        <BaseButton v-if="selectedInteractionItem?.targetKind !== 'farm'" variant="secondary" size="sm" :disabled="selectedInteractionIds(friend.gid).length === 0 || interactionUsePending" @click="setSelectedInteractionIds(friend.gid, [])">
                           清空
-                        </NButton>
-                        <NButton v-if="selectedInteractionItem?.targetKind !== 'farm'" type="warning" size="small" :loading="interactionUsePending" :disabled="!selectedInteractionItem || selectedInteractionIds(friend.gid).length === 0" @click="requestUseInteractionItem(friend)">
+                        </BaseButton>
+                        <BaseButton v-if="selectedInteractionItem?.targetKind !== 'farm'" variant="warning" size="sm" :loading="interactionUsePending" :disabled="!selectedInteractionItem || selectedInteractionIds(friend.gid).length === 0" @click="requestUseInteractionItem(friend)">
                           按顺序使用 {{ selectedInteractionIds(friend.gid).length || '' }} 个
-                        </NButton>
-                        <NButton v-else type="warning" size="small" :loading="interactionUsePending" :disabled="!selectedInteractionItem || selectedInteractionItem.count < 1" @click="requestUseFarmInteractionItem(friend)">
+                        </BaseButton>
+                        <BaseButton v-else variant="warning" size="sm" :loading="interactionUsePending" :disabled="!selectedInteractionItem || selectedInteractionItem.count < 1" @click="requestUseFarmInteractionItem(friend)">
                           在此农场使用
-                        </NButton>
+                        </BaseButton>
                       </div>
                     </div>
                     <div v-if="interactionFailures(friend.gid).length > 0" class="mt-3 rounded-lg bg-[var(--surface-1)]/75 px-3 py-2 text-xs text-[var(--ui-danger)]">
@@ -1564,14 +1545,9 @@ async function handleBatchAddKnownFriendGids() {
                 <span class="ml-2 text-sm text-[var(--muted-text)]">({{ item.gid }})</span>
               </div>
             </div>
-            <NButton
-              type="error"
-              secondary
-              size="small"
-              @click="handleRemoveFromBlacklist(item.gid)"
-            >
+            <BaseButton variant="danger" size="sm" @click="handleRemoveFromBlacklist(item.gid)">
               移出黑名单
-            </NButton>
+            </BaseButton>
           </div>
         </div>
       </div>
@@ -1583,14 +1559,9 @@ async function handleBatchAddKnownFriendGids() {
       <div v-else-if="activeTab === 'visitors'" class="space-y-4">
         <div class="flex flex-wrap items-center gap-2">
           <NButtonGroup size="small">
-            <NButton
-              v-for="item in interactFilters"
-              :key="item.key"
-              :type="interactFilter === item.key ? 'primary' : 'default'"
-              @click="interactFilter = item.key"
-            >
+            <BaseButton v-for="item in interactFilters" :key="item.key" :variant="interactFilter === item.key ? 'primary' : 'secondary'" @click="interactFilter = item.key">
               {{ item.label }}
-            </NButton>
+            </BaseButton>
           </NButtonGroup>
           <BaseButton
             variant="primary"
@@ -1741,17 +1712,9 @@ async function handleBatchAddKnownFriendGids() {
                   {{ item.synced ? '已同步' : '未同步' }}
                 </div>
               </div>
-              <NButton
-                quaternary
-                circle
-                type="error"
-                size="small"
-                :disabled="knownFriendSettingsSaving"
-                aria-label="删除 GID"
-                @click="handleRemoveGidFromList(item.gid)"
-              >
+              <BaseButton variant="ghost" size="sm" :disabled="knownFriendSettingsSaving" aria-label="删除 GID" circle @click="handleRemoveGidFromList(item.gid)">
                 <span class="i-carbon-trash-can" />
-              </NButton>
+              </BaseButton>
             </div>
           </div>
         </div>

@@ -163,6 +163,15 @@
   background: #dc2626;
 }
 
+.game-btn--warning {
+  color: #ffffff;
+  background: var(--ui-warning-fill);
+}
+
+.game-btn--circle {
+  border-radius: 999px;
+}
+
 .game-btn--ghost {
   border-color: transparent;
   color: var(--muted-text);

@@ -15,6 +15,7 @@
 
 | 版本 | 更新序号 | 日期 | 更新内容 | 提交 |
 | --- | --- | --- | --- | --- |
+| v3.67.19 | #503 | 2026-12-20 | 前端重设计补齐二：按钮与表单控件全部换成基础组件 | — |
 | v3.67.18 | #502 | 2026-12-20 | 前端重设计补齐一：硬编码色工具类全部换成令牌 | — |
 | v3.67.17 | #501 | 2026-12-19 | 前端重设计 Phase 6：收口（旧令牌清理、依赖清点、迁移说明） | — |
 | v3.67.16 | #500 | 2026-12-19 | 前端重设计 Phase 5：P2 页面外框（活动目录与子页、节令、配置管理） | — |
@@ -368,6 +369,18 @@ flowchart TB
 ```
 
 ## 详细记录
+
+### 2026-12-19 · v3.67.19（#503） · 前端重设计补齐二：按钮与表单控件全部换成基础组件
+
+- **按钮**：216 处 `NButton` 换成 `BaseButton`（45 个文件）；`type` 映射成变体（default 换 secondary、info 换 primary、error 换 danger、
+  warning 换 warning），`secondary` / `quaternary` / `text` / `circle` / `size` 都有对应；`BaseButton` 新增 `warning` 变体与 `circle` 形状。
+- **表单控件**：`NInput` / `NInputNumber` 换 `BaseInput`（新增前后缀插槽、字数统计、小数位），`NSelect` 换 `BaseSelect`，
+  `NSwitch` 换 `BaseSwitch`，`NCheckbox` / `NCheckboxGroup` 换 `BaseCheckbox` / `BaseCheckboxGroup`，
+  `NRadio` / `NRadioGroup` 换 `BaseRadio` / `BaseRadioGroup`（四个新基础组件）。
+- **Naive 只留重型控件**：引用 naive-ui 的文件从 65 降到 41，剩 modal、card、tabs、dropdown、popover、pagination 等；
+  守卫测试改为「按钮与表单控件标签必须为 0、naive 文件数不超过 41」。
+- **验证**：`vue-tsc -b` 通过；Web 全量 556 项中 545 通过、11 个 POSIX-only 跳过、0 失败；
+  改动文件 ESLint 干净；Vite 生产构建成功。
 
 ### 2026-12-19 · v3.67.18（#502） · 前端重设计补齐一：硬编码色工具类全部换成令牌
 

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { Ref } from 'vue'
-import { NButton } from 'naive-ui/es/button'
 import { NTimePicker } from 'naive-ui/es/time-picker'
 import { computed } from 'vue'
 import BagSeedPriorityItem from '@/components/settings/BagSeedPriorityItem.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseSelect from '@/components/ui/BaseSelect.vue'
 import BaseSwitch from '@/components/ui/BaseSwitch.vue'
@@ -110,9 +110,9 @@ const isBagPriority = computed(() => settings.value.plantingStrategy === 'bag_pr
               配了土地限制的种子会先占用它能种的地块，再由不限制的种子使用剩余空地。
             </p>
           </div>
-          <NButton size="tiny" type="warning" secondary @click="resetBagSeedPriority">
+          <BaseButton variant="warning" size="sm" @click="resetBagSeedPriority">
             重置顺序
-          </NButton>
+          </BaseButton>
         </div>
         <!-- 首次无数据时才显示加载中；有缓存回填时后台静默刷新，列表不闪。 -->
         <div v-if="bagSeedsLoading && bagSeeds.length === 0" class="py-4 text-center text-sm text-[var(--ui-warning)]">

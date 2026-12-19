@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { NButton } from 'naive-ui/es/button'
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import { useRanchActions, useRanchLoader } from '@/components/ranch/ranch-shared'
 import RanchGate from '@/components/ranch/RanchGate.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { useRanchStore } from '@/stores/ranch'
 
@@ -102,11 +102,11 @@ function research(animal: any) {
             </small>
           </div>
         </div>
-        <NButton circle quaternary size="small" title="刷新培育所" aria-label="刷新培育所" :loading="loading" @click="refresh">
+        <BaseButton variant="ghost" size="sm" title="刷新培育所" aria-label="刷新培育所" :loading="loading" circle @click="refresh">
           <template #icon>
             <span class="i-carbon-renew" />
           </template>
-        </NButton>
+        </BaseButton>
       </div>
 
       <EmptyState
@@ -124,9 +124,9 @@ function research(animal: any) {
             牧场 {{ requiredLevel }} 级解锁（当前 {{ level }} 级）
           </span>
         </div>
-        <NButton type="primary" :disabled="disabled || !canActivate" @click="unlock">
+        <BaseButton :disabled="disabled || !canActivate" @click="unlock">
           解锁{{ labFacility.name }}
-        </NButton>
+        </BaseButton>
       </section>
 
       <template v-else>
@@ -173,15 +173,9 @@ function research(animal: any) {
                   </span>
                 </div>
                 <span v-else class="lab-note">本周次数已用完</span>
-                <NButton
-                  type="primary"
-                  size="small"
-                  block
-                  :disabled="disabled || !canResearch(animal)"
-                  @click="research(animal)"
-                >
+                <BaseButton size="sm" block :disabled="disabled || !canResearch(animal)" @click="research(animal)">
                   {{ actionLabel(animal) }}
-                </NButton>
+                </BaseButton>
               </div>
             </article>
           </div>

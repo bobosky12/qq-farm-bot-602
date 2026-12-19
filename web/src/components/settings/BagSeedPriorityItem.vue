@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { NButton } from 'naive-ui/es/button'
-import { NCheckbox, NCheckboxGroup } from 'naive-ui/es/checkbox'
 import { computed, ref, watch } from 'vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
+import BaseCheckbox from '@/components/ui/BaseCheckbox.vue'
+import BaseCheckboxGroup from '@/components/ui/BaseCheckboxGroup.vue'
 
 export interface BagSeedPriorityItemSeed {
   seedId: number
@@ -103,28 +104,12 @@ function handleLandTypesChange(value: (string | number)[]) {
         </div>
       </div>
       <div class="flex shrink-0 flex-col gap-2">
-        <NButton
-          quaternary
-          circle
-          size="tiny"
-          :disabled="!canMoveUp"
-          title="上移"
-          aria-label="上移"
-          @click="emit('moveUp')"
-        >
+        <BaseButton variant="ghost" size="sm" :disabled="!canMoveUp" title="上移" aria-label="上移" circle @click="emit('moveUp')">
           <span :class="chevronUpIconClass" />
-        </NButton>
-        <NButton
-          quaternary
-          circle
-          size="tiny"
-          :disabled="!canMoveDown"
-          title="下移"
-          aria-label="下移"
-          @click="emit('moveDown')"
-        >
+        </BaseButton>
+        <BaseButton variant="ghost" size="sm" :disabled="!canMoveDown" title="下移" aria-label="下移" circle @click="emit('moveDown')">
           <span :class="chevronDownIconClass" />
-        </NButton>
+        </BaseButton>
       </div>
     </div>
 
@@ -139,21 +124,20 @@ function handleLandTypesChange(value: (string | number)[]) {
         <span class="shrink-0" :class="editing ? chevronUpIconClass : chevronDownIconClass" />
       </button>
       <div v-if="editing" class="mt-2">
-        <NCheckboxGroup
-          :value="landTypes ?? []"
-          @update:value="handleLandTypesChange"
+        <BaseCheckboxGroup
+          :model-value="landTypes ?? []"
+          @update:model-value="value => handleLandTypesChange(value ?? [])"
         >
           <div class="grid grid-cols-2 gap-1.5">
-            <NCheckbox
+            <BaseCheckbox
               v-for="option in landTypeOptions"
               :key="option.value"
               :value="option.value"
-              size="small"
             >
               <span class="text-xs">{{ option.label }}</span>
-            </NCheckbox>
+            </BaseCheckbox>
           </div>
-        </NCheckboxGroup>
+        </BaseCheckboxGroup>
         <p class="mt-1.5 text-[11px] text-[var(--muted-text)]">
           不勾或勾满即为不限制。
         </p>

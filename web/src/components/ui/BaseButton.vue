@@ -5,11 +5,13 @@ import { RouterLink } from 'vue-router'
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps<{
-  variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'ghost' | 'outline' | 'text'
+  variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' | 'ghost' | 'outline' | 'text'
   size?: 'sm' | 'md' | 'lg'
   loading?: boolean
   disabled?: boolean
   block?: boolean
+  /** 圆形图标按钮：宽高相等、去掉内边距。 */
+  circle?: boolean
   to?: string
   href?: string
   type?: 'button' | 'submit' | 'reset'
@@ -32,6 +34,8 @@ const variantClasses = computed(() => {
       return 'game-btn--success'
     case 'danger':
       return 'game-btn--danger'
+    case 'warning':
+      return 'game-btn--warning'
     case 'ghost':
       return 'game-btn--ghost'
     case 'outline':
@@ -44,6 +48,16 @@ const variantClasses = computed(() => {
 })
 
 const sizeClasses = computed(() => {
+  if (props.circle) {
+    switch (props.size) {
+      case 'sm':
+        return 'h-8 w-8 p-0'
+      case 'lg':
+        return 'h-12 w-12 p-0'
+      default:
+        return 'h-10 w-10 p-0'
+    }
+  }
   if (props.variant === 'text')
     return ''
   switch (props.size) {
@@ -56,7 +70,7 @@ const sizeClasses = computed(() => {
   }
 })
 
-const classes = computed(() => [baseClasses, variantClasses.value, sizeClasses.value, props.block ? 'w-full' : ''])
+const classes = computed(() => [baseClasses, variantClasses.value, sizeClasses.value, props.block ? 'w-full' : '', props.circle ? 'game-btn--circle' : ''])
 
 function handleClick(event: MouseEvent) {
   if (props.disabled || props.loading) {

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { ActivityDirectoryItemDto } from '@/stores/activity-center'
-import { NButton } from 'naive-ui/es/button'
 import { storeToRefs } from 'pinia'
 import { computed, onUnmounted, ref, watch } from 'vue'
 import api from '@/api'
 import { activityHasGameplay } from '@/components/activity/gameplays'
+import BaseButton from '@/components/ui/BaseButton.vue'
 import { useAccountStore } from '@/stores/account'
 import { normalizeActivityDirectory, useActivityCenterStore } from '@/stores/activity-center'
 import { createRequestGuard } from '@/utils/request-guard'
@@ -328,12 +328,12 @@ function openActivity(activity: ActivityDirectoryItemDto) {
   <section class="activity-picker page-stack">
     <div class="page-toolbar">
       <span class="text-sm text-[var(--muted-text)]">{{ pickerSummary }}</span>
-      <NButton :loading="loading" :disabled="!currentAccountId" @click="load(true)">
+      <BaseButton variant="secondary" :loading="loading" :disabled="!currentAccountId" @click="load(true)">
         <template #icon>
           <span class="i-carbon-renew" />
         </template>
         刷新
-      </NButton>
+      </BaseButton>
     </div>
     <div v-if="!currentAccountId" class="picker-state">
       <div class="i-carbon-user-avatar" />

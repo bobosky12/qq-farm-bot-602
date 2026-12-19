@@ -12,6 +12,10 @@ const props = defineProps<{
   min?: string | number
   max?: string | number
   step?: string | number
+  /** 数字输入的小数位；给了就按它四舍五入。 */
+  precision?: number
+  /** 配合 maxlength 显示字数。 */
+  showCount?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -26,8 +30,11 @@ const showPassword = ref(false)
 const inputType = computed(() => props.type === 'password' && showPassword.value ? 'text' : (props.type || 'text'))
 
 function updateModel(event: Event) {
-  const value = (event.target as HTMLInputElement).value
-  model.value = (props.type === 'number' || modelModifiers.number) && value !== '' ? Number(value) : value
+  const raw = (event.target as HTMLInputElement).value
+  let value: string | number = (props.type === 'number' || modelModifiers.number) && raw !== '' ? Number(raw) : raw
+  if (props.precision !== undefined && typeof value === 'number' && Number.isFinite(value))
+    value = Number(value.toFixed(props.precision))
+  model.value = value
 }
 
 function clear() {
@@ -42,6 +49,9 @@ function clear() {
       {{ label }}
     </label>
     <div class="relative">
+      <span v-if="$slots.prefix" class="base-input__affix base-input__affix--prefix">
+        <slot name="prefix" />
+      </span>
       <input
         v-bind="attrs"
         :id="inputId"
@@ -53,9 +63,12 @@ function clear() {
         :max="max"
         :step="step"
         class="base-input w-full border border-[var(--surface-border-strong)] rounded-lg px-3 py-2 text-sm outline-none transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60"
-        :class="{ 'pr-10': type === 'password' || (clearable && model) }"
+        :class="{ 'pr-10': type === 'password' || (clearable && model), 'pr-14': $slots.suffix, 'pl-9': $slots.prefix }"
         @input="updateModel"
       >
+      <span v-if="$slots.suffix" class="base-input__affix base-input__affix--suffix">
+        <slot name="suffix" />
+      </span>
       <button
         v-if="type === 'password'"
         type="button"
@@ -76,6 +89,7 @@ function clear() {
         <span class="i-carbon-close" />
       </button>
     </div>
+    <span v-if="showCount && attrs.maxlength" class="base-input__count">{{ String(model ?? '').length }}/{{ attrs.maxlength }}</span>
   </div>
 </template>
 
@@ -103,5 +117,28 @@ function clear() {
   box-shadow:
     0 0 0 4px color-mix(in srgb, var(--theme-primary) 20%, transparent),
     inset 0 2px 0 color-mix(in srgb, var(--theme-text) 6%, transparent);
+}
+
+.base-input__affix {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted-text);
+  transform: translateY(-50%);
+}
+
+.base-input__affix--prefix {
+  left: 10px;
+}
+
+.base-input__affix--suffix {
+  right: 10px;
+}
+
+.base-input__count {
+  align-self: flex-end;
+  color: var(--muted-text);
+  font-size: 11px;
 }
 </style>

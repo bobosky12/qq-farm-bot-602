@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { NButton } from 'naive-ui/es/button'
-import { NInputNumber } from 'naive-ui/es/input-number'
 import { NTab } from 'naive-ui/es/tabs'
 import { storeToRefs } from 'pinia'
 import { computed, onMounted, ref, watch } from 'vue'
 import api from '@/api'
 import PageTabs from '@/components/PageTabs.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
+import BaseInput from '@/components/ui/BaseInput.vue'
 import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
 import { useAccountStore } from '@/stores/account'
 import { usePlantBlacklistStore } from '@/stores/plant-blacklist'
@@ -377,13 +377,12 @@ function getSeedNameById(seedId: number) {
               </div>
               <div class="flex items-center gap-2">
                 <span class="text-sm text-[var(--muted-text)]">参考等级:</span>
-                <NInputNumber
-                  v-model:value="strategyLevel"
+                <BaseInput
+                  v-model="strategyLevel"
+                  type="number"
                   class="w-24"
                   :min="1"
                   :max="200"
-                  :show-button="false"
-                  size="small"
                 />
               </div>
             </div>
@@ -478,30 +477,16 @@ function getSeedNameById(seedId: number) {
               </div>
             </div>
             <div class="w-full flex flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
-              <NButton
-                class="w-full sm:w-auto"
-                type="warning"
-                secondary
-                :disabled="batchLoading || list.length === 0"
-                :loading="batchLoading"
-                @click="handleAddAllToBlacklist"
-              >
+              <BaseButton variant="warning" class="w-full sm:w-auto" :disabled="batchLoading || list.length === 0" :loading="batchLoading" @click="handleAddAllToBlacklist">
                 <template #icon>
                   <span class="i-carbon-add" />
                 </template>
                 一键全部加入黑名单
-              </NButton>
-              <NButton
-                v-if="blacklist.length > 0"
-                class="w-full sm:w-auto"
-                type="error"
-                secondary
-                :disabled="batchLoading"
-                @click="handleClearBlacklist"
-              >
+              </BaseButton>
+              <BaseButton v-if="blacklist.length > 0" variant="danger" class="w-full sm:w-auto" :disabled="batchLoading" @click="handleClearBlacklist">
                 <span class="i-carbon-trash-can" />
                 清空黑名单
-              </NButton>
+              </BaseButton>
             </div>
           </div>
         </div>
@@ -535,15 +520,9 @@ function getSeedNameById(seedId: number) {
                   </div>
                 </div>
               </div>
-              <NButton
-                class="w-full sm:w-auto"
-                type="error"
-                secondary
-                size="small"
-                @click="plantBlacklistStore.removeFromBlacklist(seedId)"
-              >
+              <BaseButton variant="danger" class="w-full sm:w-auto" size="sm" @click="plantBlacklistStore.removeFromBlacklist(seedId)">
                 移出黑名单
-              </NButton>
+              </BaseButton>
             </div>
           </div>
         </div>

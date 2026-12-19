@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import type { BuyDialogItem } from '@/components/commerce/ShopBuyDialog.vue'
 import type { ActivityPetDto, PetShopGoodsDto } from '@/stores/commerce'
-import { NButton } from 'naive-ui/es/button'
 import { NCard } from 'naive-ui/es/card'
 import { storeToRefs } from 'pinia'
 import { computed, onMounted, ref, watch } from 'vue'
 import CommerceItemImage from '@/components/commerce/CommerceItemImage.vue'
 import RarityStars from '@/components/commerce/RarityStars.vue'
 import ShopBuyDialog from '@/components/commerce/ShopBuyDialog.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { useAccountStore } from '@/stores/account'
 import { useCommerceStore } from '@/stores/commerce'
@@ -89,9 +89,9 @@ onMounted(load)
             装扮皮肤 · 品质星级 · 货币图标 · 活动限时获取 · 数据来自游戏实时读取
           </div>
         </div>
-        <NButton size="small" :loading="petDecorLoading" :disabled="!currentAccountId" @click="load">
+        <BaseButton variant="secondary" size="sm" :loading="petDecorLoading" :disabled="!currentAccountId" @click="load">
           刷新
-        </NButton>
+        </BaseButton>
       </div>
     </NCard>
 
@@ -130,12 +130,9 @@ onMounted(load)
             <span v-if="g.owned" class="owned">✓ 已拥有</span>
             <span v-else-if="!g.unlocked" class="locked">未解锁</span>
           </div>
-          <NButton
-            v-if="!g.owned && g.unlocked" size="tiny" type="primary" class="pet-item__buy"
-            :disabled="!!purchasingGoodsId" :loading="purchasingGoodsId === g.id" @click="openBuy(g)"
-          >
+          <BaseButton v-if="!g.owned && g.unlocked" size="sm" class="pet-item__buy" :disabled="!!purchasingGoodsId" :loading="purchasingGoodsId === g.id" @click="openBuy(g)">
             购买
-          </NButton>
+          </BaseButton>
         </div>
       </div>
     </NCard>

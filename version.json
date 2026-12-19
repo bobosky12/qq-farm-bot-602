@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 67,
-  "patch": 18,
-  "build": 502,
-  "version": "3.67.18",
-  "updatedAt": "2026-12-19T16:49:38.392Z",
+  "patch": 19,
+  "build": 503,
+  "version": "3.67.19",
+  "updatedAt": "2026-12-19T17:04:03.880Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.67.19",
+      "build": 503,
+      "date": "2026-12-20",
+      "summary": "前端重设计补齐二：按钮与表单控件全部换成基础组件",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.67.18",
       "build": 502,

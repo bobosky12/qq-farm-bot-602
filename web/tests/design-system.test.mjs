@@ -283,12 +283,12 @@ test('令牌没有落空：var(--x) 都有定义', () => {
   assert.deepEqual(undefinedTokens, ALLOWED_UNDEFINED_TOKENS, '新增的 var(--x) 必须有定义；动态写入的令牌请登记到白名单')
 })
 
-test('Naive UI 依赖只减不增', () => {
+test('Naive UI 只留给重型控件，按钮与表单控件已清零', () => {
   const sources = collectSourceFiles().map(file => readFileSync(file, 'utf8'))
   const naiveFiles = sources.filter(source => /naive-ui/.test(source)).length
-  const buttonFiles = sources.filter(source => /naive-ui\/es\/button/.test(source)).length
-  assert.ok(naiveFiles <= 65, `引用 naive-ui 的文件数涨到 ${naiveFiles}（基线 65）`)
-  assert.ok(buttonFiles <= 45, `引用 NButton 的文件数涨到 ${buttonFiles}（基线 45），简单按钮请用 BaseButton`)
+  assert.ok(naiveFiles <= 41, `引用 naive-ui 的文件数涨到 ${naiveFiles}（基线 41）`)
+  const simple = sources.flatMap(source => [...source.matchAll(/<N(?:Button|Input|InputNumber|Switch|Select|Checkbox|CheckboxGroup|Radio|RadioGroup)(?=[\s/>])/g)].map(match => match[0]))
+  assert.deepEqual(simple, [], '按钮与表单控件必须用基础组件（BaseButton / BaseInput / BaseSelect / BaseSwitch / BaseCheckbox / BaseRadio）')
 })
 
 test('调色板工具类已全部换成令牌（冻结文件除外）', () => {

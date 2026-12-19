@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { NButton } from 'naive-ui/es/button'
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import { useRanchActions, useRanchLoader } from '@/components/ranch/ranch-shared'
 import RanchGate from '@/components/ranch/RanchGate.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { useRanchStore } from '@/stores/ranch'
 
@@ -50,11 +50,11 @@ function place(entry: any) {
             <small>放置闪耀成体，获得对应色系光环加成</small>
           </div>
         </div>
-        <NButton circle quaternary size="small" title="刷新装扮" aria-label="刷新装扮" :loading="loading" @click="refresh">
+        <BaseButton variant="ghost" size="sm" title="刷新装扮" aria-label="刷新装扮" :loading="loading" circle @click="refresh">
           <template #icon>
             <span class="i-carbon-renew" />
           </template>
-        </NButton>
+        </BaseButton>
       </div>
 
       <EmptyState
@@ -140,9 +140,9 @@ function place(entry: any) {
               </div>
               <div class="decor-card__foot">
                 <span class="decor-card__slot">{{ entry.colorName }}光环</span>
-                <NButton size="small" type="primary" :disabled="disabled || full" @click="place(entry)">
+                <BaseButton size="sm" :disabled="disabled || full" @click="place(entry)">
                   {{ full ? '放置已满' : '放置' }}
-                </NButton>
+                </BaseButton>
               </div>
             </article>
           </div>

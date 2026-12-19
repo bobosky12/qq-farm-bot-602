@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { NButton } from 'naive-ui/es/button'
 import { storeToRefs } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import api, { getApiErrorMessage } from '@/api'
+import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseSelect from '@/components/ui/BaseSelect.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
@@ -112,9 +112,9 @@ function expPerHour(row: AnimalRow) {
         <span class="i-svg-spinners-90-ring-with-bg" />
       </div>
       <EmptyState v-else-if="!data" tone="error" title="牧场分析读取失败" :description="error" icon="i-carbon-warning-alt">
-        <NButton secondary @click="load">
+        <BaseButton variant="secondary" @click="load">
           重新读取
-        </NButton>
+        </BaseButton>
       </EmptyState>
       <template v-else>
         <div class="analytics-note">
@@ -127,9 +127,9 @@ function expPerHour(row: AnimalRow) {
           <input v-model="query" class="analytics-search" placeholder="搜索动物" aria-label="搜索动物">
           <BaseSelect v-model="sort" :options="sortOptions" class="analytics-sort" />
           <BaseSelect v-model="direction" :options="directionOptions" class="analytics-direction" />
-          <NButton size="tiny" secondary @click="load">
+          <BaseButton variant="secondary" size="sm" @click="load">
             刷新
-          </NButton>
+          </BaseButton>
         </div>
 
         <div class="analytics-table-wrap">

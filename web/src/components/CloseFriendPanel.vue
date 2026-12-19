@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { CloseFriendDto, CloseFriendRelationOptionDto } from '@/stores/close-friend'
-import { NButton } from 'naive-ui/es/button'
 import { NModal } from 'naive-ui/es/modal'
 import { NPopconfirm } from 'naive-ui/es/popconfirm'
-import { NSelect } from 'naive-ui/es/select'
 import { storeToRefs } from 'pinia'
 import { computed, onMounted, ref, watch } from 'vue'
 import ConfirmModal from '@/components/ConfirmModal.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
+import BaseSelect from '@/components/ui/BaseSelect.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { useAccountStore } from '@/stores/account'
 import { useCloseFriendStore } from '@/stores/close-friend'
@@ -399,20 +399,12 @@ onMounted(() => {
         <span class="cf-summary__icon i-carbon-user-multiple" />
         可建立 <strong>{{ candidates.length }}</strong> 人
       </span>
-      <NButton
-        class="cf-summary__refresh"
-        secondary
-        size="small"
-        :loading="loading"
-        :disabled="!currentAccountId || !currentAccountRunning"
-        title="重新读取密友数据"
-        @click="load(true)"
-      >
+      <BaseButton variant="secondary" class="cf-summary__refresh" size="sm" :loading="loading" :disabled="!currentAccountId || !currentAccountRunning" title="重新读取密友数据" @click="load(true)">
         <template #icon>
           <span class="i-carbon-renew" />
         </template>
         刷新
-      </NButton>
+      </BaseButton>
     </div>
 
     <EmptyState v-if="!currentAccountId" title="请先选择账号" description="选择账号后读取密友数据" icon="i-carbon-user-avatar" bare />
@@ -504,34 +496,15 @@ onMounted(() => {
             </div>
 
             <div class="cf-friend__ops">
-              <NButton
-                v-if="friend.rewardClaimable"
-                size="small"
-                type="primary"
-                :loading="busyGid === friend.gid"
-                :disabled="!!busyGid && busyGid !== friend.gid"
-                @click="claimLevelReward(friend)"
-              >
+              <BaseButton v-if="friend.rewardClaimable" size="sm" :loading="busyGid === friend.gid" :disabled="!!busyGid && busyGid !== friend.gid" @click="claimLevelReward(friend)">
                 领 {{ friend.relationLevel }} 级奖
-              </NButton>
-              <NButton
-                size="small"
-                secondary
-                :disabled="!!busyGid"
-                @click="openRemark(friend.gid, friend.name, friend.remark, friend.relationType)"
-              >
+              </BaseButton>
+              <BaseButton variant="secondary" size="sm" :disabled="!!busyGid" @click="openRemark(friend.gid, friend.name, friend.remark, friend.relationType)">
                 改称谓
-              </NButton>
-              <NButton
-                size="small"
-                secondary
-                type="error"
-                :loading="busyGid === friend.gid"
-                :disabled="!!busyGid && busyGid !== friend.gid"
-                @click="askDissolve(friend.gid, friend.name)"
-              >
+              </BaseButton>
+              <BaseButton variant="danger" size="sm" :loading="busyGid === friend.gid" :disabled="!!busyGid && busyGid !== friend.gid" @click="askDissolve(friend.gid, friend.name)">
                 解除
-              </NButton>
+              </BaseButton>
             </div>
           </li>
         </ul>
@@ -577,14 +550,14 @@ onMounted(() => {
               </p>
             </div>
             <div class="cf-row__ops">
-              <NButton size="tiny" type="primary" secondary :loading="busyGid === app.gid" :disabled="!!busyGid" @click="acceptFriend(app.gid)">
+              <BaseButton variant="secondary" size="sm" :loading="busyGid === app.gid" :disabled="!!busyGid" @click="acceptFriend(app.gid)">
                 接受
-              </NButton>
+              </BaseButton>
               <NPopconfirm @positive-click="rejectFriend(app.gid)">
                 <template #trigger>
-                  <NButton size="tiny" quaternary :disabled="!!busyGid">
+                  <BaseButton variant="ghost" size="sm" :disabled="!!busyGid">
                     拒绝
-                  </NButton>
+                  </BaseButton>
                 </template>
                 拒绝 {{ app.name || `GID:${app.gid}` }} 的密友申请？
               </NPopconfirm>
@@ -631,9 +604,9 @@ onMounted(() => {
               </p>
             </div>
             <div class="cf-row__ops">
-              <NButton size="tiny" secondary :loading="busyGid === cand.gid" :disabled="!!busyGid" @click="openRelation(cand.gid, cand.name)">
+              <BaseButton variant="secondary" size="sm" :loading="busyGid === cand.gid" :disabled="!!busyGid" @click="openRelation(cand.gid, cand.name)">
                 建立关系
-              </NButton>
+              </BaseButton>
             </div>
           </li>
         </ul>
@@ -677,20 +650,12 @@ onMounted(() => {
               </p>
             </div>
             <span class="cf-row__time">{{ formatTime(item.createdAt) }}</span>
-            <NButton
-              size="tiny"
-              secondary
-              class="cf-claim"
-              :type="isClaimed(item) ? 'default' : 'primary'"
-              :loading="claimingKey === interactionKey(item)"
-              :disabled="isClaimed(item) || (!!claimingKey && claimingKey !== interactionKey(item))"
-              @click="claimReward(item)"
-            >
+            <BaseButton :variant="isClaimed(item) ? 'secondary' : 'primary'" size="sm" class="cf-claim" :loading="claimingKey === interactionKey(item)" :disabled="isClaimed(item) || (!!claimingKey && claimingKey !== interactionKey(item))" @click="claimReward(item)">
               <template #icon>
                 <img src="/friend-assets/icon-heart.png" alt="" width="13" height="11">
               </template>
               {{ isClaimed(item) ? '已领取' : '领奖' }}
-            </NButton>
+            </BaseButton>
           </li>
         </ul>
       </section>
@@ -707,8 +672,8 @@ onMounted(() => {
           称谓是固定选项（与游戏内「选择称谓」一致），选项由服务端下发，不能自由填写。
           当前对象：{{ remarkModal.name || remarkModal.gid }}
         </p>
-        <NSelect
-          v-model:value="remarkModal.value"
+        <BaseSelect
+          v-model="remarkModal.value"
           :options="remarkSelectOptions"
           :style="{ width: '100%' }"
           :disabled="remarkSelectOptions.length === 0"
@@ -722,12 +687,12 @@ onMounted(() => {
         </p>
         <template #footer>
           <div class="cf-remark-actions">
-            <NButton size="small" secondary @click="closeRemark">
+            <BaseButton variant="secondary" size="sm" @click="closeRemark">
               取消
-            </NButton>
-            <NButton size="small" type="primary" :disabled="remarkSelectOptions.length === 0" @click="saveRemark">
+            </BaseButton>
+            <BaseButton size="sm" :disabled="remarkSelectOptions.length === 0" @click="saveRemark">
               保存
-            </NButton>
+            </BaseButton>
           </div>
         </template>
       </NModal>
@@ -772,12 +737,12 @@ onMounted(() => {
         </p>
         <template #footer>
           <div class="cf-remark-actions">
-            <NButton size="small" secondary @click="closeRelation">
+            <BaseButton variant="secondary" size="sm" @click="closeRelation">
               取消
-            </NButton>
-            <NButton size="small" type="primary" @click="confirmRelation">
+            </BaseButton>
+            <BaseButton size="sm" @click="confirmRelation">
               发送申请
-            </NButton>
+            </BaseButton>
           </div>
         </template>
       </NModal>
@@ -1150,11 +1115,7 @@ onMounted(() => {
   padding: 4px 0;
   border: 1px solid var(--cf-line);
   border-radius: 10px;
-  background: linear-gradient(
-    180deg,
-    var(--ui-surface-soft),
-    var(--ui-surface-soft)
-  );
+  background: linear-gradient(180deg, var(--ui-surface-soft), var(--ui-surface-soft));
 
   background: linear-gradient(
     180deg,

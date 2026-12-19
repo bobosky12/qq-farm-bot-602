@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { NButton } from 'naive-ui/es/button'
 import { storeToRefs } from 'pinia'
 import { computed, watch } from 'vue'
 import { BUCKETS, formatCount, formatDuration, formatHours, RANCH_IMAGE, useRanchActions, useRanchClock, useRanchLoader } from '@/components/ranch/ranch-shared'
@@ -112,25 +111,25 @@ function target(animal: any) {
             <small class="ranch-head__count">{{ animals.length }} / {{ capacity }}</small>
           </h3>
           <div class="ranch-actions">
-            <NButton :disabled="disabled || !hazards" :title="cleanHint" @click="requestDirect('clean')">
+            <BaseButton variant="secondary" :disabled="disabled || !hazards" :title="cleanHint" @click="requestDirect('clean')">
               <span class="i-carbon-clean" />一键清理
-            </NButton>
+            </BaseButton>
             <RanchFeedMenu :buckets="buckets" :limited-can-used="normalCanUsed" :disabled="!!feedHint" @feed="(bucketType, produceAfterFeed) => requestDirect('feed', { all: true, bucketType, produceAfterFeed })">
-              <NButton aria-haspopup="menu" :disabled="!!feedHint" :title="feedHint">
+              <BaseButton variant="secondary" aria-haspopup="menu" :disabled="!!feedHint" :title="feedHint">
                 <span class="i-carbon-time" aria-hidden="true" />一键喂养
-              </NButton>
+              </BaseButton>
             </RanchFeedMenu>
-            <NButton :disabled="disabled || !canProduce" :title="produceHint" @click="requestDirect('produce', { all: true })">
+            <BaseButton variant="secondary" :disabled="disabled || !canProduce" :title="produceHint" @click="requestDirect('produce', { all: true })">
               <span class="i-carbon-circle-dash" />一键生产
-            </NButton>
-            <NButton type="primary" :disabled="disabled || !canHarvest" :title="harvestHint" @click="requestDirect('harvest', { all: true })">
+            </BaseButton>
+            <BaseButton :disabled="disabled || !canHarvest" :title="harvestHint" @click="requestDirect('harvest', { all: true })">
               <span class="i-carbon-flash" />一键收获
-            </NButton>
-            <NButton circle quaternary title="刷新牧场" aria-label="刷新牧场" :loading="loading" :disabled="disabled" @click="refresh">
+            </BaseButton>
+            <BaseButton variant="ghost" title="刷新牧场" aria-label="刷新牧场" :loading="loading" :disabled="disabled" circle @click="refresh">
               <template #icon>
                 <span class="i-carbon-renew" />
               </template>
-            </NButton>
+            </BaseButton>
           </div>
         </div>
 

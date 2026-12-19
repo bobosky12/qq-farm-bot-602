@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { NButton } from 'naive-ui/es/button'
 import { NCard } from 'naive-ui/es/card'
 import { NModal } from 'naive-ui/es/modal'
 import { storeToRefs } from 'pinia'
@@ -11,6 +10,7 @@ import BookTile from '@/components/illustrated/BookTile.vue'
 import BookToolbar from '@/components/illustrated/BookToolbar.vue'
 import { formatCount, useRanchActions, useRanchLoader } from '@/components/ranch/ranch-shared'
 import RanchGate from '@/components/ranch/RanchGate.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { useAccountStore } from '@/stores/account'
 import { useRanchStore } from '@/stores/ranch'
@@ -188,20 +188,20 @@ async function scrollToNext() {
           :hint="overview.hint"
         >
           <template #actions>
-            <NButton v-if="isGiant" secondary @click="detailsOpen = true">
+            <BaseButton v-if="isGiant" variant="secondary" @click="detailsOpen = true">
               奖励详情
-            </NButton>
-            <NButton v-if="claimable" type="primary" :disabled="disabled || clearing" @click="request('claimIllustrated', { kind })">
+            </BaseButton>
+            <BaseButton v-if="claimable" :disabled="disabled || clearing" @click="request('claimIllustrated', { kind })">
               领取奖励
-            </NButton>
-            <NButton v-if="isGiant && hasUnreadGiant" secondary :loading="clearing" :disabled="disabled" @click="clearGiantNew">
+            </BaseButton>
+            <BaseButton v-if="isGiant && hasUnreadGiant" variant="secondary" :loading="clearing" :disabled="disabled" @click="clearGiantNew">
               全部已读
-            </NButton>
-            <NButton secondary :loading="loading" :disabled="clearing" aria-label="刷新图鉴" title="刷新图鉴" @click="refresh">
+            </BaseButton>
+            <BaseButton variant="secondary" :loading="loading" :disabled="clearing" aria-label="刷新图鉴" title="刷新图鉴" @click="refresh">
               <template #icon>
                 <span class="i-carbon-renew" />
               </template>
-            </NButton>
+            </BaseButton>
           </template>
           <template v-if="isShiny">
             <template v-if="shinyBook?.buffs?.length">
@@ -301,9 +301,9 @@ async function scrollToNext() {
               </div>
             </div>
             <template v-if="claimable" #footer>
-              <NButton block type="primary" :disabled="disabled" @click="detailsOpen = false; request('claimIllustrated', { kind })">
+              <BaseButton block :disabled="disabled" @click="detailsOpen = false; request('claimIllustrated', { kind })">
                 领取奖励
-              </NButton>
+              </BaseButton>
             </template>
           </NCard>
         </NModal>
