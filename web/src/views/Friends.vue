@@ -1053,7 +1053,7 @@ async function handleBatchAddKnownFriendGids() {
 
 <template>
   <div class="page-stack friends-page">
-    <FarmPageHeader title="好友" description="好友、黑名单、访客与密友，都在这里。" icon="i-carbon-user-multiple" art="scene-farm" />
+    <FarmPageHeader title="好友" description="好友、黑名单、访客与密友，都在这里。" icon="i-carbon-user-multiple" />
     <PageTabs :value="activeTab" @update:value="setActiveTab">
       <NTab v-for="tab in TABS" :key="tab.key" :name="tab.key">
         <span class="inline-flex items-center gap-2">

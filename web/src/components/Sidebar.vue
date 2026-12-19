@@ -312,15 +312,19 @@ watch(
 <style scoped>
 .farm-sidebar {
   position: fixed;
-  inset: 0 auto 0 0;
+  inset: 12px auto 12px 12px;
   z-index: 50;
   display: flex;
   flex-direction: column;
   width: min(272px, 90vw);
-  height: 100dvh;
-  padding: 12px;
-  border-right: var(--game-stroke-width) solid var(--game-stroke);
-  background: var(--mat-paper);
+  height: calc(100dvh - 24px);
+  padding: 16px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--ui-radius-card);
+  background: var(--surface-1);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   transform: translateX(-100%);
   transition: transform 180ms ease;
 }
@@ -339,8 +343,7 @@ watch(
   height: 40px;
   flex: none;
   overflow: hidden;
-  border-radius: 12px;
-  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: 14px;
   background: var(--theme-gradient);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--theme-primary) 24%, transparent);
 }
@@ -371,15 +374,15 @@ watch(
   height: 1px;
   flex: none;
   margin: 0 4px 8px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--theme-primary) 45%, transparent), transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--theme-primary) 30%, transparent), transparent);
 }
 .farm-scene-switch {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
+  gap: 2px;
   margin: 0 4px 12px;
   padding: 4px;
-  border-radius: var(--ui-radius-control);
+  border-radius: 999px;
   background: var(--surface-3);
 }
 .farm-scene-option {
@@ -387,9 +390,9 @@ watch(
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 36px;
-  border: var(--game-stroke-width) solid transparent;
-  border-radius: 12px;
+  min-height: 34px;
+  border: 0;
+  border-radius: 999px;
   color: var(--muted-text);
   font-size: 13px;
   font-weight: 650;
@@ -401,10 +404,9 @@ watch(
   color: var(--theme-text);
 }
 .farm-scene-option.is-active {
-  background: var(--theme-gradient);
-  border-color: var(--game-stroke);
-  color: var(--theme-on-primary);
-  box-shadow: var(--game-press-shadow-sm);
+  background: var(--glass-fill-strong);
+  color: var(--theme-primary);
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
 }
 .farm-navigation {
   flex: 1;
@@ -420,9 +422,9 @@ watch(
   gap: 10px;
   min-height: 40px;
   margin-bottom: 2px;
-  padding: 4px 8px;
-  border: var(--game-stroke-width) solid transparent;
-  border-radius: var(--ui-radius-control);
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
   color: var(--muted-text);
   font-size: 14px;
   font-weight: 500;
@@ -454,16 +456,15 @@ watch(
   color: var(--theme-text);
 }
 .farm-nav-item.is-active {
-  border-color: var(--game-stroke);
-  background: var(--theme-gradient);
-  color: var(--theme-on-primary);
-  box-shadow: var(--game-press-shadow-sm);
+  background: var(--glass-fill-strong);
+  color: var(--theme-text);
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
   font-weight: 650;
   opacity: 1;
 }
 .farm-nav-item.is-active .farm-nav-icon {
-  background: color-mix(in srgb, var(--theme-on-primary) 18%, transparent);
-  color: var(--theme-on-primary);
+  background: color-mix(in srgb, var(--theme-primary) 14%, transparent);
+  color: var(--theme-primary);
   box-shadow: none;
 }
 .farm-sidebar-footer {
@@ -471,7 +472,7 @@ watch(
   flex: none;
   margin-top: 10px;
   padding: 12px 8px 0;
-  border-top: var(--game-stroke-width) solid var(--game-stroke-soft);
+  border-top: 1px solid var(--surface-border);
 }
 @media (min-width: 1024px) {
   .farm-sidebar {
@@ -479,7 +480,8 @@ watch(
     z-index: 35;
     flex-shrink: 0;
     width: 240px;
-    height: 100%;
+    height: calc(100% - 24px);
+    margin: 12px 0 12px 12px;
     transform: none;
   }
 }

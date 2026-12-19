@@ -19,7 +19,7 @@ const currentTab = computed<BookTab>({
 
 <template>
   <div class="page-stack">
-    <FarmPageHeader title="图鉴" description="作物、超变与藏品，都记在这里。" icon="i-carbon-book" art="scene-farm" />
+    <FarmPageHeader title="图鉴" description="作物、超变与藏品，都记在这里。" icon="i-carbon-book" />
     <PageTabs v-model:value="currentTab">
       <NTab name="crop">
         <span class="inline-flex items-center gap-2"><span class="i-carbon-sprout" />作物图鉴</span>

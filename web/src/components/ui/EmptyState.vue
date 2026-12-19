@@ -47,12 +47,12 @@ const art = computed(() => {
   align-items: center;
   gap: 6px;
   padding: 44px 20px;
-  border: 1px solid var(--ui-border);
+  border: 1px solid var(--glass-border);
   border-radius: var(--ui-radius-card);
-  background: var(--ui-surface);
-  box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
-    var(--ui-shadow-sm);
+  background: var(--surface-1);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   text-align: center;
 }
 

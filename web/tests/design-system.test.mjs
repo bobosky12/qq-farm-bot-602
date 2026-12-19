@@ -13,6 +13,7 @@ const store = read('src/stores/app.ts')
 const html = read('index.html')
 const design = read('src/styles/evolution-design.css')
 const game = read('src/styles/game-design.css')
+const glass = read('src/styles/liquid-glass.css')
 const main = read('src/main.ts')
 const personal = read('src/views/Personal.vue')
 const pet = read('src/views/Pet.vue')
@@ -144,20 +145,22 @@ test('主题 store 接主题系统，并守住服务端回包', () => {
   assert.doesNotMatch(store, /login-links/)
 })
 
-test('设计令牌：游戏化圆角、描边、按压与场景色', () => {
-  assert.match(game, /--ui-radius-card: 22px/)
-  assert.match(game, /--ui-radius-control: 14px/)
-  assert.match(game, /--game-stroke-width: 2px/)
-  assert.match(game, /--game-press-shadow: 0 4px 0 var\(--game-stroke\)/)
-  for (const token of ['--scene-sky', '--scene-grass', '--scene-soil', '--scene-wood', '--mat-paper'])
-    assert.match(game, new RegExp(`${token}:`), `缺少令牌 ${token}`)
-  // 农场全屏背景保持关闭：插画只出现在页头与空态，不铺满整页。
+test('设计令牌：液态玻璃的圆角与材质，描边与按压已停用', () => {
+  assert.match(glass, /--ui-radius-card: 28px/)
+  assert.match(glass, /--ui-radius-control: 18px/)
+  // 墨线与按压整体停用：页面里引用这些令牌的规则自动变平。
+  assert.match(glass, /--game-stroke-width: 0/)
+  assert.match(glass, /--game-press-shadow: none/)
+  for (const token of ['--glass-fill', '--glass-edge', '--glass-blur', '--glass-shadow', '--tone-blue'])
+    assert.match(glass, new RegExp(`${token}:`), `缺少令牌 ${token}`)
+  // 农场全屏背景保持关闭：插画只出现在空态，不铺满整页。
   assert.match(design, /\.app-shell::before \{\s*display: none !important;/)
-  // 设计层必须按顺序导入：旧样式 → evolution 令牌 → 游戏化层。
+  // 设计层必须按顺序导入：旧样式 → evolution 令牌 → 游戏化层 → 液态玻璃层。
   const styleIndex = main.indexOf(`'./style.css'`)
   const designIndex = main.indexOf(`'./styles/evolution-design.css'`)
   const gameIndex = main.indexOf(`'./styles/game-design.css'`)
-  assert.ok(styleIndex >= 0 && designIndex > styleIndex && gameIndex > designIndex, '设计层必须按顺序导入')
+  const glassIndex = main.indexOf(`'./styles/liquid-glass.css'`)
+  assert.ok(styleIndex >= 0 && designIndex > styleIndex && gameIndex > designIndex && glassIndex > gameIndex, '设计层必须按顺序导入')
 })
 
 test('插画只用 CSS 变量着色，且不带 id', () => {
@@ -173,29 +176,29 @@ test('插画只用 CSS 变量着色，且不带 id', () => {
   assert.match(emptyState, /<GameIllustration/)
 })
 
-test('页签统一成药丸：选中态用主题色填充', () => {
-  assert.match(design, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,160}color: var\(--theme-on-primary\) !important/)
-  assert.match(design, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,160}background: var\(--theme-primary\) !important/)
-  assert.match(game, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,160}border-color: var\(--game-stroke\) !important/)
+test('页签统一成胶囊：选中态是玻璃滑块', () => {
+  assert.match(glass, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,200}color: var\(--theme-primary\) !important/)
+  assert.match(glass, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,200}background: var\(--glass-fill-strong\) !important/)
+  assert.match(glass, /\.segmented-item\[aria-pressed='true'\][\s\S]{0,200}background: var\(--glass-fill-strong\)/)
+  // 页面自绘的页签仍是主题色填充的胶囊，描边与按压阴影已随令牌停用。
   assert.match(personal, /\.personal-tab\.is-active \{[\s\S]{0,200}background: var\(--theme-primary\)/)
-  assert.match(personal, /\.personal-tab\.is-active \{[\s\S]{0,240}border-color: var\(--game-stroke\)/)
   assert.match(pet, /\.farm-page-tabs > button\[aria-pressed='true'\] \{[\s\S]{0,200}background: var\(--theme-primary\)/)
-  assert.match(pet, /\.farm-page-tabs > button\[aria-pressed='true'\] \{[\s\S]{0,240}border-color: var\(--game-stroke\)/)
 })
 
-test('外壳与页头走游戏化令牌', () => {
-  // 侧栏：墨线分隔，选中项是主题渐变 + 墨线 + 按压。
-  assert.match(sidebar, /border-right: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
-  assert.match(sidebar, /\.farm-nav-item\.is-active \{[\s\S]{0,240}background: var\(--theme-gradient\)/)
-  assert.match(sidebar, /\.farm-nav-item\.is-active \{[\s\S]{0,240}color: var\(--theme-on-primary\)/)
-  // 顶栏与页面容器。
-  assert.match(layout, /border-bottom: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
+test('外壳与页头走液态玻璃令牌', () => {
+  // 侧栏：脱离边缘的玻璃板，选中项是玻璃胶囊。
+  assert.match(sidebar, /border: 1px solid var\(--glass-border\)/)
+  assert.match(sidebar, /backdrop-filter: var\(--glass-blur\)/)
+  assert.match(sidebar, /\.farm-nav-item\.is-active \{[\s\S]{0,240}background: var\(--glass-fill-strong\)/)
+  assert.match(sidebar, /\.farm-nav-item\.is-active \{[\s\S]{0,240}color: var\(--theme-text\)/)
+  // 顶栏透明、页面容器留白不变。
+  assert.match(layout, /background: transparent/)
   assert.match(layout, /padding: var\(--page-pad-y\) var\(--page-pad-x\)/)
-  // 页头插画牌匾。
-  assert.match(header, /<GameIllustration v-if="art"/)
-  assert.match(header, /\.farm-page-header\.has-art \{[\s\S]{0,240}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
-  assert.match(personal, /art="scene-farm"/)
-  assert.match(pet, /art="scene-ranch"/)
+  // 页头不再挂插画牌匾，只保留标题、描述与操作区。
+  assert.doesNotMatch(header, /GameIllustration/)
+  assert.match(header, /\.farm-page-header--scene \{[\s\S]{0,240}background: var\(--surface-1\)/)
+  assert.doesNotMatch(personal, /art="scene-farm"/)
+  assert.doesNotMatch(pet, /art="scene-ranch"/)
 })
 
 test('基础组件是原生控件，不再套 naive-ui', () => {
@@ -224,10 +227,10 @@ test('P0 页面接入游戏化基元', () => {
 })
 
 test('P1 页面与盘面接入游戏化基元', () => {
-  // 商城、图鉴、牧场用插画页头；分析与流水用普通页头。
-  assert.match(gameMall, /<FarmPageHeader[^>]*art="scene-shop"/)
-  assert.match(illustrated, /<FarmPageHeader[^>]*art="scene-farm"/)
-  assert.match(ranch, /<FarmPageHeader[^>]*art="scene-ranch"/)
+  // 商城、图鉴、牧场与分析页统一用无插画的页头。
+  assert.match(gameMall, /<FarmPageHeader title="游戏商城"/)
+  assert.match(illustrated, /<FarmPageHeader title="图鉴"/)
+  assert.match(ranch, /<FarmPageHeader title="我的牧场"/)
   assert.match(analytics, /<FarmPageHeader title="数据分析"/)
   // 盘面：场景底图改为主题色现画，保留一键切回官方底图的开关；外框与气泡走墨线。
   assert.match(farmScene, /const USE_OFFICIAL_FIELD_BASE = false/)
@@ -317,7 +320,7 @@ test('调色板工具类已全部换成令牌（冻结文件除外）', () => {
 })
 
 test('页面 chrome 不再残留农场绿硬编码', () => {
-  const files = { personal, pet, settings, sidebar, toast, design, game }
+  const files = { personal, pet, settings, sidebar, toast, design, game, glass }
   for (const [name, source] of Object.entries(files))
     assert.doesNotMatch(source, FARM_GREEN, `${name} 仍残留农场绿硬编码`)
 })

@@ -1,0 +1,339 @@
+/* 液态玻璃设计层（方向 D）
+ *
+ * 在 evolution 令牌之上重定义形状、材质与控件外观：
+ *   - 卡片与浮层改成半透明玻璃（背景模糊 + 边缘高光 + 轻阴影），圆角放大到 28px；
+ *   - 墨线描边、可按压阴影、纸面材质全部停用（令牌归零，页面里引用它们的规则自动变平）；
+ *   - 按钮、页签、分段控件统一成胶囊；
+ *   - 保留八套主题：玻璃的底色与高光跟着主题走，页面底色只带一点主题色。
+ *
+ * 必须在 game-design.css 之后导入：同名规则靠顺序覆盖。
+ */
+
+:root {
+  /* 形状：卡片 28、控件 18、内层 14，页签与按钮走胶囊 */
+  --ui-radius-card: 28px;
+  --ui-radius-control: 18px;
+  --ui-radius-inner: 14px;
+  --theme-radius-sm: 12px;
+  --theme-radius-md: 18px;
+  --theme-radius-lg: 28px;
+  --theme-radius-xl: 28px;
+  --farm-radius: 28px;
+
+  /* 描边与按压：整体停用，页面里引用这些令牌的规则会自动变平 */
+  --game-stroke-width: 0;
+  --game-stroke: transparent;
+  --game-stroke-soft: transparent;
+  --game-press-shadow: none;
+  --game-press-shadow-sm: none;
+  --game-press-offset: 0;
+
+  /* 材质：纸面与牌匾都退回纯色表面 */
+  --mat-paper: var(--surface-1);
+  --mat-plaque: var(--theme-primary);
+
+  /* 玻璃：底色、边缘高光、模糊强度 */
+  --glass-fill: color-mix(in srgb, #ffffff 62%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #ffffff 80%, transparent);
+  --glass-border: color-mix(in srgb, #ffffff 70%, transparent);
+  --glass-edge:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 95%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #ffffff 40%, transparent),
+    inset 1px 0 0 color-mix(in srgb, #ffffff 60%, transparent),
+    inset -1px 0 0 color-mix(in srgb, #ffffff 30%, transparent);
+  --glass-blur: blur(40px) saturate(180%);
+  --glass-shadow: 0 18px 40px rgba(31, 45, 90, 0.12), 0 2px 6px rgba(31, 45, 90, 0.06);
+  --glass-shadow-soft: 0 6px 16px rgba(31, 45, 90, 0.08);
+
+  /* 表面：整体换成玻璃底 */
+  --surface-1: var(--glass-fill);
+  --surface-2: var(--glass-fill-strong);
+  --surface-3: color-mix(in srgb, #ffffff 45%, transparent);
+  --surface-border: rgba(31, 45, 90, 0.08);
+  --surface-border-strong: rgba(31, 45, 90, 0.14);
+  --surface-shadow: var(--glass-shadow);
+  --surface-shadow-soft: var(--glass-shadow-soft);
+  --input-bg: var(--glass-fill-strong);
+  --chrome-bg: color-mix(in srgb, #ffffff 55%, transparent);
+  --panel-glow: transparent;
+
+  /* 柔和彩：指标卡与盘面状态用，饱和度压低 */
+  --tint-blue: #0a84ff;
+  --tint-green: #34c759;
+  --tint-orange: #ff9f0a;
+  --tint-pink: #ff375f;
+  --tone-blue: color-mix(in srgb, var(--tint-blue) 12%, var(--glass-fill));
+  --tone-green: color-mix(in srgb, var(--tint-green) 12%, var(--glass-fill));
+  --tone-orange: color-mix(in srgb, var(--tint-orange) 12%, var(--glass-fill));
+  --tone-pink: color-mix(in srgb, var(--tint-pink) 12%, var(--glass-fill));
+
+  /* 页面底色：只带一点主题色的浅色渐变，玻璃才有东西可透 */
+  --app-bg: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--theme-primary) 9%, #ffffff) 0%,
+    #ffffff 46%,
+    color-mix(in srgb, var(--theme-secondary) 8%, #ffffff) 100%
+  );
+
+  /* 标题字体回到系统无衬线，不再用手写感衬线体 */
+  --font-display: inherit;
+
+  /* 宽松密度 */
+  --page-pad-x: 28px;
+  --page-pad-y: 24px;
+  --stack-gap: 20px;
+  --card-pad: 22px;
+
+  /* 动效：去掉弹跳，只留轻微缩放 */
+  --motion-press: 120ms;
+  --motion-pop: 200ms;
+  --ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --glass-fill: color-mix(in srgb, #ffffff 8%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #ffffff 14%, transparent);
+  --glass-border: color-mix(in srgb, #ffffff 16%, transparent);
+  --glass-edge:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 28%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #ffffff 8%, transparent),
+    inset 1px 0 0 color-mix(in srgb, #ffffff 16%, transparent),
+    inset -1px 0 0 color-mix(in srgb, #ffffff 6%, transparent);
+  --glass-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --glass-shadow-soft: 0 6px 16px rgba(0, 0, 0, 0.3);
+  --surface-border: rgba(255, 255, 255, 0.12);
+  --surface-border-strong: rgba(255, 255, 255, 0.2);
+  --chrome-bg: color-mix(in srgb, #ffffff 6%, transparent);
+  --tone-blue: color-mix(in srgb, var(--tint-blue) 20%, var(--glass-fill));
+  --tone-green: color-mix(in srgb, var(--tint-green) 20%, var(--glass-fill));
+  --tone-orange: color-mix(in srgb, var(--tint-orange) 20%, var(--glass-fill));
+  --tone-pink: color-mix(in srgb, var(--tint-pink) 20%, var(--glass-fill));
+  --app-bg: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--theme-primary) 14%, #0b0d14) 0%,
+    #0b0d14 50%,
+    color-mix(in srgb, var(--theme-secondary) 12%, #0b0d14) 100%
+  );
+}
+
+/* ---------- 卡片与浮层：玻璃 ---------- */
+.ui-card,
+.farm-card,
+.farm-panel,
+.cartoon-card:not(.land-card),
+.n-card {
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--ui-radius-card) !important;
+  background: var(--surface-1) !important;
+  box-shadow: var(--glass-edge), var(--glass-shadow) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.ui-card-elevated,
+.n-modal,
+.n-dialog,
+.n-drawer,
+.n-popover:not(.n-popover--raw):not(.n-tooltip),
+.n-dropdown-menu {
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--ui-radius-card) !important;
+  background: var(--surface-2) !important;
+  box-shadow: var(--glass-edge), var(--glass-shadow) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.ui-subtle-panel,
+.glass-panel {
+  border: 1px solid var(--surface-border);
+  border-radius: var(--ui-radius-card);
+  background: var(--surface-3);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* 指标卡：去掉渐变高光，改成纯玻璃；带 tone-* 时铺一层柔和彩 */
+.metric-card::before {
+  display: none;
+}
+
+.metric-card.tone-blue {
+  background: var(--tone-blue) !important;
+}
+
+.metric-card.tone-green {
+  background: var(--tone-green) !important;
+}
+
+.metric-card.tone-orange {
+  background: var(--tone-orange) !important;
+}
+
+.metric-card.tone-pink {
+  background: var(--tone-pink) !important;
+}
+
+/* ---------- 输入类控件 ---------- */
+.n-input,
+.n-input-number,
+.n-base-selection {
+  --n-color: var(--input-bg) !important;
+  --n-color-focus: var(--input-bg) !important;
+  --n-border: 1px solid var(--surface-border) !important;
+  --n-border-hover: 1px solid var(--surface-border-strong) !important;
+  --n-border-focus: 1px solid var(--theme-primary) !important;
+  --n-border-radius: var(--ui-radius-control) !important;
+  --n-box-shadow-focus: 0 0 0 4px color-mix(in srgb, var(--theme-primary) 16%, transparent) !important;
+}
+
+/* ---------- 按钮：胶囊、无描边、无按压 ---------- */
+.game-btn {
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  font-weight: 600;
+  transition:
+    transform var(--motion-press) ease,
+    background 150ms ease,
+    color 150ms ease,
+    filter 150ms ease;
+}
+
+.game-btn:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+
+.game-btn:active:not(:disabled) {
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.game-btn--primary {
+  color: var(--theme-on-primary);
+  background: var(--theme-primary);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--theme-primary) 26%, transparent);
+}
+
+.game-btn--secondary {
+  color: var(--theme-text);
+  background: var(--glass-fill-strong);
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
+}
+
+.game-btn--outline {
+  color: var(--theme-text);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--surface-border-strong);
+}
+
+.game-btn--success {
+  color: #ffffff;
+  background: var(--ui-success);
+}
+
+.game-btn--danger {
+  color: #ffffff;
+  background: var(--ui-danger);
+}
+
+.game-btn--warning {
+  color: #ffffff;
+  background: var(--ui-warning-fill);
+}
+
+.game-btn--circle {
+  border-radius: 999px;
+}
+
+.game-btn--ghost,
+.game-btn--text {
+  color: var(--theme-primary);
+  background: transparent;
+  box-shadow: none;
+}
+
+.game-btn--ghost:hover:not(:disabled),
+.game-btn--text:hover:not(:disabled) {
+  text-decoration: none;
+  background: color-mix(in srgb, var(--theme-primary) 10%, transparent);
+}
+
+/* ---------- 页签：胶囊分段，选中态是白色滑块 ---------- */
+.page-tabs .n-tabs-tab {
+  padding: 7px 16px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: var(--muted-text) !important;
+  font-weight: 500;
+}
+
+.page-tabs .n-tabs-tab:hover {
+  color: var(--theme-text) !important;
+  background: color-mix(in srgb, var(--theme-text) 6%, transparent) !important;
+}
+
+.page-tabs .n-tabs-tab--active,
+.page-tabs .n-tabs-tab--active:hover {
+  color: var(--theme-primary) !important;
+  background: var(--glass-fill-strong) !important;
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft) !important;
+  font-weight: 600;
+}
+
+.page-tabs .n-tabs-tab--active * {
+  color: var(--theme-primary) !important;
+}
+
+.segmented {
+  padding: 4px;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+
+.segmented-item {
+  height: 2.125rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  color: var(--muted-text);
+  font-size: 0.8125rem;
+}
+
+.segmented-item:hover {
+  color: var(--theme-text);
+  background: transparent;
+}
+
+.segmented-item[aria-pressed='true'],
+.segmented-item.is-active {
+  color: var(--theme-primary);
+  background: var(--glass-fill-strong);
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
+}
+
+.dark .segmented-item[aria-pressed='true'],
+.dark .segmented-item.is-active {
+  color: var(--theme-primary);
+}
+
+/* ---------- 滚动条：更细更淡 ---------- */
+::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--theme-text) 18%, transparent);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--theme-text) 32%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-btn {
+    transition: none;
+  }
+
+  .game-btn:active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -76,7 +76,7 @@ useIntervalFn(() => {
 
 <template>
   <div class="mall-page page-stack">
-    <FarmPageHeader title="游戏商城" description="神秘商人、限时商店与道具，一处买齐。" icon="i-carbon-shopping-bag" art="scene-shop" />
+    <FarmPageHeader title="游戏商城" description="神秘商人、限时商店与道具，一处买齐。" icon="i-carbon-shopping-bag" />
     <PageTabs :value="activeTab" @update:value="selectTab">
       <NTab v-for="tab in tabs" :key="tab.key" :name="tab.key" :disabled="purchasing && activeTab !== tab.key">
         <span class="inline-flex items-center gap-2">

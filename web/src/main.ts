@@ -9,6 +9,7 @@ import 'virtual:uno.css'
 import './style.css'
 import './styles/evolution-design.css'
 import './styles/game-design.css'
+import './styles/liquid-glass.css'
 
 const app = createApp(App)
 const pinia = createPinia()

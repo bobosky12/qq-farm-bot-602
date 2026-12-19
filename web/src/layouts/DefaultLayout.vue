@@ -206,8 +206,8 @@ async function logout() {
   min-height: 70px;
   padding: 6px 24px;
   flex-shrink: 0;
-  border-bottom: var(--game-stroke-width) solid var(--game-stroke);
-  background: var(--mat-paper);
+  border-bottom: 0;
+  background: transparent;
   position: relative;
   z-index: 30;
 }
@@ -225,10 +225,9 @@ async function logout() {
   height: 30px;
   flex: none;
   place-items: center;
-  border: var(--game-stroke-width) solid var(--game-stroke);
-  border-radius: 10px;
+  border-radius: 12px;
   color: var(--theme-primary);
-  background: color-mix(in srgb, var(--theme-primary) 9%, transparent);
+  background: color-mix(in srgb, var(--theme-primary) 12%, transparent);
   font-size: 18px;
 }
 .farm-breadcrumb strong {
@@ -252,13 +251,13 @@ async function logout() {
   flex: none;
   place-items: center;
   border: 0;
-  border-radius: 10px;
+  border-radius: 999px;
   color: var(--muted-text);
-  background: transparent;
+  background: var(--surface-3);
   font-size: 19px;
   transition:
     color 150ms,
-    border-color 150ms;
+    background 150ms;
 }
 .farm-icon-button:hover {
   color: var(--theme-primary);
@@ -340,8 +339,8 @@ async function logout() {
     flex: none;
     gap: 2px;
     padding: 3px;
-    border: var(--game-stroke-width) solid var(--game-stroke);
-    border-radius: var(--ui-radius-control);
+    border: 0;
+    border-radius: 999px;
     background: var(--surface-3);
   }
   .mob-scene-option {
@@ -349,8 +348,8 @@ async function logout() {
     align-items: center;
     gap: 5px;
     padding: 7px 13px;
-    border: var(--game-stroke-width) solid transparent;
-    border-radius: 10px;
+    border: 0;
+    border-radius: 999px;
     background: transparent;
     color: var(--ui-muted);
     font-size: 13px;
@@ -362,10 +361,9 @@ async function logout() {
     font-size: 16px;
   }
   .mob-scene-option.is-active {
-    background: var(--theme-gradient);
-    border-color: var(--game-stroke);
-    color: var(--theme-on-primary);
-    box-shadow: var(--game-press-shadow-sm);
+    background: var(--glass-fill-strong);
+    color: var(--theme-primary);
+    box-shadow: var(--glass-edge), var(--glass-shadow-soft);
   }
   .mob-account {
     min-width: 0;
@@ -393,18 +391,20 @@ async function logout() {
   .farm-page-content {
     padding: 16px 16px 22px;
   }
-  /* evolution 底部导航：贴底、细边框、当前项用主题淡色。 */
+  /* 底部导航：悬浮玻璃胶囊，当前项用主题淡色。 */
   .farm-mobile-nav {
     display: flex;
     flex-shrink: 0;
     justify-content: space-around;
     gap: 2px;
-    margin: 0;
-    padding: 5px 10px calc(5px + env(safe-area-inset-bottom));
-    border-top: var(--game-stroke-width) solid var(--game-stroke);
-    border-radius: 0;
-    background: var(--mat-paper);
-    box-shadow: none;
+    margin: 0 12px calc(12px + env(safe-area-inset-bottom));
+    padding: 6px;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    box-shadow: var(--glass-edge), var(--glass-shadow);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
   }
   .farm-mobile-nav a {
     display: flex;
@@ -416,7 +416,7 @@ async function logout() {
     min-width: 0;
     min-height: 46px;
     padding: 4px 2px;
-    border-radius: 12px;
+    border-radius: 999px;
     font-size: 11px;
     color: var(--ui-subtle);
     text-decoration: none;
@@ -428,9 +428,9 @@ async function logout() {
     font-size: 22px;
   }
   .farm-mobile-nav .is-active {
-    color: var(--theme-on-primary);
-    background: var(--theme-gradient);
-    box-shadow: var(--game-press-shadow-sm);
+    color: var(--theme-primary);
+    background: color-mix(in srgb, var(--theme-primary) 12%, transparent);
+    box-shadow: none;
     font-weight: 650;
   }
 }

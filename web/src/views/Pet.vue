@@ -307,7 +307,7 @@ onMounted(load)
 
 <template>
   <section class="pet-page flex flex-col gap-3 lg:h-full lg:min-h-0 lg:flex-1 lg:overflow-hidden">
-    <FarmPageHeader scene title="宠物小屋" description="照顾守护伙伴，备好每一天的补给。" icon="i-fas-paw" art="scene-ranch">
+    <FarmPageHeader scene title="宠物小屋" description="照顾守护伙伴，备好每一天的补给。" icon="i-fas-paw">
       <BaseButton variant="primary" size="sm" :loading="pageRefreshing" :disabled="pageRefreshDisabled" aria-label="刷新宠物数据" @click="refreshCurrentPage">
         <span v-if="!pageRefreshing" class="i-carbon-renew mr-1" />刷新
       </BaseButton>
