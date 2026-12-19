@@ -294,13 +294,15 @@ function target(animal: any) {
   font-weight: var(--fw-650);
 }
 
-/* 牧场栏舍：草地底 + 墨线外框，和农场土地格同一套手账语言。 */
+/* 牧场栏舍：带一点草色的玻璃板，和农场土地格同一套材质。 */
 .ranch-pen {
   padding: 14px;
-  border: var(--game-stroke-width) solid var(--game-stroke);
+  border: 1px solid var(--glass-border);
   border-radius: var(--ui-radius-card);
-  background: color-mix(in srgb, var(--scene-grass) 22%, var(--surface-1));
-  box-shadow: var(--game-press-shadow-sm);
+  background: color-mix(in srgb, var(--tint-green) 10%, var(--glass-fill));
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .ranch-pen + .ranch-pen {

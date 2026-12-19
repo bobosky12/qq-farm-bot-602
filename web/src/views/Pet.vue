@@ -703,8 +703,8 @@ onMounted(load)
   flex-shrink: 0;
   min-height: 40px;
   padding: 8px 16px;
-  border: var(--game-stroke-width) solid transparent;
-  border-radius: var(--ui-radius-control);
+  border: 0;
+  border-radius: 999px;
   background: transparent;
   box-shadow: none;
   color: var(--muted-text);
@@ -716,14 +716,13 @@ onMounted(load)
 
 .farm-page-tabs > button:hover {
   color: var(--theme-primary);
-  background: var(--surface-2);
+  background: color-mix(in srgb, var(--theme-text) 6%, transparent);
 }
 
 .farm-page-tabs > button[aria-pressed='true'] {
-  color: var(--theme-on-primary);
-  border-color: var(--game-stroke);
-  background: var(--theme-primary);
-  box-shadow: var(--game-press-shadow-sm);
+  color: var(--theme-primary);
+  background: var(--glass-fill-strong);
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
   font-weight: 600;
 }
 

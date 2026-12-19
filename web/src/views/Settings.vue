@@ -1381,8 +1381,8 @@ async function handleResetSystemConfig() {
   gap: 12px;
   min-height: 44px;
   padding: 10px 12px;
-  border: var(--game-stroke-width) solid transparent;
-  border-radius: var(--ui-radius-control);
+  border: 0;
+  border-radius: 999px;
   text-align: left;
   color: var(--muted-text);
   font-size: 13px;
@@ -1412,10 +1412,9 @@ async function handleResetSystemConfig() {
   color: var(--theme-primary);
 }
 .settings-category[aria-pressed='true'] {
-  border-color: var(--game-stroke);
-  background: var(--theme-gradient);
-  color: var(--theme-on-primary);
-  box-shadow: var(--game-press-shadow-sm);
+  background: var(--glass-fill-strong);
+  color: var(--theme-primary);
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
   font-weight: 650;
 }
 .settings-body {

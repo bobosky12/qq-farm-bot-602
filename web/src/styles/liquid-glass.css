@@ -337,3 +337,28 @@
     transform: none;
   }
 }
+
+/* ---------- 资产卡：每个条目变成柔和彩玻璃小卡 ---------- */
+.balances .wallet .balance {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--ui-radius-inner);
+  background: var(--surface-1);
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
+}
+
+.balances .wallet .balance:nth-child(4n + 1) {
+  background: var(--tone-blue);
+}
+
+.balances .wallet .balance:nth-child(4n + 2) {
+  background: var(--tone-green);
+}
+
+.balances .wallet .balance:nth-child(4n + 3) {
+  background: var(--tone-orange);
+}
+
+.balances .wallet .balance:nth-child(4n + 4) {
+  background: var(--tone-pink);
+}

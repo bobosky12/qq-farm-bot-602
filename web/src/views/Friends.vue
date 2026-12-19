@@ -1751,14 +1751,14 @@ async function handleBatchAddKnownFriendGids() {
 }
 
 .focus-tab[aria-pressed='true'] {
-  border-color: var(--game-stroke) !important;
-  color: var(--theme-on-primary);
-  background: var(--theme-gradient) !important;
-  box-shadow: var(--game-press-shadow-sm) !important;
+  border-color: var(--glass-border) !important;
+  color: var(--theme-primary);
+  background: var(--glass-fill-strong) !important;
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft) !important;
 }
 
 .focus-tab[aria-pressed='true'] strong {
-  color: var(--theme-on-primary);
+  color: var(--theme-text);
 }
 
 .focus-tab strong {

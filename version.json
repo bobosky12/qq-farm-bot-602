@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 67,
-  "patch": 22,
-  "build": 507,
-  "version": "3.67.22",
-  "updatedAt": "2026-12-19T19:26:03.590Z",
+  "patch": 23,
+  "build": 508,
+  "version": "3.67.23",
+  "updatedAt": "2026-12-19T19:36:25.551Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.67.23",
+      "build": 508,
+      "date": "2026-12-20",
+      "summary": "前端重设计：盘面与页面控件迁到液态玻璃",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.67.22",
       "build": 507,

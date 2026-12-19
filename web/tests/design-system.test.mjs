@@ -180,9 +180,9 @@ test('页签统一成胶囊：选中态是玻璃滑块', () => {
   assert.match(glass, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,200}color: var\(--theme-primary\) !important/)
   assert.match(glass, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,200}background: var\(--glass-fill-strong\) !important/)
   assert.match(glass, /\.segmented-item\[aria-pressed='true'\][\s\S]{0,200}background: var\(--glass-fill-strong\)/)
-  // 页面自绘的页签仍是主题色填充的胶囊，描边与按压阴影已随令牌停用。
-  assert.match(personal, /\.personal-tab\.is-active \{[\s\S]{0,200}background: var\(--theme-primary\)/)
-  assert.match(pet, /\.farm-page-tabs > button\[aria-pressed='true'\] \{[\s\S]{0,200}background: var\(--theme-primary\)/)
+  // 页面自绘的页签也统一成玻璃胶囊。
+  assert.match(personal, /\.personal-tab\.is-active \{[\s\S]{0,200}background: var\(--glass-fill-strong\)/)
+  assert.match(pet, /\.farm-page-tabs > button\[aria-pressed='true'\] \{[\s\S]{0,200}background: var\(--glass-fill-strong\)/)
 })
 
 test('外壳与页头走液态玻璃令牌', () => {
@@ -217,10 +217,10 @@ test('P0 页面接入游戏化基元', () => {
   assert.match(login, /<GameIllustration class="login-scene" name="scene-farm"/)
   assert.match(login, /<GameIllustration class="login-mascot" name="mascot-happy"/)
   assert.match(login, /border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
-  // 设置页：目录选中项走主题渐变 + 墨线 + 按压。
-  assert.match(settings, /\.settings-category\[aria-pressed='true'\] \{[\s\S]{0,240}background: var\(--theme-gradient\)/)
-  // 好友页：筛选卡选中态与好友卡描边。
-  assert.match(friends, /\.focus-tab\[aria-pressed='true'\] \{[\s\S]{0,240}background: var\(--theme-gradient\) !important/)
+  // 设置页：目录选中项是玻璃胶囊。
+  assert.match(settings, /\.settings-category\[aria-pressed='true'\] \{[\s\S]{0,240}background: var\(--glass-fill-strong\)/)
+  // 好友页：筛选卡选中态是玻璃胶囊。
+  assert.match(friends, /\.focus-tab\[aria-pressed='true'\] \{[\s\S]{0,240}background: var\(--glass-fill-strong\) !important/)
   assert.match(friends, /\.friend-card \{[\s\S]{0,200}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
   // 概览页头是 evolution 一比一组件，只允许在外层加外框。
   assert.match(dashboard, /:deep\(\.farm-header\)/)
@@ -232,14 +232,14 @@ test('P1 页面与盘面接入游戏化基元', () => {
   assert.match(illustrated, /<FarmPageHeader title="图鉴"/)
   assert.match(ranch, /<FarmPageHeader title="我的牧场"/)
   assert.match(analytics, /<FarmPageHeader title="数据分析"/)
-  // 盘面：场景底图改为主题色现画，保留一键切回官方底图的开关；外框与气泡走墨线。
+  // 盘面：场景底图改成中性玻璃底，保留一键切回官方底图的开关；外框与气泡走玻璃。
   assert.match(farmScene, /const USE_OFFICIAL_FIELD_BASE = false/)
   assert.match(farmScene, /function drawFieldBase/)
   assert.match(farmScene, /watch\(\(\) => appStore\.currentTheme/)
-  assert.match(farmScene, /border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
-  // 卡片视图的土地卡与牧场栏舍卡走墨线与按压。
-  assert.match(farmLandCard, /\.plot \{[\s\S]{0,400}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
-  assert.match(ranchAnimalCard, /\.pen \{[\s\S]{0,400}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
+  assert.match(farmScene, /border: 1px solid var\(--glass-border\)/)
+  // 卡片视图的土地卡与牧场栏舍卡走玻璃材质。
+  assert.match(farmLandCard, /\.plot \{[\s\S]{0,600}border: 1px solid var\(--glass-border\)/)
+  assert.match(ranchAnimalCard, /\.pen \{[\s\S]{0,600}border: 1px solid var\(--glass-border\)/)
 })
 
 test('P2 页面外框跟随游戏化令牌，玩法插画不动', () => {
@@ -250,7 +250,7 @@ test('P2 页面外框跟随游戏化令牌，玩法插画不动', () => {
   // 活动页头固定浅色底，描边用本地深墨线，不能跟着深色主题变浅。
   assert.match(activityHeader, /--game-stroke: #2f3b33/)
   // 节令页签与配置管理页头。
-  assert.match(solarCalendar, /\.season-tabs button\.selected \{[\s\S]{0,240}background: var\(--theme-primary\)/)
+  assert.match(solarCalendar, /\.season-tabs button\.selected \{[\s\S]{0,240}background: var\(--glass-fill-strong\)/)
   assert.match(configManage, /<FarmPageHeader title="配置管理"/)
 })
 

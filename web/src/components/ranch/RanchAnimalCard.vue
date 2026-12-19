@@ -125,7 +125,7 @@ const growthText = computed(() => {
 </template>
 
 <style scoped>
-/* 卡面用干草色，与农场普通土地同一色系；巨大动物换成金色。 */
+/* 卡面走玻璃；干草色与金色只留给角标与标签，巨大动物仍是金色。 */
 .pen {
   --pen-bg: #fbf8f1;
   --pen-line: #e6dbc2;
@@ -138,11 +138,13 @@ const growthText = computed(() => {
   flex-direction: column;
   align-items: center;
   padding: 8px 10px 10px;
-  border: var(--game-stroke-width) solid var(--game-stroke);
-  border-radius: var(--ui-radius-control);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--ui-radius-inner);
   color: var(--ui-ink);
-  background: var(--pen-bg);
-  box-shadow: var(--game-press-shadow-sm);
+  background: var(--surface-1);
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease;
@@ -156,14 +158,10 @@ const growthText = computed(() => {
 }
 
 .pen--ripe {
-  border-color: var(--ui-primary);
-
   border-color: color-mix(in srgb, var(--ui-primary) 55%, var(--pen-line));
 }
 
 .pen--blocked {
-  border-color: var(--ui-warning);
-
   border-color: color-mix(in srgb, var(--ui-warning) 60%, var(--pen-line));
 }
 

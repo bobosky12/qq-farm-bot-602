@@ -311,21 +311,20 @@ function resolveColor(name: string): string {
   return value || '#74c365'
 }
 
-/** 主题色草地底：上浅下深的草色 + 斜向垄沟纹，不抢地块贴图的戏。 */
+/** 玻璃底：极浅的中性渐变 + 极淡的垄沟纹，不再画草色与墨线。 */
 function drawFieldBase(context: CanvasRenderingContext2D) {
-  const grass = resolveColor('--scene-grass')
-  const hill = resolveColor('--scene-hill')
-  const ink = resolveColor('--game-stroke')
+  const top = resolveColor('--surface-2')
+  const bottom = resolveColor('--surface-3')
+  const ink = resolveColor('--theme-text')
 
   const gradient = context.createLinearGradient(0, 0, 0, CANVAS_H)
-  gradient.addColorStop(0, hill)
-  gradient.addColorStop(0.35, grass)
-  gradient.addColorStop(1, grass)
+  gradient.addColorStop(0, top)
+  gradient.addColorStop(1, bottom)
   context.fillStyle = gradient
   context.fillRect(0, 0, CANVAS_W, CANVAS_H)
 
   context.save()
-  context.globalAlpha = 0.1
+  context.globalAlpha = 0.04
   context.strokeStyle = ink
   context.lineWidth = 8
   context.lineCap = 'round'
@@ -408,10 +407,12 @@ onUnmounted(() => {
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
-  border: var(--game-stroke-width) solid var(--game-stroke);
+  border: 1px solid var(--glass-border);
   border-radius: var(--ui-radius-card);
-  background: var(--scene-grass);
-  box-shadow: var(--game-press-shadow-sm);
+  background: var(--surface-1);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .farm-scene__stage {
@@ -436,16 +437,20 @@ onUnmounted(() => {
   display: block;
   margin: 0;
   padding: 0;
-  border: 0;
-  background: transparent;
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  background: color-mix(in srgb, #ffffff 45%, transparent);
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
   cursor: pointer;
   transition:
-    filter 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease,
     transform 0.15s ease;
 }
 
 .scene-plot:hover {
-  filter: brightness(1.05);
+  background: color-mix(in srgb, #ffffff 72%, transparent);
+  transform: translateY(-1px);
 }
 
 .scene-plot:focus-visible {
@@ -492,11 +497,11 @@ onUnmounted(() => {
   align-items: center;
   gap: 2px;
   padding: 1px 7px;
-  border: var(--game-stroke-width) solid var(--game-stroke);
+  border: 0;
   border-radius: 999px;
   color: var(--theme-text);
-  background: var(--surface-1);
-  box-shadow: none;
+  background: var(--glass-fill-strong);
+  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
   font-size: clamp(9px, 1.05cqw, 13px);
   font-weight: 650;
   line-height: 1.45;
@@ -505,22 +510,22 @@ onUnmounted(() => {
 
 .scene-plot__bubble.is-ripe {
   color: #fff;
-  background: rgb(74 143 63 / 95%);
+  background: color-mix(in srgb, var(--ui-success) 78%, #0b3d1c);
 }
 
 .scene-plot__bubble.is-steal {
   color: #fff;
-  background: rgb(140 92 196 / 95%);
+  background: color-mix(in srgb, var(--ui-violet) 80%, #2b1055);
 }
 
 .scene-plot__bubble.is-dead {
   color: #fff;
-  background: rgb(122 122 122 / 92%);
+  background: #8a8a8a;
 }
 
 .scene-plot__bubble.is-muted {
-  color: #6a7263;
-  background: rgb(255 255 255 / 80%);
+  color: var(--muted-text);
+  background: var(--glass-fill);
 }
 
 .scene-plot__need {
