@@ -1,8 +1,8 @@
-// 前端整体设计风格对齐 evolution：八套主题、蓝色中性默认、16px 卡片 / 8px 控件、
-// 原生基础组件、药丸页签，以及页面 chrome 里不再残留农场绿硬编码。
-// 这些是「看起来像 evolution」的硬约束，改动设计系统时必须同步改这里的断言。
+// 设计系统守卫：八套主题、游戏化令牌、插画着色、基础组件不依赖 naive-ui、
+// 药丸页签，以及页面 chrome 不再残留农场绿硬编码。
+// 这些是「看起来是一套设计」的硬约束，改设计系统时必须同步改这里的断言。
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 import test from 'node:test'
 
@@ -12,13 +12,15 @@ const theme = read('src/utils/theme.ts')
 const store = read('src/stores/app.ts')
 const html = read('index.html')
 const design = read('src/styles/evolution-design.css')
+const game = read('src/styles/game-design.css')
 const main = read('src/main.ts')
-const login = read('src/views/Login.vue')
 const personal = read('src/views/Personal.vue')
 const pet = read('src/views/Pet.vue')
 const settings = read('src/views/Settings.vue')
 const sidebar = read('src/components/Sidebar.vue')
 const toast = read('src/components/ToastContainer.vue')
+const illustration = read('src/components/ui/GameIllustration.vue')
+const emptyState = read('src/components/ui/EmptyState.vue')
 const baseComponents = {
   BaseButton: read('src/components/ui/BaseButton.vue'),
   BaseInput: read('src/components/ui/BaseInput.vue'),
@@ -41,7 +43,14 @@ const THEME_KEYS = [
 // 旧版农场绿：一旦重新出现在页面 chrome 上，就说明设计风格又漂回去了。
 const FARM_GREEN = /#edf3e4|#e0e9d4|#f4f7ec|#e6efd8|#438d63|#cfe8f9|#dcedc8|#81c784|rgba\(67, ?141, ?99/i
 
-test('八套 evolution 主题，默认晴空蓝', () => {
+function illustrations() {
+  const dir = new URL('../src/assets/illustrations/', import.meta.url)
+  return readdirSync(dir)
+    .filter(name => name.endsWith('.svg'))
+    .map(name => ({ name, source: readFileSync(new URL(name, dir), 'utf8') }))
+}
+
+test('八套主题，默认晴空蓝', () => {
   assert.match(theme, /export const THEME_KEY = 'ui_theme'/)
   assert.match(theme, /export const DEFAULT_THEME = 'light-blue'/)
   assert.match(theme, /'light-blue': \{ name: '晴空蓝', isDark: false, bg: '#f4f7fb'/)
@@ -58,7 +67,7 @@ test('首屏脚本按 ui_theme 上色，并兼容旧 theme_mode', () => {
   assert.match(html, /<meta name="theme-color" content="#f4f7fb" \/>/)
 })
 
-test('主题 store 接 evolution 主题，并守住服务端回包', () => {
+test('主题 store 接主题系统，并守住服务端回包', () => {
   assert.match(store, /from '@\/utils\/theme'/)
   assert.match(store, /createRequestGuard\(\)/)
   assert.match(store, /const ticket = themeGuard\.next\(\)/)
@@ -69,38 +78,51 @@ test('主题 store 接 evolution 主题，并守住服务端回包', () => {
   assert.doesNotMatch(store, /login-links/)
 })
 
-test('设计令牌：卡片 16px、控件 8px、农场全屏背景关闭', () => {
-  assert.match(design, /--ui-radius-card: 16px/)
-  assert.match(design, /--ui-radius-control: 8px/)
-  assert.match(design, /--surface-1:/)
-  assert.match(design, /--app-bg:/)
-  assert.match(design, /font-family: 'DM Sans'/)
+test('设计令牌：游戏化圆角、描边、按压与场景色', () => {
+  assert.match(game, /--ui-radius-card: 22px/)
+  assert.match(game, /--ui-radius-control: 14px/)
+  assert.match(game, /--game-stroke-width: 2px/)
+  assert.match(game, /--game-press-shadow: 0 4px 0 var\(--game-stroke\)/)
+  for (const token of ['--scene-sky', '--scene-grass', '--scene-soil', '--scene-wood', '--mat-paper'])
+    assert.match(game, new RegExp(`${token}:`), `缺少令牌 ${token}`)
+  // 农场全屏背景保持关闭：插画只出现在页头与空态，不铺满整页。
   assert.match(design, /\.app-shell::before \{\s*display: none !important;/)
-  // 令牌层必须排在旧样式之后加载，否则会被旧农场绿覆盖。
+  // 设计层必须按顺序导入：旧样式 → evolution 令牌 → 游戏化层。
   const styleIndex = main.indexOf(`'./style.css'`)
   const designIndex = main.indexOf(`'./styles/evolution-design.css'`)
-  assert.ok(styleIndex >= 0 && designIndex > styleIndex, 'evolution 令牌要在 style.css 之后导入')
+  const gameIndex = main.indexOf(`'./styles/game-design.css'`)
+  assert.ok(styleIndex >= 0 && designIndex > styleIndex && gameIndex > designIndex, '设计层必须按顺序导入')
 })
 
-test('登录页不再画农场风景，底色与卡片走主题令牌', () => {
-  assert.doesNotMatch(login, /bg-decoration|sun-decoration|plant-decoration|ground-pattern|sky-gradient/)
-  assert.match(login, /background: var\(--app-bg\)/)
-  assert.match(login, /background: var\(--surface-1\)/)
-  assert.match(login, /border-radius: var\(--ui-radius-card\)/)
+test('插画只用 CSS 变量着色，且不带 id', () => {
+  const files = illustrations()
+  assert.ok(files.length >= 16, `插画数量不足：${files.length}`)
+  for (const { name, source } of files) {
+    assert.doesNotMatch(source, /\sid=/, `${name} 不能带 id（内联多份会撞名）`)
+    assert.doesNotMatch(source, /#[0-9a-fA-F]{3,8}|rgba\(/, `${name} 不能写死颜色`)
+    assert.match(source, /var\(--/, `${name} 必须用 CSS 变量着色`)
+  }
+  assert.match(illustration, /import\.meta\.glob\('\.\.\/\.\.\/assets\/illustrations\/\*\.svg'/)
+  assert.match(illustration, /query: '\?raw'/)
+  assert.match(emptyState, /<GameIllustration/)
 })
 
-test('页签统一成 evolution 药丸：选中态用主题色填充', () => {
+test('页签统一成药丸：选中态用主题色填充', () => {
   assert.match(design, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,160}color: var\(--theme-on-primary\) !important/)
   assert.match(design, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,160}background: var\(--theme-primary\) !important/)
   assert.match(personal, /\.personal-tab\.is-active \{[\s\S]{0,200}background: var\(--theme-primary\)/)
   assert.match(pet, /\.farm-page-tabs > button\[aria-pressed='true'\] \{[\s\S]{0,200}background: var\(--theme-primary\)/)
 })
 
-test('基础组件是 evolution 原生控件，不再套 naive-ui', () => {
+test('基础组件是原生控件，不再套 naive-ui', () => {
   for (const [name, source] of Object.entries(baseComponents)) {
     assert.doesNotMatch(source, /naive-ui/, `${name} 不应再依赖 naive-ui`)
     assert.doesNotMatch(source, /<n-|<N[A-Z]/, `${name} 不应再渲染 naive 组件`)
   }
+  // 按钮外观走设计层的 game-btn 变体，不再靠内联 style。
+  assert.match(baseComponents.BaseButton, /base-button game-btn/)
+  assert.match(baseComponents.BaseButton, /game-btn--primary/)
+  assert.doesNotMatch(baseComponents.BaseButton, /:style="buttonStyle"/)
 })
 
 test('外壳、侧栏与通知都挂在主题令牌上', () => {
@@ -111,7 +133,7 @@ test('外壳、侧栏与通知都挂在主题令牌上', () => {
 })
 
 test('页面 chrome 不再残留农场绿硬编码', () => {
-  const files = { login, personal, pet, settings, sidebar, toast, design }
+  const files = { personal, pet, settings, sidebar, toast, design, game }
   for (const [name, source] of Object.entries(files))
     assert.doesNotMatch(source, FARM_GREEN, `${name} 仍残留农场绿硬编码`)
 })

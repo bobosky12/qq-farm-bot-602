@@ -166,15 +166,17 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
 .base-input {
   color: var(--theme-text);
   background: var(--input-bg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: var(--ui-radius-control);
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--theme-text) 8%, transparent);
 }
 
 .base-select-trigger.is-open,
 .base-input:focus {
   border-color: var(--theme-primary);
   box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--theme-primary) 18%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    0 0 0 4px color-mix(in srgb, var(--theme-primary) 20%, transparent),
+    inset 0 2px 0 color-mix(in srgb, var(--theme-text) 6%, transparent);
 }
 
 .is-selected {

@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 67,
-  "patch": 10,
-  "build": 395,
-  "version": "3.67.10",
-  "updatedAt": "2026-12-19T12:33:49.965Z",
+  "patch": 11,
+  "build": 396,
+  "version": "3.67.11",
+  "updatedAt": "2026-12-19T12:38:29.687Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.67.11",
+      "build": 396,
+      "date": "2026-12-19",
+      "summary": "前端重设计 Phase 1：游戏化底座（描边、按压、材质、场景色与首批插画）",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.67.10",
       "build": 395,

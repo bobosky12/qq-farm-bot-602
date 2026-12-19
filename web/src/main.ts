@@ -8,6 +8,7 @@ import '@unocss/reset/tailwind.css'
 import 'virtual:uno.css'
 import './style.css'
 import './styles/evolution-design.css'
+import './styles/game-design.css'
 
 const app = createApp(App)
 const pinia = createPinia()

@@ -21,24 +21,25 @@ const emit = defineEmits<{
   (e: 'click', event: MouseEvent): void
 }>()
 
-const baseClasses = 'base-button inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.98]'
+// 外观全部交给 game-design.css 的 .game-btn 与变体类：墨线描边 + 按压位移。
+const baseClasses = 'base-button game-btn inline-flex items-center justify-center gap-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60'
 
 const variantClasses = computed(() => {
   switch (props.variant) {
     case 'secondary':
-      return 'border border-[var(--surface-border-strong)] bg-[var(--surface-1)] text-[var(--theme-text)] shadow-sm hover:-translate-y-0.5 hover:bg-[var(--surface-2)]'
+      return 'game-btn--secondary'
     case 'success':
-      return 'bg-green-600 text-white shadow-sm hover:bg-green-700 dark:bg-green-600 dark:hover:bg-green-500'
+      return 'game-btn--success'
     case 'danger':
-      return 'bg-red-600 text-white shadow-sm hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-500'
+      return 'game-btn--danger'
     case 'ghost':
-      return 'text-[var(--muted-text)] hover:bg-[var(--surface-2)] hover:text-[var(--theme-text)]'
+      return 'game-btn--ghost'
     case 'outline':
-      return 'border border-[var(--surface-border-strong)] bg-transparent text-[var(--theme-text)] hover:-translate-y-0.5 hover:bg-[var(--surface-2)]'
+      return 'game-btn--outline'
     case 'text':
-      return 'bg-transparent p-0 shadow-none hover:underline'
+      return 'game-btn--text'
     default:
-      return 'text-white shadow-sm hover:-translate-y-0.5 hover:brightness-105'
+      return 'game-btn--primary'
   }
 })
 
@@ -56,10 +57,6 @@ const sizeClasses = computed(() => {
 })
 
 const classes = computed(() => [baseClasses, variantClasses.value, sizeClasses.value, props.block ? 'w-full' : ''])
-const primary = computed(() => !props.variant || props.variant === 'primary')
-const buttonStyle = computed(() => primary.value
-  ? { background: 'var(--theme-gradient)', boxShadow: '0 10px 24px color-mix(in srgb, var(--theme-primary) 22%, transparent)' }
-  : props.variant === 'text' ? { color: 'var(--theme-primary)' } : {})
 
 function handleClick(event: MouseEvent) {
   if (props.disabled || props.loading) {
@@ -91,7 +88,6 @@ function handleRouterClick(event: MouseEvent, navigate: (event?: MouseEvent) => 
     :tabindex="href && (disabled || loading) ? -1 : undefined"
     :title="title"
     :class="classes"
-    :style="buttonStyle"
     @click="handleClick"
   >
     <span v-if="loading" class="i-svg-spinners-ring-resize animate-spin" aria-hidden="true" />
@@ -106,7 +102,6 @@ function handleRouterClick(event: MouseEvent, navigate: (event?: MouseEvent) => 
       :tabindex="disabled || loading ? -1 : undefined"
       :title="title"
       :class="classes"
-      :style="buttonStyle"
       @click="handleRouterClick($event, navigate)"
     >
       <span v-if="loading" class="i-svg-spinners-ring-resize animate-spin" aria-hidden="true" />
