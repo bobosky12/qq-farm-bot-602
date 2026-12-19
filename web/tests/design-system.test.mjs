@@ -67,6 +67,38 @@ function illustrations() {
     .map(name => ({ name, source: readFileSync(new URL(name, dir), 'utf8') }))
 }
 
+function collectSourceFiles(dir = new URL('../src/', import.meta.url), acc = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = new URL(`${entry.name}${entry.isDirectory() ? '/' : ''}`, dir)
+    if (entry.isDirectory())
+      collectSourceFiles(full, acc)
+    else if (/\.(?:vue|css|ts)$/.test(entry.name))
+      acc.push(full)
+  }
+  return acc
+}
+
+/**
+ * 已知「用了但源码里没有定义」的令牌：
+ * - Naive UI 运行时注入的内部变量；
+ * - 由脚本或内联 style 动态写入的变量（扫描只看静态定义）；
+ * - `var(--chuanshu-${x})` 这类动态拼接被正则截断出的前缀。
+ * 新增名字必须先给定义，确实是动态写入的再登记到这里。
+ */
+const ALLOWED_UNDEFINED_TOKENS = [
+  '--chuanshu-',
+  '--n-border-color',
+  '--n-text-color-2',
+  '--n-text-color-3',
+  '--ov-exp-from',
+  '--ov-exp-to',
+  '--page-pad',
+  '--panel-pad',
+  '--panel-sticky-bg',
+  '--run-log-mobile-height',
+  '--sticky-top',
+]
+
 test('八套主题，默认晴空蓝', () => {
   assert.match(theme, /export const THEME_KEY = 'ui_theme'/)
   assert.match(theme, /export const DEFAULT_THEME = 'light-blue'/)
@@ -207,6 +239,39 @@ test('外壳、侧栏与通知都挂在主题令牌上', () => {
   assert.equal(existsSync(new URL('../src/components/ThemeSwitcher.vue', import.meta.url)), false, '旧的 ThemeSwitcher 应删除')
   assert.match(toast, /bg-\[var\(--surface-1\)\]/)
   assert.match(toast, /text-\[var\(--theme-text\)\]/)
+})
+
+test('旧农场配色与全屏背景已从 style.css 清掉', () => {
+  const styleCss = read('src/style.css')
+  assert.doesNotMatch(styleCss, /#edf3e5|#238452|#111418|#edf3e4/, '旧农场色值不该再出现在 style.css')
+  assert.doesNotMatch(styleCss, /--ui-(?:bg|primary|ink|border|surface):/, '配色令牌统一由设计层提供')
+  assert.doesNotMatch(styleCss, /farm-day|farm-scene/, '全屏农场背景与它的令牌已删除')
+  // evolution 层仍然兜底隐藏全屏背景，防止有人把规则加回来。
+  assert.match(design, /\.app-shell::before \{\s*display: none !important;/)
+})
+
+test('令牌没有落空：var(--x) 都有定义', () => {
+  const used = new Set()
+  const defined = new Set()
+  for (const file of collectSourceFiles()) {
+    const source = readFileSync(file, 'utf8')
+    for (const match of source.matchAll(/var\(\s*(--[a-z0-9-]+)/g))
+      used.add(match[1])
+    for (const match of source.matchAll(/(--[a-z0-9-]+)['"`]?\s*:/g))
+      defined.add(match[1])
+    for (const match of source.matchAll(/setProperty\(\s*['"`]?(--[a-z0-9-]+)/g))
+      defined.add(match[1])
+  }
+  const undefinedTokens = [...used].filter(name => !defined.has(name)).sort()
+  assert.deepEqual(undefinedTokens, ALLOWED_UNDEFINED_TOKENS, '新增的 var(--x) 必须有定义；动态写入的令牌请登记到白名单')
+})
+
+test('Naive UI 依赖只减不增', () => {
+  const sources = collectSourceFiles().map(file => readFileSync(file, 'utf8'))
+  const naiveFiles = sources.filter(source => /naive-ui/.test(source)).length
+  const buttonFiles = sources.filter(source => /naive-ui\/es\/button/.test(source)).length
+  assert.ok(naiveFiles <= 65, `引用 naive-ui 的文件数涨到 ${naiveFiles}（基线 65）`)
+  assert.ok(buttonFiles <= 45, `引用 NButton 的文件数涨到 ${buttonFiles}（基线 45），简单按钮请用 BaseButton`)
 })
 
 test('页面 chrome 不再残留农场绿硬编码', () => {

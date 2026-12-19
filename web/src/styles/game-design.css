@@ -25,7 +25,11 @@
 
   /* 材质底纹：纯 CSS 实现，八套主题都能换色 */
   --mat-paper: linear-gradient(180deg, color-mix(in srgb, var(--surface-1) 88%, #ffffff) 0%, var(--surface-1) 100%);
-  --mat-plaque: linear-gradient(180deg, color-mix(in srgb, var(--theme-primary) 84%, #ffffff) 0%, var(--theme-primary) 100%);
+  --mat-plaque: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--theme-primary) 84%, #ffffff) 0%,
+    var(--theme-primary) 100%
+  );
 
   /* 场景氛围色：插画与页头场景用。只带一点主题色，避免草地变成粉色。 */
   --scene-sky: color-mix(in srgb, var(--theme-primary) 10%, #d8efff);
@@ -82,9 +86,7 @@
   border: var(--game-stroke-width) solid var(--game-stroke) !important;
   border-radius: var(--ui-radius-card) !important;
   background: var(--surface-1) !important;
-  box-shadow:
-    var(--surface-shadow),
-    var(--game-press-shadow-sm) !important;
+  box-shadow: var(--surface-shadow), var(--game-press-shadow-sm) !important;
 }
 
 .ui-subtle-panel,
