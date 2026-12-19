@@ -897,6 +897,14 @@ useIntervalFn(updateRuntimeCounters, 1000)
 .dashboard-content {
   container: dashboard / inline-size;
 }
+
+/* 概览页头是 evolution 一比一组件，只在外层加游戏化外框，不动组件内部。 */
+.dashboard-content :deep(.farm-header) {
+  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: var(--ui-radius-card);
+  box-shadow: var(--game-press-shadow-sm);
+}
+
 .dashboard-cards {
   grid-template-columns: minmax(0, 1fr);
 }

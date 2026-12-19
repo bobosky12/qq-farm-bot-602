@@ -23,6 +23,9 @@ const illustration = read('src/components/ui/GameIllustration.vue')
 const emptyState = read('src/components/ui/EmptyState.vue')
 const header = read('src/components/ui/FarmPageHeader.vue')
 const layout = read('src/layouts/DefaultLayout.vue')
+const login = read('src/views/Login.vue')
+const dashboard = read('src/views/Dashboard.vue')
+const friends = read('src/views/Friends.vue')
 const baseComponents = {
   BaseButton: read('src/components/ui/BaseButton.vue'),
   BaseInput: read('src/components/ui/BaseInput.vue'),
@@ -143,6 +146,20 @@ test('基础组件是原生控件，不再套 naive-ui', () => {
   assert.match(baseComponents.BaseButton, /base-button game-btn/)
   assert.match(baseComponents.BaseButton, /game-btn--primary/)
   assert.doesNotMatch(baseComponents.BaseButton, /:style="buttonStyle"/)
+})
+
+test('P0 页面接入游戏化基元', () => {
+  // 登录页：场景插画 + 吉祥物 + 手账卡片。
+  assert.match(login, /<GameIllustration class="login-scene" name="scene-farm"/)
+  assert.match(login, /<GameIllustration class="login-mascot" name="mascot-happy"/)
+  assert.match(login, /border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
+  // 设置页：目录选中项走主题渐变 + 墨线 + 按压。
+  assert.match(settings, /\.settings-category\[aria-pressed='true'\] \{[\s\S]{0,240}background: var\(--theme-gradient\)/)
+  // 好友页：筛选卡选中态与好友卡描边。
+  assert.match(friends, /\.focus-tab\[aria-pressed='true'\] \{[\s\S]{0,240}background: var\(--theme-gradient\) !important/)
+  assert.match(friends, /\.friend-card \{[\s\S]{0,200}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
+  // 概览页头是 evolution 一比一组件，只允许在外层加外框。
+  assert.match(dashboard, /:deep\(\.farm-header\)/)
 })
 
 test('外壳、侧栏与通知都挂在主题令牌上', () => {

@@ -772,12 +772,14 @@ onMounted(load)
 }
 
 .pet-guardian-strip {
-  border-color: var(--surface-border);
+  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: var(--ui-radius-inner);
   background: color-mix(in srgb, var(--theme-primary) 6%, var(--surface-1));
 }
 
 .guardian-strip > div:first-child {
-  border-radius: 14px;
+  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: 16px;
   background: color-mix(in srgb, var(--theme-primary) 12%, var(--surface-1));
 }
 

@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 67,
-  "patch": 12,
-  "build": 397,
-  "version": "3.67.12",
-  "updatedAt": "2026-12-19T12:44:34.271Z",
+  "patch": 13,
+  "build": 398,
+  "version": "3.67.13",
+  "updatedAt": "2026-12-19T12:48:49.808Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.67.13",
+      "build": 398,
+      "date": "2026-12-19",
+      "summary": "前端重设计 Phase 3：P0 页面（登录、总览、个人、设置、好友、宠物）",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.67.12",
       "build": 397,

@@ -1787,9 +1787,14 @@ async function handleBatchAddKnownFriendGids() {
 }
 
 .focus-tab[aria-pressed='true'] {
-  color: var(--theme-primary);
-  border-color: var(--theme-primary);
-  box-shadow: inset 0 0 0 1px var(--theme-primary);
+  border-color: var(--game-stroke) !important;
+  color: var(--theme-on-primary);
+  background: var(--theme-gradient) !important;
+  box-shadow: var(--game-press-shadow-sm) !important;
+}
+
+.focus-tab[aria-pressed='true'] strong {
+  color: var(--theme-on-primary);
 }
 
 .focus-tab strong {
@@ -1886,19 +1891,15 @@ async function handleBatchAddKnownFriendGids() {
 /* 好友条目 */
 .friend-card {
   overflow: hidden;
-  border: 1px solid var(--ui-border);
+  border: var(--game-stroke-width) solid var(--game-stroke);
   border-radius: var(--ui-radius-card);
-  background: var(--ui-surface);
-  box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
-    var(--ui-shadow-sm);
+  background: var(--mat-paper);
+  box-shadow: var(--game-press-shadow-sm);
   transition: border-color 0.15s ease;
 }
 
 .friend-card.is-expanded {
-  border-color: var(--ui-border);
-
-  border-color: color-mix(in srgb, var(--ui-primary) 32%, var(--ui-border));
+  border-color: var(--theme-primary);
 }
 
 .friend-row {
@@ -1935,7 +1936,8 @@ async function handleBatchAddKnownFriendGids() {
   display: grid;
   overflow: hidden;
   place-items: center;
-  border-radius: 14px;
+  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: 16px;
   color: var(--ui-subtle);
   background: var(--ui-surface-soft);
   font-size: 20px;
@@ -1989,7 +1991,7 @@ async function handleBatchAddKnownFriendGids() {
   align-items: center;
   gap: 4px;
   padding: 0 8px;
-  border-radius: 7px;
+  border-radius: 999px;
   color: var(--ui-muted);
   background: var(--ui-surface-soft);
   font-size: 12px;

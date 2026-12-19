@@ -67,7 +67,7 @@ watch(currentTab, (tab) => {
 .personal-page {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--stack-gap);
 }
 .personal-tabs {
   display: flex;

@@ -1380,9 +1380,10 @@ async function handleResetSystemConfig() {
   position: sticky;
   top: 12px;
   padding: 12px 8px;
-  border: 1px solid var(--surface-border);
-  border-radius: 8px;
-  background: var(--surface-1);
+  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: var(--ui-radius-card);
+  background: var(--mat-paper);
+  box-shadow: var(--game-press-shadow-sm);
 }
 .settings-navigation-label {
   padding: 3px 12px 10px;
@@ -1401,8 +1402,8 @@ async function handleResetSystemConfig() {
   gap: 12px;
   min-height: 44px;
   padding: 10px 12px;
-  border: 1px solid transparent;
-  border-radius: 6px;
+  border: var(--game-stroke-width) solid transparent;
+  border-radius: var(--ui-radius-control);
   text-align: left;
   color: var(--muted-text);
   font-size: 13px;
@@ -1432,9 +1433,10 @@ async function handleResetSystemConfig() {
   color: var(--theme-primary);
 }
 .settings-category[aria-pressed='true'] {
-  border-color: color-mix(in srgb, var(--theme-primary) 26%, transparent);
-  background: color-mix(in srgb, var(--theme-primary) 12%, var(--surface-1));
-  color: var(--theme-primary);
+  border-color: var(--game-stroke);
+  background: var(--theme-gradient);
+  color: var(--theme-on-primary);
+  box-shadow: var(--game-press-shadow-sm);
   font-weight: 650;
 }
 .settings-body {
