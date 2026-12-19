@@ -26,6 +26,13 @@ const layout = read('src/layouts/DefaultLayout.vue')
 const login = read('src/views/Login.vue')
 const dashboard = read('src/views/Dashboard.vue')
 const friends = read('src/views/Friends.vue')
+const gameMall = read('src/views/GameMall.vue')
+const illustrated = read('src/views/Illustrated.vue')
+const analytics = read('src/views/Analytics.vue')
+const ranch = read('src/views/Ranch.vue')
+const farmScene = read('src/components/FarmScene.vue')
+const farmLandCard = read('src/components/FarmLandCard.vue')
+const ranchAnimalCard = read('src/components/ranch/RanchAnimalCard.vue')
 const baseComponents = {
   BaseButton: read('src/components/ui/BaseButton.vue'),
   BaseInput: read('src/components/ui/BaseInput.vue'),
@@ -160,6 +167,22 @@ test('P0 页面接入游戏化基元', () => {
   assert.match(friends, /\.friend-card \{[\s\S]{0,200}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
   // 概览页头是 evolution 一比一组件，只允许在外层加外框。
   assert.match(dashboard, /:deep\(\.farm-header\)/)
+})
+
+test('P1 页面与盘面接入游戏化基元', () => {
+  // 商城、图鉴、牧场用插画页头；分析与流水用普通页头。
+  assert.match(gameMall, /<FarmPageHeader[^>]*art="scene-shop"/)
+  assert.match(illustrated, /<FarmPageHeader[^>]*art="scene-farm"/)
+  assert.match(ranch, /<FarmPageHeader[^>]*art="scene-ranch"/)
+  assert.match(analytics, /<FarmPageHeader title="数据分析"/)
+  // 盘面：场景底图改为主题色现画，保留一键切回官方底图的开关；外框与气泡走墨线。
+  assert.match(farmScene, /const USE_OFFICIAL_FIELD_BASE = false/)
+  assert.match(farmScene, /function drawFieldBase/)
+  assert.match(farmScene, /watch\(\(\) => appStore\.currentTheme/)
+  assert.match(farmScene, /border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
+  // 卡片视图的土地卡与牧场栏舍卡走墨线与按压。
+  assert.match(farmLandCard, /\.plot \{[\s\S]{0,400}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
+  assert.match(ranchAnimalCard, /\.pen \{[\s\S]{0,400}border: var\(--game-stroke-width\) solid var\(--game-stroke\)/)
 })
 
 test('外壳、侧栏与通知都挂在主题令牌上', () => {

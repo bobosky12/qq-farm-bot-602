@@ -138,11 +138,11 @@ const growthText = computed(() => {
   flex-direction: column;
   align-items: center;
   padding: 8px 10px 10px;
-  border: 1px solid var(--pen-line);
-  border-radius: 14px;
+  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: var(--ui-radius-control);
   color: var(--ui-ink);
   background: var(--pen-bg);
-  box-shadow: 0 1px 2px rgba(45, 66, 52, 0.05);
+  box-shadow: var(--game-press-shadow-sm);
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease;

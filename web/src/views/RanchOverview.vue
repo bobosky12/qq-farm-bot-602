@@ -164,6 +164,14 @@ function refresh() {
   min-width: 0;
   container: ranch-page / inline-size;
 }
+
+/* 牧场页头是 evolution 一比一组件，只在外层加游戏化外框。 */
+.ranch-page :deep(.farm-header) {
+  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: var(--ui-radius-card);
+  box-shadow: var(--game-press-shadow-sm);
+}
+
 .ranch-metrics {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

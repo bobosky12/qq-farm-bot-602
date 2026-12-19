@@ -7,6 +7,7 @@ import PageTabs from '@/components/PageTabs.vue'
 import { provideRanchActions, useRanchUnmountReset } from '@/components/ranch/ranch-shared'
 import RanchQuoteModal from '@/components/ranch/RanchQuoteModal.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
+import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
 import { useAccountStore } from '@/stores/account'
 import { useRanchStore } from '@/stores/ranch'
 
@@ -71,6 +72,7 @@ function selectTab(key: string) {
 
 <template>
   <div class="page-stack ranch-page">
+    <FarmPageHeader title="我的牧场" description="动物、设施、图鉴与商店，都在这里。" icon="i-carbon-wheat" art="scene-ranch" />
     <PageTabs v-if="tabs.length > 1" :value="current.key" @update:value="selectTab">
       <NTab v-for="tab in tabs" :key="tab.key" :name="tab.key" :disabled="locked && tab.key !== current.key">
         <span class="inline-flex items-center gap-2"><span :class="tab.icon" />{{ tab.label }}</span>

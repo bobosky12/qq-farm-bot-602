@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useIntervalFn } from '@vueuse/core'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { useAppStore } from '@/stores/app'
 
 /**
  * 场景视图：等距农场画面。
@@ -27,6 +28,12 @@ const MERGED_W = LAND_W + STEP_X * 2
 const MERGED_H = LAND_H + STEP_Y * 2
 
 const imageCache = new Map<string, HTMLImageElement>()
+
+/**
+ * 场景底图：false 用主题色现画的草地（游戏化重绘，随八套主题换色），
+ * true 回到官方 farm-field-base.png。土地贴图两种模式都保留官方素材。
+ */
+const USE_OFFICIAL_FIELD_BASE = false
 
 const viewport = ref<HTMLElement | null>(null)
 const canvasEl = ref<HTMLCanvasElement | null>(null)
@@ -143,10 +150,15 @@ async function draw() {
   if (!context)
     return
   context.clearRect(0, 0, CANVAS_W, CANVAS_H)
-  const field = await loadImage('/game-config/scene_images/farm-field-base.png').catch(() => null)
-  if (field) {
-    const scale = 1.16
-    context.drawImage(field, (CANVAS_W - CANVAS_W * scale) / 2 + 10, (CANVAS_H - CANVAS_H * scale) / 2 + 8, CANVAS_W * scale, CANVAS_H * scale)
+  if (USE_OFFICIAL_FIELD_BASE) {
+    const field = await loadImage('/game-config/scene_images/farm-field-base.png').catch(() => null)
+    if (field) {
+      const scale = 1.16
+      context.drawImage(field, (CANVAS_W - CANVAS_W * scale) / 2 + 10, (CANVAS_H - CANVAS_H * scale) / 2 + 8, CANVAS_W * scale, CANVAS_H * scale)
+    }
+  }
+  else {
+    drawFieldBase(context)
   }
   const lands = [...displayLands.value].sort((a, b) => position(a).y - position(b).y)
   const textures = await Promise.all(lands.map(land => loadFirstImage(textureUrls(land))))
@@ -287,7 +299,51 @@ function cropStyle(land: any) {
     : { width: '32%', height: '56%', bottom: '24%' }
 }
 
+/** 把 CSS 变量解析成 canvas 能用的颜色：color-mix 表达式直接塞给 fillStyle 不可靠。 */
+function resolveColor(name: string): string {
+  if (typeof document === 'undefined' || !document.body)
+    return '#74c365'
+  const probe = document.createElement('span')
+  probe.style.color = `var(${name})`
+  document.body.appendChild(probe)
+  const value = getComputedStyle(probe).color
+  probe.remove()
+  return value || '#74c365'
+}
+
+/** 主题色草地底：上浅下深的草色 + 斜向垄沟纹，不抢地块贴图的戏。 */
+function drawFieldBase(context: CanvasRenderingContext2D) {
+  const grass = resolveColor('--scene-grass')
+  const hill = resolveColor('--scene-hill')
+  const ink = resolveColor('--game-stroke')
+
+  const gradient = context.createLinearGradient(0, 0, 0, CANVAS_H)
+  gradient.addColorStop(0, hill)
+  gradient.addColorStop(0.35, grass)
+  gradient.addColorStop(1, grass)
+  context.fillStyle = gradient
+  context.fillRect(0, 0, CANVAS_W, CANVAS_H)
+
+  context.save()
+  context.globalAlpha = 0.1
+  context.strokeStyle = ink
+  context.lineWidth = 8
+  context.lineCap = 'round'
+  for (let x = -CANVAS_H; x < CANVAS_W + CANVAS_H; x += 52) {
+    context.beginPath()
+    context.moveTo(x, 0)
+    context.lineTo(x + CANVAS_H * 0.45, CANVAS_H)
+    context.stroke()
+  }
+  context.restore()
+}
+
+const appStore = useAppStore()
+
 watch(canvasSignature, draw, { flush: 'post' })
+watch(() => appStore.currentTheme, () => {
+  void draw()
+})
 watch(visible, (isVisible) => {
   if (isVisible)
     draw()
@@ -352,9 +408,10 @@ onUnmounted(() => {
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
-  border-radius: 16px;
-  background: #a8d85d;
-  box-shadow: inset 0 0 0 1px rgb(53 101 37 / 18%);
+  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: var(--ui-radius-card);
+  background: var(--scene-grass);
+  box-shadow: var(--game-press-shadow-sm);
 }
 
 .farm-scene__stage {
@@ -435,10 +492,11 @@ onUnmounted(() => {
   align-items: center;
   gap: 2px;
   padding: 1px 7px;
+  border: var(--game-stroke-width) solid var(--game-stroke);
   border-radius: 999px;
-  color: #3f4a39;
-  background: rgb(255 255 255 / 92%);
-  box-shadow: 0 1px 3px rgb(45 66 52 / 18%);
+  color: var(--theme-text);
+  background: var(--surface-1);
+  box-shadow: none;
   font-size: clamp(9px, 1.05cqw, 13px);
   font-weight: 650;
   line-height: 1.45;

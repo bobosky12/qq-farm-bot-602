@@ -6,6 +6,7 @@ import { storeToRefs } from 'pinia'
 import { computed, onMounted, ref, watch } from 'vue'
 import api from '@/api'
 import PageTabs from '@/components/PageTabs.vue'
+import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
 import { useAccountStore } from '@/stores/account'
 import { usePlantBlacklistStore } from '@/stores/plant-blacklist'
 import { useSettingStore } from '@/stores/setting'
@@ -290,6 +291,7 @@ function getSeedNameById(seedId: number) {
 
 <template>
   <div class="page-stack space-y-4">
+    <FarmPageHeader title="数据分析" description="种植、收益与好友的统计视图。" icon="i-carbon-chart-line" />
     <PageTabs v-model:value="activeTab">
       <NTab name="strategy">
         <span class="inline-flex items-center gap-2"><span class="i-carbon-chart-line" />种植策略</span>

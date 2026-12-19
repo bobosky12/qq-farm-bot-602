@@ -310,11 +310,11 @@ const ariaLabel = computed(() => {
   flex-direction: column;
   align-items: center;
   padding: 8px 10px 9px;
-  border: 1px solid var(--soil-line);
-  border-radius: 14px;
+  border: var(--game-stroke-width) solid var(--game-stroke);
+  border-radius: var(--ui-radius-control);
   color: var(--ui-ink);
   background: var(--soil-bg);
-  box-shadow: 0 1px 2px rgba(45, 66, 52, 0.05);
+  box-shadow: var(--game-press-shadow-sm);
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease,
@@ -351,10 +351,8 @@ const ariaLabel = computed(() => {
   user-select: none;
 }
 .plot--interactive:hover {
-  border-color: var(--soil-line);
-
-  border-color: color-mix(in srgb, var(--soil-ink) 45%, var(--soil-line));
-  box-shadow: 0 4px 14px rgba(45, 66, 52, 0.1);
+  border-color: var(--theme-primary);
+  box-shadow: var(--game-press-shadow);
 }
 .plot--interactive:focus-visible {
   outline: 2px solid var(--ui-primary);
@@ -386,7 +384,8 @@ const ariaLabel = computed(() => {
 .plot--selected,
 .plot--selected:hover {
   border-color: var(--ui-primary);
-  box-shadow: 0 0 0 2px var(--ui-primary-soft),
+  box-shadow:
+    0 0 0 2px var(--ui-primary-soft),
     inset 0 0 0 1px var(--ui-primary);
 
   box-shadow:
@@ -704,13 +703,10 @@ const ariaLabel = computed(() => {
 /* 深色：深灰卡面，类型色只在顶部渐变、描边和类型标签上 */
 .dark .plot {
   --soil-tint: #9aa3ad;
-  border-color: var(--ui-surface-soft);
-
-  border-color: color-mix(in srgb, var(--soil-tint) 28%, transparent);
+  border-color: var(--game-stroke);
   background: linear-gradient(180deg, rgb(29, 34, 40) 0%, #1a1f25 70%);
 
   background: linear-gradient(180deg, color-mix(in srgb, var(--soil-tint) 12%, #1d2228) 0%, #1a1f25 70%);
-  box-shadow: none;
 }
 .dark .plot--lv1,
 .dark .plot--lv0 {

@@ -5,6 +5,7 @@ import { computed, ref, watch } from 'vue'
 import api, { getApiErrorMessage } from '@/api'
 import BaseSelect from '@/components/ui/BaseSelect.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
+import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
 import { useAccountStore } from '@/stores/account'
 
 /**
@@ -104,6 +105,7 @@ function expPerHour(row: AnimalRow) {
 
 <template>
   <div class="page-stack ranch-analytics">
+    <FarmPageHeader title="牧场分析" description="成长节奏与收益预估。" icon="i-carbon-chart-line" />
     <EmptyState v-if="!currentAccountId" title="请先选择账号" description="在左侧选择账号后查看牧场分析" icon="i-carbon-user-avatar" />
     <template v-else>
       <div v-if="loading && !data" class="analytics-loading" role="status" aria-label="正在读取牧场分析">

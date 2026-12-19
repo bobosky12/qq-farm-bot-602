@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 67,
-  "patch": 13,
-  "build": 398,
-  "version": "3.67.13",
-  "updatedAt": "2026-12-19T12:48:49.808Z",
+  "patch": 15,
+  "build": 399,
+  "version": "3.67.15",
+  "updatedAt": "2026-12-19T14:42:26.679Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.67.15",
+      "build": 399,
+      "date": "2026-12-19",
+      "summary": "前端重设计 Phase 4：P1 页面与盘面重绘",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.67.13",
       "build": 398,

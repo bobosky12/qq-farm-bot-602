@@ -10,6 +10,7 @@ import MysteryArrivalBanner from '@/components/commerce/MysteryArrivalBanner.vue
 import MysteryShopPanel from '@/components/commerce/MysteryShopPanel.vue'
 import RareShopPanel from '@/components/commerce/RareShopPanel.vue'
 import PageTabs from '@/components/PageTabs.vue'
+import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
 import { useAccountStore } from '@/stores/account'
 import { useCommerceStore } from '@/stores/commerce'
 
@@ -75,6 +76,7 @@ useIntervalFn(() => {
 
 <template>
   <div class="mall-page page-stack">
+    <FarmPageHeader title="游戏商城" description="神秘商人、限时商店与道具，一处买齐。" icon="i-carbon-shopping-bag" art="scene-shop" />
     <PageTabs :value="activeTab" @update:value="selectTab">
       <NTab v-for="tab in tabs" :key="tab.key" :name="tab.key" :disabled="purchasing && activeTab !== tab.key">
         <span class="inline-flex items-center gap-2">
