@@ -560,8 +560,6 @@ async function handleAccountSaved() {
   box-shadow:
     inset 0 0 0 1px var(--surface-border),
     var(--surface-shadow);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
   overflow-y: auto;
 }
 .account-menu-list {

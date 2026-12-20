@@ -285,8 +285,6 @@ async function logout() {
   inset: 0;
   z-index: 40;
   background: rgba(9, 19, 31, 0.55);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
 }
 .farm-skip-link {
   position: fixed;

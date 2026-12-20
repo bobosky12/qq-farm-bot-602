@@ -21,6 +21,11 @@ const settings = read('src/views/Settings.vue')
 const sidebar = read('src/components/Sidebar.vue')
 const accountMenu = read('src/components/TopAccountMenu.vue')
 const pageTabs = read('src/components/PageTabs.vue')
+const sceneSwitch = read('src/components/ui/SceneSwitch.vue')
+const baseSwitch = read('src/components/ui/BaseSwitch.vue')
+const baseCheckbox = read('src/components/ui/BaseCheckbox.vue')
+const baseRadio = read('src/components/ui/BaseRadio.vue')
+const baseSelect = read('src/components/ui/BaseSelect.vue')
 const toast = read('src/components/ToastContainer.vue')
 const illustration = read('src/components/ui/GameIllustration.vue')
 const emptyState = read('src/components/ui/EmptyState.vue')
@@ -229,12 +234,6 @@ test('右上角账号切换换成 Lucian #408：头像按钮 + 从头像弹出�
 })
 
 test('基础控件换成 Lucian：场景切换 #416、选择控件 #433、下拉 #031', () => {
-  const sceneSwitch = read('src/components/ui/SceneSwitch.vue')
-  const baseSwitch = read('src/components/ui/BaseSwitch.vue')
-  const baseCheckbox = read('src/components/ui/BaseCheckbox.vue')
-  const baseRadio = read('src/components/ui/BaseRadio.vue')
-  const baseSelect = read('src/components/ui/BaseSelect.vue')
-
   // 场景切换：全胶囊造型不变，滑块两端一快一慢；侧栏与手机顶栏走同一个组件。
   assert.match(sceneSwitch, /border-radius: 999px/)
   assert.match(sceneSwitch, /transition:[\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*top var\(--tt, 0s\)[\s\S]{0,260}left var\(--tl, 0s\)/)
@@ -253,6 +252,22 @@ test('基础控件换成 Lucian：场景切换 #416、选择控件 #433、下拉
   assert.match(baseSelect, /border-radius: var\(--ui-radius-control\)/)
   assert.match(baseSelect, /transform: translateY\(-6px\) scaleY\(0\.92\)/)
   assert.match(baseSelect, /aria-activedescendant/)
+})
+
+test('表面不透明：玻璃令牌是实色，不做背景模糊', () => {
+  // 亮色表面是纯白实色，暗色表面叠在页面底色上；两边都不再半透明。
+  assert.match(glass, /--glass-fill: #ffffff;/)
+  assert.match(glass, /--glass-fill-strong: #ffffff;/)
+  assert.match(glass, /--glass-blur: none;/)
+  assert.match(glass, /--surface-3: color-mix\(in srgb, var\(--theme-text\) 6%, #ffffff\);/)
+  assert.match(glass, /\.dark \{[\s\S]{0,400}--glass-fill: color-mix\(in srgb, #ffffff 8%, #0b0d14\);/)
+  assert.match(glass, /\.dark \{[\s\S]{0,600}--glass-fill-strong: color-mix\(in srgb, #ffffff 14%, #0b0d14\);/)
+  // 白底上的输入框改用浅灰填充，否则和卡片分不开。
+  assert.match(glass, /--input-bg: var\(--surface-3\);/)
+  // 外壳里不再写死背景模糊。
+  assert.doesNotMatch(layout, /backdrop-filter: blur\(6px\)/)
+  assert.doesNotMatch(accountMenu, /backdrop-filter: blur\(4px\)/)
+  assert.doesNotMatch(baseSelect, /backdrop-filter: blur\(20px\)/)
 })
 
 test('基础组件是原生控件，不再套 naive-ui', () => {

@@ -405,8 +405,6 @@ onUnmounted(() => {
   box-shadow:
     0 0 0 1px var(--surface-border-strong),
     0 28px 56px -24px rgba(15, 23, 42, 0.3);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
   transform-origin: 50% 0;
   opacity: 0;
   transform: translateY(-6px) scaleY(0.92);

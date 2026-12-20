@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 68,
-  "patch": 3,
-  "build": 515,
-  "version": "3.68.3",
-  "updatedAt": "2026-12-20T09:01:12.022Z",
+  "patch": 5,
+  "build": 516,
+  "version": "3.68.5",
+  "updatedAt": "2026-12-20T09:14:04.447Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.68.5",
+      "build": 516,
+      "date": "2026-12-20",
+      "summary": "表面改成实色，去掉整体透明与背景模糊",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.68.3",
       "build": 515,

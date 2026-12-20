@@ -1,10 +1,10 @@
 /* 液态玻璃设计层（方向 D）
  *
  * 在 evolution 令牌之上重定义形状、材质与控件外观：
- *   - 卡片与浮层改成半透明玻璃（背景模糊 + 边缘高光 + 轻阴影），圆角放大到 28px；
+ *   - 卡片与浮层改成实色表面（不做背景模糊，保留边缘高光与轻阴影），圆角放大到 28px；
  *   - 墨线描边、可按压阴影、纸面材质全部停用（令牌归零，页面里引用它们的规则自动变平）；
  *   - 按钮、页签、分段控件统一成胶囊；
- *   - 保留八套主题：玻璃的底色与高光跟着主题走，页面底色只带一点主题色。
+ *   - 保留八套主题：表面的底色与高光跟着主题走，页面底色只带一点主题色。
  *
  * 必须在 game-design.css 之后导入：同名规则靠顺序覆盖。
  */
@@ -32,29 +32,30 @@
   --mat-paper: var(--surface-1);
   --mat-plaque: var(--theme-primary);
 
-  /* 玻璃：底色、边缘高光、模糊强度 */
-  --glass-fill: color-mix(in srgb, #ffffff 62%, transparent);
-  --glass-fill-strong: color-mix(in srgb, #ffffff 80%, transparent);
-  --glass-border: color-mix(in srgb, #ffffff 70%, transparent);
+  /* 表面：实色底，不透明、不做背景模糊；边缘高光与阴影保留 */
+  --glass-fill: #ffffff;
+  --glass-fill-strong: #ffffff;
+  --glass-border: var(--surface-border);
   --glass-edge:
     inset 0 1px 0 color-mix(in srgb, #ffffff 95%, transparent),
     inset 0 -1px 0 color-mix(in srgb, #ffffff 40%, transparent),
     inset 1px 0 0 color-mix(in srgb, #ffffff 60%, transparent),
     inset -1px 0 0 color-mix(in srgb, #ffffff 30%, transparent);
-  --glass-blur: blur(40px) saturate(180%);
+  --glass-blur: none;
   --glass-shadow: 0 18px 40px rgba(31, 45, 90, 0.12), 0 2px 6px rgba(31, 45, 90, 0.06);
   --glass-shadow-soft: 0 6px 16px rgba(31, 45, 90, 0.08);
 
-  /* 表面：整体换成玻璃底 */
+  /* 表面：整体换成实色底 */
   --surface-1: var(--glass-fill);
   --surface-2: var(--glass-fill-strong);
-  --surface-3: color-mix(in srgb, #ffffff 45%, transparent);
+  --surface-3: color-mix(in srgb, var(--theme-text) 6%, #ffffff);
   --surface-border: rgba(31, 45, 90, 0.08);
   --surface-border-strong: rgba(31, 45, 90, 0.14);
   --surface-shadow: var(--glass-shadow);
   --surface-shadow-soft: var(--glass-shadow-soft);
-  --input-bg: var(--glass-fill-strong);
-  --chrome-bg: color-mix(in srgb, #ffffff 55%, transparent);
+  /* 表面都是实色后，白底上的输入框改用浅灰填充，否则和卡片分不开 */
+  --input-bg: var(--surface-3);
+  --chrome-bg: #ffffff;
   --panel-glow: transparent;
 
   /* 柔和彩：指标卡与盘面状态用，饱和度压低 */
@@ -91,9 +92,11 @@
 }
 
 .dark {
-  --glass-fill: color-mix(in srgb, #ffffff 8%, transparent);
-  --glass-fill-strong: color-mix(in srgb, #ffffff 14%, transparent);
-  --glass-border: color-mix(in srgb, #ffffff 16%, transparent);
+  --glass-fill: color-mix(in srgb, #ffffff 8%, #0b0d14);
+  --glass-fill-strong: color-mix(in srgb, #ffffff 14%, #0b0d14);
+  --glass-border: var(--surface-border);
+  --surface-3: color-mix(in srgb, #ffffff 6%, #0b0d14);
+  --input-bg: var(--glass-fill-strong);
   --glass-edge:
     inset 0 1px 0 color-mix(in srgb, #ffffff 28%, transparent),
     inset 0 -1px 0 color-mix(in srgb, #ffffff 8%, transparent),
@@ -103,7 +106,7 @@
   --glass-shadow-soft: 0 6px 16px rgba(0, 0, 0, 0.3);
   --surface-border: rgba(255, 255, 255, 0.12);
   --surface-border-strong: rgba(255, 255, 255, 0.2);
-  --chrome-bg: color-mix(in srgb, #ffffff 6%, transparent);
+  --chrome-bg: color-mix(in srgb, #ffffff 6%, #0b0d14);
   --tone-blue: color-mix(in srgb, var(--tint-blue) 20%, var(--glass-fill));
   --tone-green: color-mix(in srgb, var(--tint-green) 20%, var(--glass-fill));
   --tone-orange: color-mix(in srgb, var(--tint-orange) 20%, var(--glass-fill));
