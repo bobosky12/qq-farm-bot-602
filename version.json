@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 68,
-  "patch": 1,
-  "build": 512,
-  "version": "3.68.1",
-  "updatedAt": "2026-12-20T00:34:54.612Z",
+  "patch": 2,
+  "build": 513,
+  "version": "3.68.2",
+  "updatedAt": "2026-12-20T00:50:08.412Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.68.2",
+      "build": 513,
+      "date": "2026-12-20",
+      "summary": "右上角账号切换换成 Lucian #408 头像按钮",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.68.1",
       "build": 512,

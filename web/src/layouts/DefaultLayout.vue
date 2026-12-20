@@ -129,7 +129,7 @@ async function logout() {
     <Sidebar />
     <div class="farm-workspace" :inert="sidebarOpen && !desktop">
       <header class="farm-topbar">
-        <!-- 手机端：农场/牧场分段 + 账号胶囊（复刻 App 顶栏） -->
+        <!-- 手机端：农场/牧场分段 + 账号头像（复刻 App 顶栏） -->
         <div class="farm-topbar-mobile lg:hidden">
           <button type="button" aria-label="打开导航" :aria-expanded="sidebarOpen" aria-controls="farm-sidebar" class="farm-icon-button farm-topbar-mobile__menu" @click="appStore.openSidebar">
             <span class="i-carbon-menu" aria-hidden="true" />
@@ -369,25 +369,7 @@ async function logout() {
     min-width: 0;
     margin-left: auto;
   }
-  /* 手机端只保留头像与名称。 */
-  .mob-account :deep(.top-account-trigger) {
-    gap: 6px;
-    padding: 2px 4px;
-    border: 0;
-    border-radius: 12px;
-    background: transparent;
-    box-shadow: none;
-  }
-  .mob-account :deep(.top-account-trigger > span:first-child) {
-    width: 28px;
-    height: 28px;
-  }
-  .mob-account :deep(.top-account-subtitle) {
-    display: none;
-  }
-  .mob-account :deep(.top-account-trigger .text-sm) {
-    font-size: 13px;
-  }
+  /* 账号入口只剩头像按钮，尺寸与左侧菜单按钮一致，不需要再覆盖。 */
   .farm-page-content {
     padding: 16px 16px 22px;
   }

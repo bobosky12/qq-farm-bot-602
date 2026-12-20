@@ -19,6 +19,7 @@ const personal = read('src/views/Personal.vue')
 const pet = read('src/views/Pet.vue')
 const settings = read('src/views/Settings.vue')
 const sidebar = read('src/components/Sidebar.vue')
+const accountMenu = read('src/components/TopAccountMenu.vue')
 const toast = read('src/components/ToastContainer.vue')
 const illustration = read('src/components/ui/GameIllustration.vue')
 const emptyState = read('src/components/ui/EmptyState.vue')
@@ -201,6 +202,24 @@ test('外壳与页头走液态玻璃令牌', () => {
   assert.match(header, /\.farm-page-header--scene \{[\s\S]{0,240}background: var\(--surface-1\)/)
   assert.doesNotMatch(personal, /art="scene-farm"/)
   assert.doesNotMatch(pet, /art="scene-ranch"/)
+})
+
+test('右上角账号切换换成 Lucian #408：头像按钮 + 从头像弹出的面板', () => {
+  // 触发器只剩头像按钮与状态圆点，名称、平台、uin 收进悬停提示。
+  assert.match(accountMenu, /class="account-avatar-button"/)
+  assert.match(accountMenu, /aria-label="选择和管理账号"/)
+  assert.match(accountMenu, /class="account-status-dot"/)
+  assert.match(accountMenu, /:title="[^"]*triggerTitle"/)
+  assert.doesNotMatch(accountMenu, /top-account-trigger|top-account-subtitle/)
+  assert.doesNotMatch(layout, /top-account-trigger/)
+  // 面板从头像弹出：缩放原点与小箭头都对准头像中心。
+  assert.match(accountMenu, /transform-origin: var\(--menu-origin-x/)
+  assert.match(accountMenu, /\.account-menu-enter-from \{[\s\S]{0,80}transform: scale\(0\.16\)/)
+  // 功能不丢：切号、改备注、添加账号、管理账号都还在。
+  assert.match(accountMenu, /@click="selectAccount\(acc\)"/)
+  assert.match(accountMenu, /@click\.stop="openRemarkModal\(acc\)"/)
+  assert.match(accountMenu, /@click="openAddAccount"/)
+  assert.match(accountMenu, /to="\/settings"/)
 })
 
 test('基础组件是原生控件，不再套 naive-ui', () => {
