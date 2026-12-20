@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 68,
-  "patch": 0,
-  "build": 511,
-  "version": "3.68.0",
-  "updatedAt": "2026-12-20T00:26:20.911Z",
+  "patch": 1,
+  "build": 512,
+  "version": "3.68.1",
+  "updatedAt": "2026-12-20T00:34:54.612Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.68.1",
+      "build": 512,
+      "date": "2026-12-20",
+      "summary": "品牌区去掉蓝色渐变底板与投影",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.68.0",
       "build": 511,

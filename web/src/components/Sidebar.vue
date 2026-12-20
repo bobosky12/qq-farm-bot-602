@@ -388,8 +388,6 @@ watch(
   flex: none;
   overflow: hidden;
   border-radius: 14px;
-  background: var(--theme-gradient);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--theme-primary) 24%, transparent);
 }
 .farm-brand-logo img {
   width: 100%;
