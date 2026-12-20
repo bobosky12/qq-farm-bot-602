@@ -7,6 +7,7 @@ import { useRoute } from 'vue-router'
 import CommerceItemImage from '@/components/commerce/CommerceItemImage.vue'
 import PetShopPanel from '@/components/commerce/PetShopPanel.vue'
 import ShopBuyDialog from '@/components/commerce/ShopBuyDialog.vue'
+import PageTabs from '@/components/PageTabs.vue'
 import PetTravelPanel from '@/components/pet/PetTravelPanel.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseSwitch from '@/components/ui/BaseSwitch.vue'
@@ -62,6 +63,7 @@ const tabs: { key: PetTab, label: string, icon: string }[] = [
   { key: 'logs', label: '守护记录', icon: 'i-carbon-security' },
   { key: 'capital', label: '资本模式', icon: 'i-carbon-time' },
 ]
+const pageTabs = computed(() => tabs.map(tab => ({ value: tab.key, label: tab.label, icon: tab.icon })))
 const sortedDogs = computed(() => [...dogs.value].sort((a, b) => Number(b.active) - Number(a.active) || Number(b.owned) - Number(a.owned) || Number(b.activatable) - Number(a.activatable) || b.rarity - a.rarity))
 const ownedCount = computed(() => dogs.value.filter(dog => dog.owned).length)
 const deployed = computed(() => dogs.value.find(dog => dog.active) || null)
@@ -313,20 +315,7 @@ onMounted(load)
       </BaseButton>
     </FarmPageHeader>
 
-    <nav class="farm-page-tabs shrink-0" aria-label="宠物功能">
-      <button
-        v-for="item in tabs"
-        :key="item.key"
-        :aria-pressed="tab === item.key"
-        type="button"
-        class="relative flex items-center gap-1.5 px-3 py-2.5 text-sm transition-colors font-medium sm:px-4"
-        :class="tab === item.key ? 'text-[var(--theme-primary)]' : 'text-[var(--muted-text)] hover:text-[var(--theme-text)]'"
-        :aria-current="tab === item.key ? 'page' : undefined"
-        @click="tab = item.key"
-      >
-        <span :class="item.icon" />{{ item.label }}
-      </button>
-    </nav>
+    <PageTabs v-model:value="tab" :tabs="pageTabs" aria-label="宠物功能" class="shrink-0" />
 
     <div v-if="!currentAccountId" class="min-h-72 flex flex-1 flex-col items-center justify-center farm-card rounded-lg p-8 text-center">
       <span class="i-carbon-user-avatar mb-3 text-4xl text-[var(--ui-subtle)]" />
@@ -688,42 +677,6 @@ onMounted(load)
 
 .pet-page :deep(.farm-page-header) {
   margin-bottom: 7px;
-}
-
-.farm-page-tabs {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 8px;
-  overflow-x: auto;
-  background: transparent;
-}
-
-.farm-page-tabs > button {
-  position: relative;
-  flex-shrink: 0;
-  min-height: 40px;
-  padding: 8px 16px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  box-shadow: none;
-  color: var(--muted-text);
-  font-size: 13px;
-  transition:
-    background 150ms,
-    color 150ms;
-}
-
-.farm-page-tabs > button:hover {
-  color: var(--theme-primary);
-  background: color-mix(in srgb, var(--theme-text) 6%, transparent);
-}
-
-.farm-page-tabs > button[aria-pressed='true'] {
-  color: var(--theme-primary);
-  background: var(--glass-fill-strong);
-  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
-  font-weight: 600;
 }
 
 .dog-grid {

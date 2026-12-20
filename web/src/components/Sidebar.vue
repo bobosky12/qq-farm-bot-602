@@ -6,6 +6,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api'
 import ThemeToggle from '@/components/ThemeToggle.vue'
+import SceneSwitch from '@/components/ui/SceneSwitch.vue'
 import { isMenuActive, menuLink, visibleMenuRoutes } from '@/router/menu'
 import { isRanchMenuActive, ranchMenu } from '@/router/ranch-menu'
 import { useAccountStore } from '@/stores/account'
@@ -290,19 +291,8 @@ watch(
     <div class="farm-brand-divider" aria-hidden="true" />
 
     <!-- 场景开关：农场 / 牧场各有一套侧栏与页面，这里切的是整个应用的浏览场景。 -->
-    <div class="farm-scene-switch" role="group" aria-label="农牧场切换">
-      <button
-        v-for="option in SCENE_OPTIONS"
-        :key="option.key"
-        type="button"
-        class="farm-scene-option"
-        :class="{ 'is-active': scene === option.key }"
-        :aria-pressed="scene === option.key"
-        @click="switchScene(option.key)"
-      >
-        <span :class="option.icon" aria-hidden="true" />
-        <span>{{ option.label }}</span>
-      </button>
+    <div class="farm-scene-slot">
+      <SceneSwitch :model-value="scene" :options="SCENE_OPTIONS" :vertical="rail" @update:model-value="switchScene" />
     </div>
 
     <nav ref="navElement" class="farm-navigation" aria-label="主导航">
@@ -418,37 +408,8 @@ watch(
   margin: 0 4px 8px;
   background: linear-gradient(90deg, color-mix(in srgb, var(--theme-primary) 30%, transparent), transparent);
 }
-.farm-scene-switch {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2px;
+.farm-scene-slot {
   margin: 0 4px 12px;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--surface-3);
-}
-.farm-scene-option {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 34px;
-  border: 0;
-  border-radius: 999px;
-  color: var(--muted-text);
-  font-size: 13px;
-  font-weight: 650;
-  transition:
-    background 150ms,
-    color 150ms;
-}
-.farm-scene-option:hover {
-  color: var(--theme-text);
-}
-.farm-scene-option.is-active {
-  background: var(--glass-fill-strong);
-  color: var(--theme-primary);
-  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
 }
 .farm-navigation {
   position: relative;
@@ -545,16 +506,12 @@ watch(
 .farm-sidebar.is-rail .farm-brand > div:not(.farm-brand-logo),
 .farm-sidebar.is-rail .farm-brand-divider,
 .farm-sidebar.is-rail .farm-nav-label,
-.farm-sidebar.is-rail .farm-scene-option > span,
 .farm-sidebar.is-rail .farm-sidebar-footer {
   display: none;
 }
 .farm-sidebar.is-rail .farm-nav-item {
   justify-content: center;
   padding: 0;
-}
-.farm-sidebar.is-rail .farm-scene-switch {
-  grid-template-columns: 1fr;
 }
 .farm-sidebar.is-rail .farm-nav-toggle > span {
   transform: rotate(180deg);

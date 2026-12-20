@@ -5,6 +5,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Sidebar from '@/components/Sidebar.vue'
 import TopAccountMenu from '@/components/TopAccountMenu.vue'
+import SceneSwitch from '@/components/ui/SceneSwitch.vue'
 import { useAccountSwitchScrollPreserve } from '@/composables/useAccountSwitchScroll'
 import { isMenuActive, matchMenu, menuGroups, menuLink, visibleMenuRoutes } from '@/router/menu'
 import { isRanchMenuActive, matchRanchMenu, ranchMenu } from '@/router/ranch-menu'
@@ -134,20 +135,7 @@ async function logout() {
           <button type="button" aria-label="打开导航" :aria-expanded="sidebarOpen" aria-controls="farm-sidebar" class="farm-icon-button farm-topbar-mobile__menu" @click="appStore.openSidebar">
             <span class="i-carbon-menu" aria-hidden="true" />
           </button>
-          <div class="mob-scene-switch" role="group" aria-label="农牧场切换">
-            <button
-              v-for="option in SCENE_OPTIONS"
-              :key="option.key"
-              type="button"
-              class="mob-scene-option"
-              :class="{ 'is-active': sceneStore.scene === option.key }"
-              :aria-pressed="sceneStore.scene === option.key"
-              @click="switchScene(option.key)"
-            >
-              <span :class="option.icon" aria-hidden="true" />
-              <span>{{ option.label }}</span>
-            </button>
-          </div>
+          <SceneSwitch :model-value="sceneStore.scene" :options="SCENE_OPTIONS" compact @update:model-value="switchScene" />
           <div class="mob-account">
             <TopAccountMenu />
           </div>
@@ -333,37 +321,6 @@ async function logout() {
   }
   .farm-topbar-mobile__menu {
     flex: none;
-  }
-  .mob-scene-switch {
-    display: inline-flex;
-    flex: none;
-    gap: 2px;
-    padding: 3px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--surface-3);
-  }
-  .mob-scene-option {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 7px 13px;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: var(--ui-muted);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .mob-scene-option > span:first-child {
-    font-size: 16px;
-  }
-  .mob-scene-option.is-active {
-    background: var(--glass-fill-strong);
-    color: var(--theme-primary);
-    box-shadow: var(--glass-edge), var(--glass-shadow-soft);
   }
   .mob-account {
     min-width: 0;

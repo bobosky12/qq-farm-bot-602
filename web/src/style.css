@@ -782,12 +782,7 @@ select:focus-visible {
   letter-spacing: 0;
 }
 
-/* 标题和页面导航共用一个固定区域；内容只在 .page-scroll 中滚动。
-   面板操作留在内容层，手机上随列表滚动，避免多层吸顶占用阅读空间。 */
-.page-tabs {
-  min-width: 0;
-  margin: 8px 0 0 !important;
-}
+/* 面板操作留在内容层，手机上随列表滚动，避免多层吸顶占用阅读空间。 */
 
 @media (min-width: 1024px) {
   .panel-sticky {

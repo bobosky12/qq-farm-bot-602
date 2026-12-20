@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 68,
-  "patch": 2,
-  "build": 513,
-  "version": "3.68.2",
-  "updatedAt": "2026-12-20T00:50:08.412Z",
+  "patch": 3,
+  "build": 515,
+  "version": "3.68.3",
+  "updatedAt": "2026-12-20T09:01:12.022Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.68.3",
+      "build": 515,
+      "date": "2026-12-20",
+      "summary": "页签、场景切换、选择控件与下拉换成 Lucian 元素",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.68.2",
       "build": 513,

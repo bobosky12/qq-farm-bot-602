@@ -20,6 +20,7 @@ const pet = read('src/views/Pet.vue')
 const settings = read('src/views/Settings.vue')
 const sidebar = read('src/components/Sidebar.vue')
 const accountMenu = read('src/components/TopAccountMenu.vue')
+const pageTabs = read('src/components/PageTabs.vue')
 const toast = read('src/components/ToastContainer.vue')
 const illustration = read('src/components/ui/GameIllustration.vue')
 const emptyState = read('src/components/ui/EmptyState.vue')
@@ -177,13 +178,18 @@ test('插画只用 CSS 变量着色，且不带 id', () => {
   assert.match(emptyState, /<GameIllustration/)
 })
 
-test('页签统一成胶囊：选中态是玻璃滑块', () => {
-  assert.match(glass, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,200}color: var\(--theme-primary\) !important/)
-  assert.match(glass, /\.page-tabs \.n-tabs-tab--active[\s\S]{0,200}background: var\(--glass-fill-strong\) !important/)
+test('页签统一成胶囊：页面页签换成 Lucian #039 药丸', () => {
+  // 页面页签：药丸是主题色滑块，标签在药丸上变白；分段控件与个人页仍是玻璃胶囊。
+  assert.match(pageTabs, /\.page-tabs__pill \{[\s\S]{0,320}background: var\(--theme-primary\)/)
+  assert.match(pageTabs, /\.page-tabs__tab\[aria-selected='true'\] \{[\s\S]{0,120}color: var\(--theme-on-primary\)/)
   assert.match(glass, /\.segmented-item\[aria-pressed='true'\][\s\S]{0,200}background: var\(--glass-fill-strong\)/)
-  // 页面自绘的页签也统一成玻璃胶囊。
   assert.match(personal, /\.personal-tab\.is-active \{[\s\S]{0,200}background: var\(--glass-fill-strong\)/)
-  assert.match(pet, /\.farm-page-tabs > button\[aria-pressed='true'\] \{[\s\S]{0,200}background: var\(--glass-fill-strong\)/)
+  // 五个页面与宠物页都走同一个页签组件，不再各自画页签。
+  for (const source of [analytics, friends, gameMall, illustrated, ranch, pet]) {
+    assert.match(source, /<PageTabs\b[\s\S]{0,120}:tabs="pageTabs"/)
+    assert.doesNotMatch(source, /NTab\b/)
+  }
+  assert.doesNotMatch(glass, /\.page-tabs \.n-tabs-tab/)
 })
 
 test('外壳与页头走液态玻璃令牌', () => {
@@ -220,6 +226,33 @@ test('右上角账号切换换成 Lucian #408：头像按钮 + 从头像弹出�
   assert.match(accountMenu, /@click\.stop="openRemarkModal\(acc\)"/)
   assert.match(accountMenu, /@click="openAddAccount"/)
   assert.match(accountMenu, /to="\/settings"/)
+})
+
+test('基础控件换成 Lucian：场景切换 #416、选择控件 #433、下拉 #031', () => {
+  const sceneSwitch = read('src/components/ui/SceneSwitch.vue')
+  const baseSwitch = read('src/components/ui/BaseSwitch.vue')
+  const baseCheckbox = read('src/components/ui/BaseCheckbox.vue')
+  const baseRadio = read('src/components/ui/BaseRadio.vue')
+  const baseSelect = read('src/components/ui/BaseSelect.vue')
+
+  // 场景切换：全胶囊造型不变，滑块两端一快一慢；侧栏与手机顶栏走同一个组件。
+  assert.match(sceneSwitch, /border-radius: 999px/)
+  assert.match(sceneSwitch, /transition:[\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*top var\(--tt, 0s\)[\s\S]{0,260}left var\(--tl, 0s\)/)
+  assert.match(sidebar, /<SceneSwitch :model-value="scene" :options="SCENE_OPTIONS" :vertical="rail"/)
+  assert.match(layout, /<SceneSwitch :model-value="sceneStore\.scene" :options="SCENE_OPTIONS" compact/)
+  assert.doesNotMatch(sidebar, /farm-scene-option/)
+  assert.doesNotMatch(layout, /mob-scene-option/)
+
+  // 选择控件：开关 44×26、按压时滑块拉伸；复选框的勾是画出来的；单选圆点弹出。
+  assert.match(baseSwitch, /width: 44px;[\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*height: 26px;/)
+  assert.match(baseSwitch, /\.is-press \.base-switch-rail::after \{[\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*width: 26px;/)
+  assert.match(baseCheckbox, /stroke-dashoffset: 22/)
+  assert.match(baseRadio, /transform: scale\(1\)/)
+
+  // 下拉：触发器沿用输入框圆角，列表从下方长出来，高亮条跟着方向键走。
+  assert.match(baseSelect, /border-radius: var\(--ui-radius-control\)/)
+  assert.match(baseSelect, /transform: translateY\(-6px\) scaleY\(0\.92\)/)
+  assert.match(baseSelect, /aria-activedescendant/)
 })
 
 test('基础组件是原生控件，不再套 naive-ui', () => {

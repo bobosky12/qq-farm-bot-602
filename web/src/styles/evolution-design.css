@@ -262,56 +262,6 @@ body {
   --n-border-radius: 8px !important;
 }
 
-/* Page tabs use the evolution pill pattern: neutral text, theme-filled active tab,
-   no underline rail. Naive's line-type vars are runtime-injected, so these need !important. */
-.page-tabs .n-tabs-bar,
-.page-tabs .n-tabs-tab-pad,
-.page-tabs .n-tabs-scroll-padding {
-  display: none !important;
-}
-
-.page-tabs .n-tabs-nav-scroll-content {
-  border-bottom: 0 !important;
-}
-
-.page-tabs .n-tabs-wrapper {
-  gap: 6px;
-}
-
-.page-tabs .n-tabs-tab {
-  padding: 8px 16px !important;
-  border-radius: var(--ui-radius-control) !important;
-  color: var(--muted-text) !important;
-  font-weight: 500;
-  transition:
-    background 150ms,
-    color 150ms;
-}
-
-.page-tabs .n-tabs-tab:hover {
-  color: var(--theme-primary) !important;
-  background: var(--surface-2) !important;
-}
-
-.page-tabs .n-tabs-tab--disabled,
-.page-tabs .n-tabs-tab--disabled:hover {
-  color: var(--muted-text) !important;
-  background: transparent !important;
-  opacity: 0.55;
-}
-
-.page-tabs .n-tabs-tab--active,
-.page-tabs .n-tabs-tab--active:hover {
-  color: var(--theme-on-primary) !important;
-  background: var(--theme-primary) !important;
-  font-weight: 600;
-}
-
-/* Count badges and icons inside an active pill must stay readable on the theme fill. */
-.page-tabs .n-tabs-tab--active * {
-  color: var(--theme-on-primary) !important;
-}
-
 .text-white[style*='background-color: var(--theme-primary)'] {
   color: var(--theme-on-primary);
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NTab } from 'naive-ui/es/tabs'
+import type { PageTabOption } from '@/components/PageTabs.vue'
 import { storeToRefs } from 'pinia'
 import { computed, onMounted, ref, watch } from 'vue'
 import api from '@/api'
@@ -41,6 +41,11 @@ const configTabs: Array<{ key: ConfigSection, icon: string, label: string }> = [
   { key: 'fruits', icon: 'i-carbon-apple', label: '果实' },
   { key: 'items', icon: 'i-carbon-tool-box', label: '道具' },
 ]
+const pageTabs = computed<PageTabOption<AnalysisTab>[]>(() => [
+  { value: 'strategy', label: '种植策略', icon: 'i-carbon-chart-line' },
+  { value: 'blacklist', label: '黑名单', icon: 'i-carbon-user-x-ray', badge: blacklist.value.length || undefined },
+  ...configTabs.map(tab => ({ value: tab.key, label: tab.label, icon: tab.icon })),
+])
 
 const strategyLevel = ref(1)
 
@@ -292,22 +297,7 @@ function getSeedNameById(seedId: number) {
 <template>
   <div class="page-stack space-y-4">
     <FarmPageHeader title="数据分析" description="种植、收益与好友的统计视图。" icon="i-carbon-chart-line" />
-    <PageTabs v-model:value="activeTab">
-      <NTab name="strategy">
-        <span class="inline-flex items-center gap-2"><span class="i-carbon-chart-line" />种植策略</span>
-      </NTab>
-      <NTab name="blacklist">
-        <span class="inline-flex items-center gap-2">
-          <span class="i-carbon-user-x-ray" />黑名单
-          <span v-if="blacklist.length" class="rounded-full bg-[var(--ui-danger-soft)] px-2 py-0.5 text-xs text-[var(--ui-danger)]">
-            {{ blacklist.length }}
-          </span>
-        </span>
-      </NTab>
-      <NTab v-for="tab in configTabs" :key="tab.key" :name="tab.key">
-        <span class="inline-flex items-center gap-2"><span :class="tab.icon" />{{ tab.label }}</span>
-      </NTab>
-    </PageTabs>
+    <PageTabs v-model:value="activeTab" :tabs="pageTabs" />
 
     <div>
       <div v-if="activeTab === 'strategy'" class="space-y-4">

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NTab } from 'naive-ui/es/tabs'
+import type { PageTabOption } from '@/components/PageTabs.vue'
 import { storeToRefs } from 'pinia'
 import { computed, defineAsyncComponent } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -62,6 +62,12 @@ useRanchUnmountReset()
 const section = computed<Section>(() => (route.meta.ranchSection as Section) || 'personal')
 const tabs = computed(() => SECTIONS[section.value] || SECTIONS.personal)
 const current = computed(() => tabs.value.find(tab => tab.key === route.query.tab) || tabs.value[0]!)
+const pageTabs = computed<PageTabOption<string>[]>(() => tabs.value.map(tab => ({
+  value: tab.key,
+  label: tab.label,
+  icon: tab.icon,
+  disabled: locked.value && tab.key !== current.value.key,
+})))
 
 function selectTab(key: string) {
   if (key === current.value.key || locked.value)
@@ -73,11 +79,7 @@ function selectTab(key: string) {
 <template>
   <div class="page-stack ranch-page">
     <FarmPageHeader title="我的牧场" description="动物、设施、图鉴与商店，都在这里。" icon="i-carbon-wheat" />
-    <PageTabs v-if="tabs.length > 1" :value="current.key" @update:value="selectTab">
-      <NTab v-for="tab in tabs" :key="tab.key" :name="tab.key" :disabled="locked && tab.key !== current.key">
-        <span class="inline-flex items-center gap-2"><span :class="tab.icon" />{{ tab.label }}</span>
-      </NTab>
-    </PageTabs>
+    <PageTabs v-if="tabs.length > 1" :value="current.key" :tabs="pageTabs" @update:value="selectTab" />
 
     <EmptyState v-if="!currentAccountId" title="请先选择账号" description="在左侧选择账号后查看牧场" icon="i-carbon-user-avatar" />
     <component :is="current.panel" v-else :key="`${currentAccountId}:${current.instance || current.key}`" v-bind="current.props" />

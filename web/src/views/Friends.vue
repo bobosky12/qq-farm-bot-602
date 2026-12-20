@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PageTabOption } from '@/components/PageTabs.vue'
 import type { FriendInteractionItemDto, FriendInteractionResultDto, WatchlistFriend } from '@/stores/friend'
 import { useIntervalFn } from '@vueuse/core'
 import { NCard } from 'naive-ui/es/card'
@@ -6,7 +7,6 @@ import { NDropdown } from 'naive-ui/es/dropdown'
 import { NModal } from 'naive-ui/es/modal'
 import { NPagination } from 'naive-ui/es/pagination'
 import { NSpin } from 'naive-ui/es/spin'
-import { NTab } from 'naive-ui/es/tabs'
 import { storeToRefs } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -188,6 +188,13 @@ const TABS = [
 ] as const
 
 type TabKey = typeof TABS[number]['key']
+
+const pageTabs = computed<PageTabOption<TabKey>[]>(() => TABS.map(tab => ({
+  value: tab.key,
+  label: tab.label,
+  icon: tab.icon,
+  badge: tab.key === 'blacklist' && blacklist.value.length > 0 ? blacklist.value.length : undefined,
+})))
 
 const activeTab = ref<TabKey>('friends')
 const friendsLoadedAccount = ref('')
@@ -1054,17 +1061,7 @@ async function handleBatchAddKnownFriendGids() {
 <template>
   <div class="page-stack friends-page">
     <FarmPageHeader title="好友" description="好友、黑名单、访客与密友，都在这里。" icon="i-carbon-user-multiple" />
-    <PageTabs :value="activeTab" @update:value="setActiveTab">
-      <NTab v-for="tab in TABS" :key="tab.key" :name="tab.key">
-        <span class="inline-flex items-center gap-2">
-          <span :class="tab.icon" />
-          {{ tab.label }}
-          <span v-if="tab.key === 'blacklist' && blacklist.length > 0" class="text-xs text-[var(--ui-danger)]">
-            {{ blacklist.length }}
-          </span>
-        </span>
-      </NTab>
-    </PageTabs>
+    <PageTabs :value="activeTab" :tabs="pageTabs" @update:value="setActiveTab" />
 
     <!-- 密友页签自带概览条与刷新按钮，这里不再渲染空操作栏，否则页签和内容之间会留出整行空白。 -->
     <div v-if="activeTab !== 'closefriends'" class="page-toolbar panel-sticky panel-sticky--page">

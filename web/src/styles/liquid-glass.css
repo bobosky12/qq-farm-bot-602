@@ -259,32 +259,6 @@
   background: color-mix(in srgb, var(--theme-primary) 10%, transparent);
 }
 
-/* ---------- 页签：胶囊分段，选中态是白色滑块 ---------- */
-.page-tabs .n-tabs-tab {
-  padding: 7px 16px !important;
-  border: 0 !important;
-  border-radius: 999px !important;
-  color: var(--muted-text) !important;
-  font-weight: 500;
-}
-
-.page-tabs .n-tabs-tab:hover {
-  color: var(--theme-text) !important;
-  background: color-mix(in srgb, var(--theme-text) 6%, transparent) !important;
-}
-
-.page-tabs .n-tabs-tab--active,
-.page-tabs .n-tabs-tab--active:hover {
-  color: var(--theme-primary) !important;
-  background: var(--glass-fill-strong) !important;
-  box-shadow: var(--glass-edge), var(--glass-shadow-soft) !important;
-  font-weight: 600;
-}
-
-.page-tabs .n-tabs-tab--active * {
-  color: var(--theme-primary) !important;
-}
-
 .segmented {
   padding: 4px;
   border: 1px solid var(--surface-border);
