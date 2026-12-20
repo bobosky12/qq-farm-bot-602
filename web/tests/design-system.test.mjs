@@ -189,8 +189,10 @@ test('外壳与页头走液态玻璃令牌', () => {
   // 侧栏：脱离边缘的玻璃板，选中项是玻璃胶囊。
   assert.match(sidebar, /border: 1px solid var\(--glass-border\)/)
   assert.match(sidebar, /backdrop-filter: var\(--glass-blur\)/)
-  assert.match(sidebar, /\.farm-nav-item\.is-active \{[\s\S]{0,240}background: var\(--glass-fill-strong\)/)
-  assert.match(sidebar, /\.farm-nav-item\.is-active \{[\s\S]{0,240}color: var\(--theme-text\)/)
+  // 导航项换成 Lucian #417 样式：药丸滑块 + 强调色图标，可折叠成图标栏。
+  assert.match(sidebar, /\.farm-nav-pill \{[\s\S]{0,240}transform: translateY\(var\(--py/)
+  assert.match(sidebar, /\.farm-nav-item\.is-active \.farm-nav-icon \{[\s\S]{0,120}color: var\(--theme-primary\)/)
+  assert.match(sidebar, /\.farm-sidebar\.is-rail \{/)
   // 顶栏透明、页面容器留白不变。
   assert.match(layout, /background: transparent/)
   assert.match(layout, /padding: var\(--page-pad-y\) var\(--page-pad-x\)/)

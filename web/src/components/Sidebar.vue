@@ -169,6 +169,37 @@ function switchScene(option: GameScene) {
 const desktop = useMediaQuery('(min-width: 1024px)')
 const sidebarElement = ref<HTMLElement | null>(null)
 
+/** 侧栏折叠成图标栏（导航项换成 Lucian #417 样式后新增）。 */
+const rail = ref(false)
+const navElement = ref<HTMLElement | null>(null)
+
+/** 把药丸对到当前选中项：读选中项的 offsetTop，滑动交给 CSS。 */
+function syncPill() {
+  const nav = navElement.value
+  const pill = nav?.querySelector<HTMLElement>('.farm-nav-pill')
+  const active = nav?.querySelector<HTMLElement>('.farm-nav-item.is-active')
+  if (!pill || !active)
+    return
+  pill.style.setProperty('--py', `${active.offsetTop}px`)
+}
+
+function toggleRail() {
+  rail.value = !rail.value
+}
+
+onMounted(() => {
+  void nextTick(syncPill)
+})
+watch(() => route.path, () => {
+  void nextTick(syncPill)
+})
+watch(navItems, () => {
+  void nextTick(syncPill)
+})
+watch(rail, () => {
+  void nextTick(syncPill)
+})
+
 function onDrawerKeydown(event: KeyboardEvent) {
   if (desktop.value || !sidebarOpen.value || event.key !== 'Tab')
     return
@@ -233,7 +264,7 @@ watch(
     id="farm-sidebar"
     ref="sidebarElement"
     class="farm-sidebar"
-    :class="{ 'is-open': sidebarOpen }"
+    :class="{ 'is-open': sidebarOpen, 'is-rail': rail }"
     :inert="!desktop && !sidebarOpen"
     :aria-hidden="!desktop && !sidebarOpen ? true : undefined"
     :role="!desktop && sidebarOpen ? 'dialog' : undefined"
@@ -274,7 +305,8 @@ watch(
       </button>
     </div>
 
-    <nav class="farm-navigation" aria-label="主导航">
+    <nav ref="navElement" class="farm-navigation" aria-label="主导航">
+      <span class="farm-nav-pill" aria-hidden="true" />
       <RouterLink
         v-for="item in navItems"
         :key="item.key"
@@ -282,12 +314,24 @@ watch(
         class="farm-nav-item"
         :class="{ 'is-active': item.active }"
         :aria-current="item.active ? 'page' : undefined"
+        :title="rail ? item.label : undefined"
         @click="appStore.closeSidebar"
       >
         <span :class="item.icon" class="farm-nav-icon" aria-hidden="true" />
-        <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
+        <span class="farm-nav-label min-w-0 flex-1 truncate">{{ item.label }}</span>
       </RouterLink>
     </nav>
+
+    <button
+      type="button"
+      class="farm-nav-toggle"
+      :aria-expanded="!rail"
+      aria-controls="farm-sidebar"
+      :aria-label="rail ? '展开侧栏' : '折叠侧栏'"
+      @click="toggleRail"
+    >
+      <span class="i-carbon-chevron-left" aria-hidden="true" />
+    </button>
 
     <div class="farm-sidebar-footer">
       <div class="flex items-center justify-between gap-2 text-xs">
@@ -409,63 +453,113 @@ watch(
   box-shadow: var(--glass-edge), var(--glass-shadow-soft);
 }
 .farm-navigation {
+  position: relative;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 2px 2px 4px;
 }
+/* 选中态药丸：绝对定位在导航里，靠 --py 滑到当前项（#417 的做法）。 */
+.farm-nav-pill {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 0;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--glass-fill-strong);
+  box-shadow: inset 0 0 0 1px var(--surface-border);
+  transform: translateY(var(--py, 0px));
+  transition: transform 0.55s cubic-bezier(0.3, 1.45, 0.5, 1);
+  pointer-events: none;
+}
 .farm-nav-item {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 40px;
+  gap: 12px;
+  height: 40px;
   margin-bottom: 2px;
-  padding: 4px 10px;
+  padding: 0 10px 0 13px;
   border: 0;
-  border-radius: 999px;
-  color: var(--muted-text);
-  font-size: 14px;
-  font-weight: 500;
-  opacity: 1;
-  transition:
-    background 150ms ease,
-    color 150ms ease;
+  border-radius: 11px;
+  color: var(--ui-subtle);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.2s;
 }
 .farm-nav-item:hover {
-  background: var(--surface-2);
   color: var(--theme-text);
 }
 .farm-nav-icon {
   display: inline-grid;
-  /* 尺寸跟随文字字号：容器 1.55em ≈ 文字行高，图标 1em 与文字同高，避免图标比文字显大。 */
-  width: 36px;
-  height: 36px;
-  flex: none;
   place-items: center;
-  border-radius: 10px;
-  color: color-mix(in srgb, var(--theme-text) 58%, transparent);
-  font-size: 1em;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  font-size: 18px;
   transition:
-    background 150ms ease,
-    color 150ms ease;
+    color 0.2s,
+    transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1);
 }
-.farm-nav-item:hover .farm-nav-icon {
-  background: color-mix(in srgb, var(--theme-text) 7%, transparent);
-  color: var(--theme-text);
+.farm-nav-item:active .farm-nav-icon {
+  transform: scale(0.85);
 }
 .farm-nav-item.is-active {
-  background: var(--glass-fill-strong);
   color: var(--theme-text);
-  box-shadow: var(--glass-edge), var(--glass-shadow-soft);
-  font-weight: 650;
-  opacity: 1;
 }
 .farm-nav-item.is-active .farm-nav-icon {
-  background: color-mix(in srgb, var(--theme-primary) 14%, transparent);
   color: var(--theme-primary);
-  box-shadow: none;
+}
+.farm-nav-toggle {
+  position: absolute;
+  right: -12px;
+  top: 96px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-1);
+  box-shadow:
+    0 0 0 1px var(--surface-border-strong),
+    0 2px 6px -2px rgba(31, 45, 90, 0.3);
+  color: var(--muted-text);
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
+    color 0.2s;
+}
+.farm-nav-toggle:hover {
+  color: var(--theme-text);
+  transform: scale(1.12);
+}
+.farm-nav-toggle > span {
+  transition: transform 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+/* 折叠成图标栏：只留图标，宽度收到 64px。 */
+.farm-sidebar.is-rail {
+  width: 64px;
+  padding: 16px 8px;
+}
+.farm-sidebar.is-rail .farm-brand > div:not(.farm-brand-logo),
+.farm-sidebar.is-rail .farm-brand-divider,
+.farm-sidebar.is-rail .farm-nav-label,
+.farm-sidebar.is-rail .farm-scene-option > span,
+.farm-sidebar.is-rail .farm-sidebar-footer {
+  display: none;
+}
+.farm-sidebar.is-rail .farm-nav-item {
+  justify-content: center;
+  padding: 0;
+}
+.farm-sidebar.is-rail .farm-scene-switch {
+  grid-template-columns: 1fr;
+}
+.farm-sidebar.is-rail .farm-nav-toggle > span {
+  transform: rotate(180deg);
 }
 .farm-sidebar-footer {
   position: relative;

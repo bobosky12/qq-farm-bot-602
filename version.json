@@ -1,12 +1,20 @@
 {
   "major": 3,
-  "minor": 67,
-  "patch": 26,
-  "build": 510,
-  "version": "3.67.26",
-  "updatedAt": "2026-12-19T19:45:34.940Z",
+  "minor": 68,
+  "patch": 0,
+  "build": 511,
+  "version": "3.68.0",
+  "updatedAt": "2026-12-20T00:26:20.911Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.68.0",
+      "build": 511,
+      "date": "2026-12-20",
+      "summary": "侧边栏导航项换成 Lucian #417 样式并支持折叠",
+      "commit": "—",
+      "type": "minor"
+    },
     {
       "version": "3.67.26",
       "build": 510,
