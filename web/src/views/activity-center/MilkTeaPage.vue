@@ -8,6 +8,7 @@ import api from '@/api'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
+import RangeSlider from '@/components/ui/RangeSlider.vue'
 import { useAccountStore } from '@/stores/account'
 import { useToastStore } from '@/stores/toast'
 import MilkTeaContent from './MilkTeaContent.vue'
@@ -300,6 +301,10 @@ onUnmounted(() => sequence++)
               最大
             </BaseButton>
           </div>
+          <!-- 上限大于 1 时才给滑块：上限只有 1 的弹窗里滑块没有可拖的行程 -->
+          <div v-if="dialog.quantity && (dialog.max || 1) > 1" class="tea-confirm__slider">
+            <RangeSlider :model-value="count" :min="1" :max="dialog.max || 1" :disabled="busy" aria-label="滑动选择数量" @update:model-value="setCount" />
+          </div>
           <div v-if="boostEstimate" class="tea-confirm__estimate">
             <strong>预计售出 {{ boostEstimate.cups }} 杯</strong>
             <span>奶茶券 ×{{ boostEstimate.token }}</span>
@@ -536,6 +541,10 @@ onUnmounted(() => sequence++)
   gap: 10px;
   color: var(--ui-muted);
   font-size: 13px;
+}
+
+.tea-confirm__slider {
+  margin-top: 12px;
 }
 
 .tea-confirm__estimate {

@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 69,
-  "patch": 0,
-  "build": 517,
-  "version": "3.69.0",
-  "updatedAt": "2026-12-21T00:06:55.691Z",
+  "patch": 1,
+  "build": 518,
+  "version": "3.69.1",
+  "updatedAt": "2026-12-21T00:19:04.221Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.69.1",
+      "build": 518,
+      "date": "2026-12-21",
+      "summary": "滑块接到奶茶确认弹窗的数量框，撤回孤儿组件里的改动",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.69.0",
       "build": 517,

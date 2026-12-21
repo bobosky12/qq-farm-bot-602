@@ -280,6 +280,7 @@ test('第二批 Lucian：危险操作 #003 / #462、图标提示 #076、复制 #
   const glide = read('src/directives/glide-tooltip.ts')
   const baseInput = read('src/components/ui/BaseInput.vue')
   const milkTeaContent = read('src/views/activity-center/MilkTeaContent.vue')
+  const milkTeaPage = read('src/views/activity-center/MilkTeaPage.vue')
   const milkTeaPanel = read('src/components/activity/MilkTeaActivityPanel.vue')
   const chuanshu = read('src/components/activity/gameplays/chuanshu/ChuanshuTripTab.vue')
   const syncPanel = read('src/components/settings/GameResourceSyncPanel.vue')
@@ -309,10 +310,10 @@ test('第二批 Lucian：危险操作 #003 / #462、图标提示 #076、复制 #
   assert.match(milkTeaContent, /<DatePicker v-model="logDate" :max="logDateMax"/)
   assert.doesNotMatch(milkTeaContent, /type="date"/)
 
-  // 滑块：两处原生滑块都已换掉。
+  // 滑块：接在奶茶确认弹窗的数量框下方（上限大于 1 时才显示）。
   assert.match(range, /rotate\(var\(--tilt, 0deg\)\)/)
-  assert.match(milkTeaPanel, /<RangeSlider v-model="purchaseCount"/)
-  assert.match(chuanshu, /<RangeSlider[\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*v-model="buyCount"/)
+  assert.match(milkTeaPage, /<RangeSlider :model-value="count"[\s\S]{0,160}@update:model-value="setCount"/)
+  // 全站不再有原生滑块。
   assert.doesNotMatch(milkTeaPanel, /type="range"/)
   assert.doesNotMatch(chuanshu, /type="range"/)
 
