@@ -365,6 +365,30 @@ test('第三批 Lucian：通知 #435、手机底部导航 #041、数量步进器
   assert.doesNotMatch(petDiary, /type="number"/)
 })
 
+test('第四批 Lucian：程序更新 #004 进度按钮、排序 #317 分段控件', () => {
+  const progressAction = read('src/components/ui/ProgressActionButton.vue')
+  const programUpdate = read('src/components/settings/ProgramUpdateCard.vue')
+  const sortSeg = read('src/components/ui/SortSegmented.vue')
+
+  // #004：按钮本身变进度条，结束时收成对勾；进度由阶段驱动，不是自己跑的假动画。
+  assert.match(progressAction, /class="progress-action__bar"/)
+  assert.match(progressAction, /class="progress-action__ok"/)
+  assert.match(progressAction, /scaleX\(var\(--p\)\)/)
+  assert.match(programUpdate, /<ProgressActionButton/)
+  assert.match(programUpdate, /const INSTALL_PROGRESS: Record<string, number>/)
+  assert.match(programUpdate, /phase === 'applied'/, '只有 applied 才算完成')
+  assert.doesNotMatch(progressAction, /setTimeout|requestAnimationFrame/, '进度必须由业务阶段驱动')
+
+  // #317：点同一键反转方向，换键回升序；箭头跟着翻。
+  assert.match(sortSeg, /if \(key === current\)/)
+  assert.match(sortSeg, /emit\('update:desc', next\)/)
+  assert.match(sortSeg, /\.sort-seg__item\.is-desc \.sort-seg__arrow \{[\s\S]{0,80}rotate\(180deg\)/)
+  assert.match(analytics, /<SortSegmented/)
+  assert.match(analytics, /const sortedList = computed/)
+  // 排序要真的影响取数：最优作物候选来自排序后的顺序
+  assert.match(analytics, /const base = sortedList\.value\.length \? sortedList\.value : list\.value/)
+})
+
 test('基础组件是原生控件，不再套 naive-ui', () => {
   for (const [name, source] of Object.entries(baseComponents)) {
     assert.doesNotMatch(source, /naive-ui/, `${name} 不应再依赖 naive-ui`)

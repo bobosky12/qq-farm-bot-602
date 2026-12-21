@@ -8,6 +8,7 @@ import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
 import HoldToConfirm from '@/components/ui/HoldToConfirm.vue'
+import SortSegmented from '@/components/ui/SortSegmented.vue'
 import { useAccountStore } from '@/stores/account'
 import { usePlantBlacklistStore } from '@/stores/plant-blacklist'
 import { useSettingStore } from '@/stores/setting'
@@ -28,6 +29,35 @@ const { status } = storeToRefs(statusStore)
 const loading = ref(false)
 const list = ref<any[]>([])
 const sortKey = ref('exp')
+/** 排序方向。后端只认 sort 键，方向在前端重排。 */
+const sortDesc = ref(true)
+/** 排序键与后端 getPlantRankings 接受的值一致（后端固定降序，升序在前端重排）。 */
+const sortOptions = [
+  { key: 'exp', label: '经验/时' },
+  { key: 'profit', label: '利润/时' },
+  { key: 'level', label: '等级' },
+]
+const SORT_FIELD: Record<string, string> = {
+  exp: 'expPerHour',
+  profit: 'profitPerHour',
+  level: 'level',
+}
+/** 按当前键与方向排好的列表。 */
+const sortedList = computed(() => {
+  const field = SORT_FIELD[sortKey.value] || 'expPerHour'
+  const dir = sortDesc.value ? -1 : 1
+  return [...list.value].sort((a, b) => {
+    const av = Number(a?.[field])
+    const bv = Number(b?.[field])
+    if (!Number.isFinite(av) && !Number.isFinite(bv))
+      return 0
+    if (!Number.isFinite(av))
+      return 1
+    if (!Number.isFinite(bv))
+      return -1
+    return (av - bv) * dir
+  })
+})
 const imageErrors = ref<Record<string | number, boolean>>({})
 const batchLoading = ref(false)
 
@@ -136,7 +166,9 @@ function getStrategyBestPlant(strategyKey: string) {
     return null
 
   const metric = strategy.metric
-  const filtered = list.value.filter((item) => {
+  // 排序条选中的是经验 / 利润 / 等级时，优先用排序后的顺序做候选，让排序真正生效
+  const base = sortedList.value.length ? sortedList.value : list.value
+  const filtered = base.filter((item) => {
     const level = item.level
     if (level === null || level === undefined)
       return true
@@ -302,6 +334,17 @@ function getSeedNameById(seedId: number) {
 
     <div>
       <div v-if="activeTab === 'strategy'" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-[var(--muted-text)]">
+            按字段排序，再点同一个键反转方向
+          </span>
+          <SortSegmented
+            v-model="sortKey"
+            v-model:desc="sortDesc"
+            :options="sortOptions"
+            aria-label="作物排序方式"
+          />
+        </div>
         <div class="overflow-hidden border farm-card border-[color-mix(in_srgb,var(--ui-blue)_40%,transparent)] rounded-2xl from-[var(--ui-blue)] to-[var(--ui-blue)] bg-gradient-to-r shadow-md">
           <div class="p-4">
             <div class="flex items-center justify-between">
