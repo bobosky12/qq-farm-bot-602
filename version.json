@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 70,
-  "patch": 7,
-  "build": 526,
-  "version": "3.70.7",
-  "updatedAt": "2026-12-21T22:44:18.090Z",
+  "patch": 8,
+  "build": 527,
+  "version": "3.70.8",
+  "updatedAt": "2026-12-21T23:02:05.573Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.70.8",
+      "build": 527,
+      "date": "2026-12-22",
+      "summary": "补全前端设计系统文档的 Lucian 组件清单",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.70.7",
       "build": 526,

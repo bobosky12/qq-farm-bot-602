@@ -36,6 +36,30 @@
 `FarmPageHeader`（`art` 插画参数）、`GameIllustration`、`SegmentedTabs`、`BrandMark`、
 `HourInput`、`OverflowTooltip`。
 
+从 Lucian UX/UI 移植的交互件也在同一目录，均带 `<!-- Lucian UX/UI Prompt #ID · MIT License -->` 首行注释，
+不依赖第三方库、只用 `--ux-*`/令牌上色，键盘与 `prefers-reduced-motion` 由组件自身负责：
+
+| 组件 | Lucian 来源 | 用在哪 |
+| --- | --- | --- |
+| `PageTabs` | #039 滑动药丸页签 | 分析、好友、图鉴、商城、牧场、宠物页 |
+| `SceneSwitch` | #416 场景切换滑块 | 侧栏与手机顶栏的农场/牧场切换 |
+| `BaseSwitch` / `BaseCheckbox` / `BaseRadio` / `BaseSelect` | #433 / #031 | 全站开关、复选、单选、下拉 |
+| `HoldToConfirm` | #003 按住灌满 | 分析页清空黑名单 |
+| `SlideToConfirm` | #462 拖到头确认 | 设置页重置系统配置 |
+| `CopyButton` | #008 复制变对勾 | 设置页复制 QQ 目录 |
+| `DatePicker` | #431 自绘日历 | 奶茶营业记录日期 |
+| `RangeSlider` | #017 带数值气泡滑块 | 奶茶确认弹窗数量框 |
+| `QuantityStepper` | #018 里程表步进器 | 商城/稀有店/图鉴/青梅/牧场/宠物日记数量 |
+| `NotchedTabBar` | #041 缺口底部导航 | 手机端底部导航 |
+| `ProgressActionButton` | #004 进度按钮 | 程序更新安装 |
+| `SortSegmented` | #317 排序分段 | 分析页种植策略排序 |
+| `AsyncActionButton` | #438 异步完成按钮 | 设置页保存运行环境 |
+| `ListSkeleton` | #439 骨架屏 | 好友/图鉴/宠物加载态 |
+| `DangerConfirmDialog` | #269 输入名称确认 | 设置页删除账号 |
+| `EmptyFilterHints` | #092 放宽筛选提示 | 好友空分组 |
+| `RetryState` | #090 失败重试 | 好友土地读取失败 |
+| `RollingDigits` | #426 三段滚动数字 | 概览/牧场「下次检查」倒计时 |
+
 规则：
 
 - 基础组件不依赖 naive-ui，颜色只用令牌。
