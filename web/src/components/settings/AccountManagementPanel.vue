@@ -7,6 +7,7 @@ import ConfirmModal from '@/components/ConfirmModal.vue'
 import AccountKeepAliveCard from '@/components/settings/AccountKeepAliveCard.vue'
 import HarvestLinkSettings from '@/components/settings/HarvestLinkSettings.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
+import DangerConfirmDialog from '@/components/ui/DangerConfirmDialog.vue'
 import { getPlatformClass, getPlatformLabel, useAccountStore } from '@/stores/account'
 import { useStatusStore } from '@/stores/status'
 import { getAccountRuntimeStatus, isAccountActive } from '@/utils/account-runtime'
@@ -56,6 +57,13 @@ const editingAccount = ref<any>(null)
 const showDeleteConfirm = ref(false)
 const deleteLoading = ref(false)
 const accountToDelete = ref<any>(null)
+/** 删除确认要求原样输入的名字：备注名优先，其次昵称，最后退回 uin / id。 */
+const deleteTargetName = computed(() => {
+  const acc = accountToDelete.value
+  if (!acc)
+    return ''
+  return String(acc.name || acc.nick || acc.uin || acc.id || '').trim()
+})
 const showClearStoppedConfirm = ref(false)
 const clearStoppedLoading = ref(false)
 const refreshWxCredentialsLoading = ref(false)
@@ -424,14 +432,13 @@ async function refreshWxCredentials() {
       @saved="accountStore.fetchAccounts()"
     />
 
-    <ConfirmModal
+    <DangerConfirmDialog
       :show="showDeleteConfirm"
       :loading="deleteLoading"
-      title="删除账号"
-      :message="accountToDelete ? `确定要删除账号 ${accountToDelete.name || accountToDelete.id} 吗?` : ''"
-      confirm-text="删除"
-      type="danger"
-      @close="!deleteLoading && (showDeleteConfirm = false)"
+      title="删除这个账号？"
+      :target-name="deleteTargetName"
+      description="删除后需要重新扫码登录，且此操作不可撤销。请在下面原样输入账号名确认。"
+      confirm-text="永久删除"
       @cancel="!deleteLoading && (showDeleteConfirm = false)"
       @confirm="confirmDelete"
     />

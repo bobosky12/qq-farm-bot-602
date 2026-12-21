@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 70,
-  "patch": 3,
-  "build": 522,
-  "version": "3.70.3",
-  "updatedAt": "2026-12-21T21:59:13.026Z",
+  "patch": 5,
+  "build": 523,
+  "version": "3.70.5",
+  "updatedAt": "2026-12-21T22:10:26.503Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.70.5",
+      "build": 523,
+      "date": "2026-12-22",
+      "summary": "删除账号需输入名称确认，好友空态给放宽筛选，失败态可重试",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.70.3",
       "build": 522,

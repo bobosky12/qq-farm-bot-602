@@ -409,6 +409,33 @@ test('第五批 Lucian：异步按钮 #438、列表骨架 #439', () => {
   assert.doesNotMatch(friends, /NSpin/, '好友页不再用 naive 的 spinner')
 })
 
+test('第五批 Lucian：危险确认 #269、放宽筛选 #092、失败重试 #090', () => {
+  const danger = read('src/components/ui/DangerConfirmDialog.vue')
+  const hints = read('src/components/ui/EmptyFilterHints.vue')
+  const retry = read('src/components/ui/RetryState.vue')
+  const accounts = read('src/components/settings/AccountManagementPanel.vue')
+
+  // #269：必须原样输入名字才解锁；敲错摇头、对上的字符变红；不做假撤销。
+  assert.match(danger, /const unlocked = computed\(\(\) => input\.value === props\.targetName/)
+  assert.match(danger, /danger-confirm__input\.is-shake|is-shake/)
+  assert.match(danger, /span\.is-ok/)
+  assert.doesNotMatch(danger, /<button[^>]*>\s*(撤销|Undo)/, '删除接口无法回滚，不给假撤销按钮')
+  assert.match(accounts, /<DangerConfirmDialog/)
+  assert.match(accounts, /const deleteTargetName = computed/)
+
+  // #092：每个候选上写明放宽后有多少条。
+  assert.match(hints, /hint\.count/)
+  assert.match(hints, /@click="emit\('pick', hint\.key\)"/)
+  assert.match(friends, /<EmptyFilterHints/)
+  assert.match(friends, /const emptyFilterHints = computed/)
+
+  // #090：失败态给重试按钮 + 自动重试倒计时，且只自动重试一次。
+  assert.match(retry, /autoUsed/)
+  assert.match(retry, /秒后自动重试/)
+  assert.match(friends, /<RetryState/)
+  assert.match(friends, /const friendLandsAttempt = ref/)
+})
+
 test('基础组件是原生控件，不再套 naive-ui', () => {
   for (const [name, source] of Object.entries(baseComponents)) {
     assert.doesNotMatch(source, /naive-ui/, `${name} 不应再依赖 naive-ui`)

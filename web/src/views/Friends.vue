@@ -19,9 +19,11 @@ import PageTabs from '@/components/PageTabs.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseTextarea from '@/components/ui/BaseTextarea.vue'
+import EmptyFilterHints from '@/components/ui/EmptyFilterHints.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
 import ListSkeleton from '@/components/ui/ListSkeleton.vue'
+import RetryState from '@/components/ui/RetryState.vue'
 import { useAccountStore } from '@/stores/account'
 import { useFriendStore } from '@/stores/friend'
 import { useStatusStore } from '@/stores/status'
@@ -258,6 +260,8 @@ async function onConfirm() {
 }
 
 const expandedFriends = ref<Set<string>>(new Set())
+/** 每个好友土地读取失败了几轮，用来给失败态的重试组件重置自动重试。 */
+const friendLandsAttempt = ref<Record<string, number>>({})
 const selectedInteractionItemId = ref('')
 const selectedInteractionLandIds = ref<Record<string, string[]>>({})
 const lastInteractionResults = ref<Record<string, FriendInteractionResultDto[]>>({})
@@ -321,6 +325,28 @@ const friendGroups = computed(() => {
 })
 
 const focusFilteredFriends = computed(() => friendGroups.value[focusFilter.value])
+
+/**
+ * 当前分组为空时给几条「放宽后能出多少」的候选（Lucian #092）。
+ * 只列真正能出人的分组；全部分组自己就是最宽的一条，不算候选。
+ */
+const emptyFilterHints = computed(() => {
+  const groups = friendGroups.value
+  // 当前不是「好友」时，最直接的一步是切回全部
+  if (focusFilter.value !== 'all') {
+    return groups.all.length
+      ? [{ key: 'all', label: '看全部好友', count: groups.all.length }]
+      : []
+  }
+  // 已经在「好友」还空着，就给出其它分组里确实有人的那几条
+  return focusFilters
+    .filter(item => item.key !== 'all' && (groups[item.key as FocusFilter] || []).length > 0)
+    .map(item => ({
+      key: item.key,
+      label: `只看「${item.label}」`,
+      count: groups[item.key as FocusFilter].length,
+    }))
+})
 
 const totalPages = computed(() => Math.ceil(focusFilteredFriends.value.length / pageSize) || 1)
 
@@ -644,6 +670,11 @@ async function refreshFriendLands(friendId: unknown) {
   if (!accountId || !key || friendLandsLoading.value[key])
     return
   await friendStore.fetchFriendLands(accountId, key)
+  // 失败时递增，让重试组件重新开始倒计时；成功则清零
+  if (friendLandsError.value[key])
+    friendLandsAttempt.value = { ...friendLandsAttempt.value, [key]: (friendLandsAttempt.value[key] || 0) + 1 }
+  else
+    friendLandsAttempt.value = { ...friendLandsAttempt.value, [key]: 0 }
 }
 
 function toggleFriend(friendId: string) {
@@ -1254,20 +1285,29 @@ async function handleBatchAddKnownFriendGids() {
 
           <div
             v-if="focusFilteredFriends.length === 0"
-            class="farm-card rounded-2xl bg-[var(--surface-1)] p-8 text-center text-[var(--muted-text)] shadow-md"
+            class="farm-card rounded-2xl bg-[var(--surface-1)] shadow-md"
           >
-            <template v-if="focusFilter === 'watch'">
-              暂无重点监控好友，可在好友列表点「重点监控」加入。
-            </template>
-            <template v-else-if="focusFilter === 'steal'">
-              暂无可偷的好友。
-            </template>
-            <template v-else-if="focusFilter === 'help'">
-              暂无需要帮忙（除草 / 除虫 / 浇水）的好友。
-            </template>
-            <template v-else>
-              当前筛选下没有好友。
-            </template>
+            <EmptyFilterHints
+              v-if="emptyFilterHints.length"
+              :title="focusFilter === 'all' ? '没有符合搜索的好友' : '这个分组里还没有人'"
+              :description="focusFilter === 'all' ? '换个关键词，或者看看其它分组' : '切到有内容的分组'"
+              :hints="emptyFilterHints"
+              @pick="key => (focusFilter = key as FocusFilter)"
+            />
+            <div v-else class="p-8 text-center text-[var(--muted-text)]">
+              <template v-if="focusFilter === 'watch'">
+                暂无重点监控好友，可在好友列表点「重点监控」加入。
+              </template>
+              <template v-else-if="focusFilter === 'steal'">
+                暂无可偷的好友。
+              </template>
+              <template v-else-if="focusFilter === 'help'">
+                暂无需要帮忙（除草 / 除虫 / 浇水）的好友。
+              </template>
+              <template v-else>
+                当前筛选下没有好友。
+              </template>
+            </div>
           </div>
 
           <div
@@ -1380,11 +1420,15 @@ async function handleBatchAddKnownFriendGids() {
               <div v-if="friendLandsLoading[friend.gid]" class="flex justify-center py-6">
                 <div class="i-svg-spinners-90-ring-with-bg text-2xl text-[var(--ui-success)]" />
               </div>
-              <EmptyState v-else-if="friendLandsError[friend.gid]" bare tone="error" title="土地读取失败" :description="friendLandsError[friend.gid]" icon="i-carbon-warning-alt">
-                <BaseButton variant="secondary" size="sm" @click="refreshFriendLands(friend.gid)">
-                  重新读取
-                </BaseButton>
-              </EmptyState>
+              <RetryState
+                v-else-if="friendLandsError[friend.gid]"
+                title="土地读取失败"
+                :description="friendLandsError[friend.gid]"
+                retry-text="重新读取"
+                :busy="!!friendLandsLoading[friend.gid]"
+                :attempt="friendLandsAttempt[friend.gid] || 0"
+                @retry="refreshFriendLands(friend.gid)"
+              />
               <EmptyState v-else-if="!friendLandsLoaded[friend.gid]" bare title="尚未读取土地" icon="i-carbon-data-view-alt">
                 <BaseButton variant="secondary" size="sm" @click="refreshFriendLands(friend.gid)">
                   读取土地
