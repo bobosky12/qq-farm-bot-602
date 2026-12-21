@@ -420,6 +420,7 @@ test('第五批 Lucian：危险确认 #269、放宽筛选 #092、失败重试 #0
   const hints = read('src/components/ui/EmptyFilterHints.vue')
   const retry = read('src/components/ui/RetryState.vue')
   const accounts = read('src/components/settings/AccountManagementPanel.vue')
+  const confirmModal = read('src/components/ConfirmModal.vue')
 
   // #269：必须原样输入名字才解锁；敲错摇头、对上的字符变红；不做假撤销。
   assert.match(danger, /const unlocked = computed\(\(\) => input\.value === props\.targetName/)
@@ -440,6 +441,11 @@ test('第五批 Lucian：危险确认 #269、放宽筛选 #092、失败重试 #0
   assert.match(retry, /秒后自动重试/)
   assert.match(friends, /<RetryState/)
   assert.match(friends, /const friendLandsAttempt = ref/)
+
+  // #336 简化：手机端确认弹窗改成从底部升起的面板，桌面与 alert 保持居中卡片。
+  assert.match(confirmModal, /confirm-modal--sheet/)
+  assert.match(confirmModal, /@media \(max-width: 639px\) \{[\s\S]{0,600}confirm-sheet-up/)
+  assert.match(confirmModal, /align-items: flex-end/)
 })
 
 test('基础组件是原生控件，不再套 naive-ui', () => {

@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 70,
-  "patch": 6,
-  "build": 525,
-  "version": "3.70.6",
-  "updatedAt": "2026-12-21T22:23:17.507Z",
+  "patch": 7,
+  "build": 526,
+  "version": "3.70.7",
+  "updatedAt": "2026-12-21T22:44:18.090Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.70.7",
+      "build": 526,
+      "date": "2026-12-22",
+      "summary": "手机端确认弹窗改成从底部升起的面板",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.70.6",
       "build": 525,
