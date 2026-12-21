@@ -2,7 +2,7 @@
 import { NModal } from 'naive-ui/es/modal'
 import { computed, ref, useId, watch } from 'vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
-import BaseInput from '@/components/ui/BaseInput.vue'
+import QuantityStepper from '@/components/ui/QuantityStepper.vue'
 
 /** 牧场操作共用的数量弹窗，可在数量下展示结算信息。 */
 const props = withDefaults(defineProps<{
@@ -56,7 +56,7 @@ watch(limit, (maximum) => {
       <div class="amount__row">
         <label :for="quantityId">数量</label>
         <div class="amount__stepper">
-          <BaseInput :id="quantityId" type="number" inputmode="numeric" :model-value="count ?? undefined" :min="1" :max="limit || 1" :precision="0" :disabled="limit < 1" class="w-32" @update:model-value="value => (count = value === '' ? null : Number(value))" />
+          <QuantityStepper :id="quantityId" :model-value="count ?? 1" :min="1" :max="limit || 1" :disabled="limit < 1" aria-label="数量" @update:model-value="value => (count = value)" />
           <BaseButton variant="secondary" size="sm" :disabled="limit < 1 || count === limit" @click="count = limit">
             最大
           </BaseButton>

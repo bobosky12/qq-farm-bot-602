@@ -5,10 +5,11 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Sidebar from '@/components/Sidebar.vue'
 import TopAccountMenu from '@/components/TopAccountMenu.vue'
+import NotchedTabBar from '@/components/ui/NotchedTabBar.vue'
 import SceneSwitch from '@/components/ui/SceneSwitch.vue'
 import { useAccountSwitchScrollPreserve } from '@/composables/useAccountSwitchScroll'
-import { isMenuActive, matchMenu, menuGroups, menuLink, visibleMenuRoutes } from '@/router/menu'
-import { isRanchMenuActive, matchRanchMenu, ranchMenu } from '@/router/ranch-menu'
+import { matchMenu, menuGroups } from '@/router/menu'
+import { matchRanchMenu } from '@/router/ranch-menu'
 import { useAppStore } from '@/stores/app'
 import { useSceneStore } from '@/stores/scene'
 import { useToastStore } from '@/stores/toast'
@@ -40,33 +41,6 @@ const currentLabel = computed(() => {
     return '农场'
   return ('navLabel' in item && item.navLabel) || item.label
 })
-/** 手机底部导航同样跟着场景换：牧场只出牧场入口，不把农场页面混进来。 */
-const mobileItems = computed(() => {
-  if (sceneStore.scene === 'ranch') {
-    return ranchMenu.filter(item => item.mobileLabel).map(item => ({
-      key: item.name,
-      to: item.path,
-      label: item.mobileLabel || item.label,
-      icon: item.icon,
-      active: isRanchMenuActive(item, route.path),
-    }))
-  }
-  // 农场底部导航按手机端习惯排序：总览 / 农场 / 发现 / 好友 / 我的。
-  const MOBILE_ORDER = ['dashboard', 'personal', 'activity-center', 'friends', 'Settings']
-  return visibleMenuRoutes()
-    .filter(item => item.mobileLabel)
-    .sort((a, b) => MOBILE_ORDER.indexOf(a.name) - MOBILE_ORDER.indexOf(b.name))
-    .map(item => ({
-      key: item.name,
-      to: menuLink(item),
-      label: item.mobileLabel || item.label,
-      icon: item.icon,
-      active: isMenuActive(item, route.path),
-    }))
-})
-const moreActive = computed(() => !mobileItems.value.some(item => item.active))
-void moreActive.value
-
 // 手机顶部：农场/牧场分段切换（与侧栏同一份 sceneStore，切场景即换整套页面）。
 const SCENE_OPTIONS: Array<{ key: 'farm' | 'ranch', label: string, icon: string }> = [
   { key: 'farm', label: '农场', icon: 'i-carbon-sprout' },
@@ -161,11 +135,7 @@ async function logout() {
           <component :is="Component" :key="pageRoute.path" class="farm-page" />
         </RouterView>
       </main>
-      <nav class="farm-mobile-nav" aria-label="快捷导航">
-        <RouterLink v-for="item in mobileItems" :key="item.key" :to="item.to" :class="{ 'is-active': item.active }" :aria-current="item.active ? 'page' : undefined">
-          <span :class="item.icon" aria-hidden="true" /><span>{{ item.label }}</span>
-        </RouterLink>
-      </nav>
+      <NotchedTabBar />
     </div>
   </div>
 </template>
@@ -277,7 +247,7 @@ async function logout() {
   flex: 1;
   min-height: 0;
 }
-.farm-mobile-nav {
+.notched-tabbar {
   display: none;
 }
 .farm-drawer-overlay {
@@ -329,47 +299,6 @@ async function logout() {
     padding: 16px 16px 22px;
   }
   /* 底部导航：悬浮玻璃胶囊，当前项用主题淡色。 */
-  .farm-mobile-nav {
-    display: flex;
-    flex-shrink: 0;
-    justify-content: space-around;
-    gap: 2px;
-    margin: 0 12px calc(12px + env(safe-area-inset-bottom));
-    padding: 6px;
-    border: 1px solid var(--glass-border);
-    border-radius: 999px;
-    background: var(--surface-2);
-    box-shadow: var(--glass-edge), var(--glass-shadow);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-  }
-  .farm-mobile-nav a {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    min-width: 0;
-    min-height: 46px;
-    padding: 4px 2px;
-    border-radius: 999px;
-    font-size: 11px;
-    color: var(--ui-subtle);
-    text-decoration: none;
-    transition:
-      background 0.2s ease,
-      color 0.2s ease;
-  }
-  .farm-mobile-nav a > span:first-child {
-    font-size: 22px;
-  }
-  .farm-mobile-nav .is-active {
-    color: var(--theme-primary);
-    background: color-mix(in srgb, var(--theme-primary) 12%, transparent);
-    box-shadow: none;
-    font-weight: 650;
-  }
 }
 @media (max-width: 639px) {
   .farm-topbar {
@@ -389,6 +318,10 @@ async function logout() {
   }
   .farm-page-content {
     padding: 16px 14px 22px;
+  }
+  /* 手机端才显示底部导航；桌面端由上面的 .notched-tabbar 规则隐藏。 */
+  .notched-tabbar {
+    display: block;
   }
 }
 </style>

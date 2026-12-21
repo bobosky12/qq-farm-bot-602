@@ -325,6 +325,47 @@ test('第二批 Lucian：危险操作 #003 / #462、图标提示 #076、复制 #
   assert.match(baseInput, /class="base-input__lid"/)
 })
 
+test('第三批 Lucian：通知 #435、手机底部导航 #041、数量步进器 #018', () => {
+  const quantity = read('src/components/ui/QuantityStepper.vue')
+  const notched = read('src/components/ui/NotchedTabBar.vue')
+  const toastStore = read('src/stores/toast.ts')
+  const shopBuy = read('src/components/commerce/ShopBuyDialog.vue')
+  const rareShop = read('src/components/commerce/RareShopPanel.vue')
+  const illustratedPanel = read('src/components/IllustratedPanel.vue')
+  const qingMei = read('src/components/activity/QingMeiBrewTab.vue')
+  const ranchAmount = read('src/components/ranch/RanchAmountDialog.vue')
+  const petDiary = read('src/views/activity-center/PetDiaryPage.vue')
+
+  // 通知：从底部弹出、计时条、悬停展开并暂停，最多三条。
+  assert.match(toast, /class="toast-item__bar"/)
+  assert.match(toast, /setExpanded\(true\)/)
+  assert.match(toast, /const MAX_VISIBLE = 3/)
+  assert.match(toast, /animationPlayState: expanded\.value \? 'paused' : 'running'/)
+  // 自动消失改由容器调度，store 里不能再挂一份定时器（否则暂停无效）。
+  assert.doesNotMatch(toastStore, /setTimeout\(\(\) => \{\s*remove\(id\)/)
+
+  // 底部导航：缺口与圆形按钮跟着选中项走，入口仍用 menuLink 生成。
+  assert.match(layout, /<NotchedTabBar \/>/)
+  assert.match(notched, /mask: radial-gradient\(circle 42px at var\(--notch-x\)/)
+  assert.match(notched, /to: menuLink\(item\)/)
+  assert.doesNotMatch(layout, /farm-mobile-nav/, '旧胶囊导航已移除')
+
+  // 数量步进器：里程表式滚动、到边界摇头，数字列按上限展开。
+  assert.match(quantity, /translateY\(\$\{-column\.offset \* ROW\}px\)/)
+  assert.match(quantity, /quantity-stepper-no/)
+  assert.match(quantity, /String\(Math\.max\(0, Math\.floor\(props\.max\)\)\)\.length/)
+
+  // 六处数量输入已换成步进器，其余原生数字框不再出现在这些位置。
+  for (const [name, source] of Object.entries({ shopBuy, rareShop, illustratedPanel, qingMei, ranchAmount, petDiary }))
+    assert.match(source, /<QuantityStepper/, `${name} 应使用数量步进器`)
+  assert.doesNotMatch(shopBuy, /type="number"/)
+  assert.doesNotMatch(rareShop, /type="number"/)
+  assert.doesNotMatch(illustratedPanel, /type="number"/)
+  assert.doesNotMatch(qingMei, /type="number"/)
+  assert.doesNotMatch(ranchAmount, /type="number"/)
+  assert.doesNotMatch(petDiary, /type="number"/)
+})
+
 test('基础组件是原生控件，不再套 naive-ui', () => {
   for (const [name, source] of Object.entries(baseComponents)) {
     assert.doesNotMatch(source, /naive-ui/, `${name} 不应再依赖 naive-ui`)
@@ -380,8 +421,11 @@ test('P2 页面外框跟随玻璃令牌，玩法插画不动', () => {
 test('外壳、侧栏与通知都挂在主题令牌上', () => {
   assert.match(sidebar, /ThemeToggle/)
   assert.equal(existsSync(new URL('../src/components/ThemeSwitcher.vue', import.meta.url)), false, '旧的 ThemeSwitcher 应删除')
-  assert.match(toast, /bg-\[var\(--surface-1\)\]/)
-  assert.match(toast, /text-\[var\(--theme-text\)\]/)
+  // 通知换成 Lucian #435：表面色与文字色仍走令牌，不再用工具类。
+  assert.match(toast, /background: var\(--surface-1\)/)
+  assert.match(toast, /color: var\(--theme-text\)/)
+  assert.match(toast, /class="toast-item__bar"/)
+  assert.match(toast, /'is-open': expanded/)
 })
 
 test('旧农场配色与全屏背景已从 style.css 清掉', () => {

@@ -10,8 +10,8 @@ import BookTile from '@/components/illustrated/BookTile.vue'
 import BookToolbar from '@/components/illustrated/BookToolbar.vue'
 import IllustratedAutomationSwitches from '@/components/illustrated/IllustratedAutomationSwitches.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
-import BaseInput from '@/components/ui/BaseInput.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
+import QuantityStepper from '@/components/ui/QuantityStepper.vue'
 import { vLazySrc } from '@/directives/lazy-src'
 import { useAccountStore } from '@/stores/account'
 import { useIllustratedStore } from '@/stores/illustrated'
@@ -483,7 +483,7 @@ watch([currentAccountId, isConnected], refresh, { immediate: true })
             </div>
             <label class="seed-purchase__row">
               <span>购买批次</span>
-              <BaseInput v-model="purchaseCount" type="number" :min="1" :max="purchaseMax" :precision="0" class="w-36" :disabled="purchasingSeedId !== null" />
+              <QuantityStepper v-model="purchaseCount" :min="1" :max="purchaseMax" :disabled="purchasingSeedId !== null" aria-label="购买批次" unit="批" />
             </label>
             <div class="seed-purchase__row seed-purchase__total">
               <span>合计</span>

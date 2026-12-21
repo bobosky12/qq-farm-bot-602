@@ -3,7 +3,7 @@ import { NModal } from 'naive-ui/es/modal'
 // 商店购买确认弹窗（本地补丁）：显示商品图标/品质/货币图标+价格/数量。
 import { computed, ref, watch } from 'vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
-import BaseInput from '@/components/ui/BaseInput.vue'
+import QuantityStepper from '@/components/ui/QuantityStepper.vue'
 import CommerceItemImage from './CommerceItemImage.vue'
 import RarityStars from './RarityStars.vue'
 
@@ -106,7 +106,7 @@ function confirm() {
       </div>
       <div v-if="!item.singleOnly" class="buy-line">
         <span>数量</span>
-        <BaseInput v-model="count" type="number" :min="1" :max="maxCount" :disabled="pending" />
+        <QuantityStepper v-model="count" :min="1" :max="maxCount" :disabled="pending" aria-label="购买数量" unit="件" />
       </div>
       <div class="buy-line buy-line--total">
         <span>{{ item.singleOnly ? '价格' : '合计' }}</span>

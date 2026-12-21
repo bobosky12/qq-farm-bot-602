@@ -8,6 +8,7 @@ import CommerceItemImage from '@/components/commerce/CommerceItemImage.vue'
 import CommerceShopBar from '@/components/commerce/CommerceShopBar.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
+import QuantityStepper from '@/components/ui/QuantityStepper.vue'
 import { useAccountStore } from '@/stores/account'
 import { useCommerceStore } from '@/stores/commerce'
 import { useToastStore } from '@/stores/toast'
@@ -277,13 +278,7 @@ onBeforeUnmount(() => {
           <div class="rare-dialog__count">
             <span>购买数量</span>
             <div class="rare-stepper">
-              <button type="button" aria-label="减少数量" :disabled="count <= 1" @click="count = Math.max(1, count - 1)">
-                −
-              </button>
-              <input v-model.number="count" type="number" min="1" :max="maxCount" aria-label="购买数量">
-              <button type="button" aria-label="增加数量" :disabled="count >= maxCount" @click="count = Math.min(maxCount, count + 1)">
-                +
-              </button>
+              <QuantityStepper v-model="count" :min="1" :max="maxCount" aria-label="购买数量" unit="份" />
               <button type="button" class="rare-stepper__max" :disabled="count >= maxCount" @click="count = maxCount">
                 最大
               </button>
