@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 70,
-  "patch": 0,
-  "build": 519,
-  "version": "3.70.0",
-  "updatedAt": "2026-12-21T19:36:31.763Z",
+  "patch": 1,
+  "build": 520,
+  "version": "3.70.1",
+  "updatedAt": "2026-12-21T20:02:29.463Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.70.1",
+      "build": 520,
+      "date": "2026-12-22",
+      "summary": "下次检查倒计时换成三段滚动数字",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.70.0",
       "build": 519,

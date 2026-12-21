@@ -89,7 +89,6 @@ function collectSourceFiles(dir = new URL('../src/', import.meta.url), acc = [])
 
 /** 与 evolution 逐字锁定的文件：有对照测试钉住，保留上游原样的调色板类。 */
 const FROZEN_FILES = new Set([
-  'components/CheckCountdowns.vue',
   'components/DailyEarnings.vue',
   'components/SessionRuntimeStatus.vue',
   'components/overview/ResourceBalances.vue',
