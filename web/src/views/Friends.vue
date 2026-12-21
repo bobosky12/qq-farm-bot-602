@@ -6,7 +6,6 @@ import { NCard } from 'naive-ui/es/card'
 import { NDropdown } from 'naive-ui/es/dropdown'
 import { NModal } from 'naive-ui/es/modal'
 import { NPagination } from 'naive-ui/es/pagination'
-import { NSpin } from 'naive-ui/es/spin'
 import { storeToRefs } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -22,6 +21,7 @@ import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseTextarea from '@/components/ui/BaseTextarea.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
+import ListSkeleton from '@/components/ui/ListSkeleton.vue'
 import { useAccountStore } from '@/stores/account'
 import { useFriendStore } from '@/stores/friend'
 import { useStatusStore } from '@/stores/status'
@@ -1092,9 +1092,7 @@ async function handleBatchAddKnownFriendGids() {
       </div>
     </div>
 
-    <div v-if="loading || interactLoading" class="flex justify-center py-12">
-      <NSpin size="large" />
-    </div>
+    <ListSkeleton v-if="loading || interactLoading" :rows="6" />
 
     <EmptyState v-else-if="!currentAccountId" title="请先选择账号" description="添加并选择账号后查看好友" icon="i-carbon-user-avatar" />
 

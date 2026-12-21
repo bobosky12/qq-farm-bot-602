@@ -13,6 +13,7 @@ import PushChannelsManager from '@/components/settings/PushChannelsManager.vue'
 import QQBotPushSettings from '@/components/settings/QQBotPushSettings.vue'
 import SmtpSettings from '@/components/settings/SmtpSettings.vue'
 import VersionUpdatePanel from '@/components/settings/VersionUpdatePanel.vue'
+import AsyncActionButton from '@/components/ui/AsyncActionButton.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseSelect from '@/components/ui/BaseSelect.vue'
@@ -655,6 +656,8 @@ async function handleTestOffline() {
 }
 
 const systemConfigSaving = ref(false)
+/** 保存成功的脉冲信号：置 true 后由按钮自己播完对勾再复位。 */
+const systemConfigSaved = ref(false)
 const systemConfigLoading = ref(false)
 const loginSettingsSaving = ref(false)
 
@@ -804,10 +807,13 @@ async function handleSaveLoginSettings() {
 
 async function handleSaveSystemConfig() {
   systemConfigSaving.value = true
+  systemConfigSaved.value = false
   try {
     localSystemConfig.value.clientVersion = localSystemConfig.value.deviceInfo.clientVersion
     localSystemConfig.value.os = localSystemConfig.value.deviceInfo.os
     const { data } = await api.post('/api/settings/system-config', localSystemConfig.value)
+    if (data?.ok)
+      systemConfigSaved.value = true
     showAlert(data?.ok ? '系统配置已保存，连接参数在下次登录时生效' : getApiErrorMessage(data, '保存失败'), data?.ok ? 'primary' : 'danger')
   }
   catch (e: any) {
@@ -1186,9 +1192,15 @@ async function handleResetSystemConfig() {
 
               <div class="flex flex-wrap items-center justify-end gap-2 border-t pt-3">
                 <SlideToConfirm label="滑动重置" done-label="已重置" :disabled="systemConfigSaving" @confirm="handleResetSystemConfig" />
-                <BaseButton variant="primary" size="sm" :loading="systemConfigSaving" @click="handleSaveSystemConfig">
-                  保存运行环境
-                </BaseButton>
+                <AsyncActionButton
+                  label="保存运行环境"
+                  done-label="已保存"
+                  :loading="systemConfigSaving"
+                  :succeeded="systemConfigSaved"
+                  :disabled="systemConfigSaving"
+                  aria-label="保存运行环境"
+                  @click="handleSaveSystemConfig"
+                />
               </div>
             </div>
           </section>

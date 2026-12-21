@@ -389,6 +389,26 @@ test('第四批 Lucian：程序更新 #004 进度按钮、排序 #317 分段控�
   assert.match(analytics, /const base = sortedList\.value\.length \? sortedList\.value : list\.value/)
 })
 
+test('第五批 Lucian：异步按钮 #438、列表骨架 #439', () => {
+  const asyncBtn = read('src/components/ui/AsyncActionButton.vue')
+  const skeleton = read('src/components/ui/ListSkeleton.vue')
+
+  // #438：收缩成圆转圈 → 变绿画对勾 → 展开复原；完成态是脉冲，会自己复位。
+  assert.match(asyncBtn, /class="async-btn__spinner"/)
+  assert.match(asyncBtn, /class="async-btn__check"/)
+  assert.match(asyncBtn, /\.async-btn\.is-done \{[\s\S]{0,80}background: var\(--ui-success\)/)
+  assert.match(asyncBtn, /setTimeout\(\(\) => \{\s*showDone\.value = false/)
+  assert.match(settings, /<AsyncActionButton/)
+  assert.match(settings, /const systemConfigSaved = ref\(false\)/)
+  assert.match(settings, /systemConfigSaved\.value = true/)
+
+  // #439：骨架与真实行同高同宽，加载完原地替换；好友列表不再用居中大 spinner。
+  assert.match(skeleton, /height: 64px/, '骨架行高要与好友卡片一致')
+  assert.match(skeleton, /list-skeleton-sh/)
+  assert.match(friends, /<ListSkeleton v-if="loading \|\| interactLoading"/)
+  assert.doesNotMatch(friends, /NSpin/, '好友页不再用 naive 的 spinner')
+})
+
 test('基础组件是原生控件，不再套 naive-ui', () => {
   for (const [name, source] of Object.entries(baseComponents)) {
     assert.doesNotMatch(source, /naive-ui/, `${name} 不应再依赖 naive-ui`)
