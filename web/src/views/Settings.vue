@@ -18,6 +18,7 @@ import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseSelect from '@/components/ui/BaseSelect.vue'
 import BaseSwitch from '@/components/ui/BaseSwitch.vue'
 import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
+import SlideToConfirm from '@/components/ui/SlideToConfirm.vue'
 import { useAccountStore } from '@/stores/account'
 import { normalizeOfflineConfig, useSettingStore } from '@/stores/setting'
 import { useUserStore } from '@/stores/user'
@@ -1183,10 +1184,8 @@ async function handleResetSystemConfig() {
                 />
               </div>
 
-              <div class="flex justify-end gap-2 border-t pt-3">
-                <BaseButton variant="primary" size="sm" :loading="systemConfigSaving" @click="handleResetSystemConfig">
-                  重置
-                </BaseButton>
+              <div class="flex flex-wrap items-center justify-end gap-2 border-t pt-3">
+                <SlideToConfirm label="滑动重置" done-label="已重置" :disabled="systemConfigSaving" @confirm="handleResetSystemConfig" />
                 <BaseButton variant="primary" size="sm" :loading="systemConfigSaving" @click="handleSaveSystemConfig">
                   保存运行环境
                 </BaseButton>

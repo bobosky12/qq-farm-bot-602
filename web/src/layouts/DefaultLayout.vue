@@ -150,7 +150,7 @@ async function logout() {
           </div>
           <div class="farm-topbar-actions">
             <TopAccountMenu />
-            <button class="farm-icon-button" type="button" title="退出验证" aria-label="退出验证" :disabled="loggingOut" @click="logout">
+            <button v-glide-tooltip="loggingOut ? '正在退出' : '退出验证'" class="farm-icon-button" type="button" aria-label="退出验证" :disabled="loggingOut" @click="logout">
               <span :class="loggingOut ? 'i-svg-spinners-ring-resize' : 'i-carbon-logout'" aria-hidden="true" />
             </button>
           </div>

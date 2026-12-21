@@ -7,6 +7,7 @@ import PageTabs from '@/components/PageTabs.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
+import HoldToConfirm from '@/components/ui/HoldToConfirm.vue'
 import { useAccountStore } from '@/stores/account'
 import { usePlantBlacklistStore } from '@/stores/plant-blacklist'
 import { useSettingStore } from '@/stores/setting'
@@ -473,10 +474,7 @@ function getSeedNameById(seedId: number) {
                 </template>
                 一键全部加入黑名单
               </BaseButton>
-              <BaseButton v-if="blacklist.length > 0" variant="danger" class="w-full sm:w-auto" :disabled="batchLoading" @click="handleClearBlacklist">
-                <span class="i-carbon-trash-can" />
-                清空黑名单
-              </BaseButton>
+              <HoldToConfirm v-if="blacklist.length > 0" label="按住清空黑名单" done-label="已清空" :disabled="batchLoading" @confirm="handleClearBlacklist" />
             </div>
           </div>
         </div>

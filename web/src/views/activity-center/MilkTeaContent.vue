@@ -9,6 +9,7 @@ import BaseCheckbox from '@/components/ui/BaseCheckbox.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseSelect from '@/components/ui/BaseSelect.vue'
 import BaseSwitch from '@/components/ui/BaseSwitch.vue'
+import DatePicker from '@/components/ui/DatePicker.vue'
 import { affordableCount } from '@/utils/purchase-count'
 import MilkTeaWork from './MilkTeaWork.vue'
 
@@ -24,6 +25,11 @@ const now = computed(() => Number(state?.serverTime || 0) + (tick.value - receiv
 const craftableFruits = computed<any[]>(() => (state?.fruits || []).filter((fruit: any) => !fruit.locked && Number(fruit.count) > 0 && state?.recipes?.some((recipe: any) => recipe.unlocked && recipe.fruitId === fruit.id)))
 const rankPage = ref(1)
 const logDate = ref('')
+/** 日志日期只能在「今天」之前选（后端也按上海时区的今天封顶）。 */
+const logDateMax = computed(() => {
+  const now = new Date(Date.now() + 8 * 3600 * 1000)
+  return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}-${String(now.getUTCDate()).padStart(2, '0')}`
+})
 const rulesOpen = ref(false)
 const selectedFruitUids = ref<string[]>([])
 const candidates = computed<any[]>(() => [...(state?.hire?.friends || []), ...(state?.hire?.robots || [])])
@@ -541,10 +547,10 @@ onMounted(() => {
     <!-- 营业记录 -->
     <div v-else-if="page === 'logs' && state.logs" class="tea-panel">
       <div class="tea-panel__bar">
-        <label class="tea-inline-field">
+        <div class="tea-inline-field">
           <span>日期</span>
-          <input v-model="logDate" class="tea-date" type="date" :disabled="busy" aria-label="选择日期" @change="request()">
-        </label>
+          <DatePicker v-model="logDate" :max="logDateMax" :disabled="busy" aria-label="选择日期" @change="request()" />
+        </div>
       </div>
       <div class="tea-panel__list custom-scrollbar" role="region" aria-label="营业记录" tabindex="0">
         <dl class="tea-stats">
@@ -856,12 +862,6 @@ p {
 .tea-section__toggle:focus-visible,
 .tea-pick:focus-visible,
 .tea-panel__list:focus-visible,
-.tea-date:focus-visible {
-  outline: 2px solid var(--ui-primary);
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-
 .tea-panel__list:focus-visible {
   outline-offset: -2px;
 }
@@ -1483,18 +1483,6 @@ p {
 
 .tea-inline-field__select {
   width: 120px;
-}
-
-.tea-date {
-  min-height: 30px;
-  padding: 0 10px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-control, 8px);
-  color: var(--ui-ink);
-  background: var(--ui-surface-solid);
-  font: inherit;
-  font-size: 13px;
-  color-scheme: light dark;
 }
 
 .tea-cost {

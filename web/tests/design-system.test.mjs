@@ -20,6 +20,7 @@ const pet = read('src/views/Pet.vue')
 const settings = read('src/views/Settings.vue')
 const sidebar = read('src/components/Sidebar.vue')
 const accountMenu = read('src/components/TopAccountMenu.vue')
+const themeToggle = read('src/components/ThemeToggle.vue')
 const pageTabs = read('src/components/PageTabs.vue')
 const sceneSwitch = read('src/components/ui/SceneSwitch.vue')
 const baseSwitch = read('src/components/ui/BaseSwitch.vue')
@@ -268,6 +269,59 @@ test('表面不透明：玻璃令牌是实色，不做背景模糊', () => {
   assert.doesNotMatch(layout, /backdrop-filter: blur\(6px\)/)
   assert.doesNotMatch(accountMenu, /backdrop-filter: blur\(4px\)/)
   assert.doesNotMatch(baseSelect, /backdrop-filter: blur\(20px\)/)
+})
+
+test('第二批 Lucian：危险操作 #003 / #462、图标提示 #076、复制 #008、日期 #431、滑块 #017、登录 #062 / #067', () => {
+  const hold = read('src/components/ui/HoldToConfirm.vue')
+  const slide = read('src/components/ui/SlideToConfirm.vue')
+  const copy = read('src/components/ui/CopyButton.vue')
+  const datePicker = read('src/components/ui/DatePicker.vue')
+  const range = read('src/components/ui/RangeSlider.vue')
+  const glide = read('src/directives/glide-tooltip.ts')
+  const baseInput = read('src/components/ui/BaseInput.vue')
+  const milkTeaContent = read('src/views/activity-center/MilkTeaContent.vue')
+  const milkTeaPanel = read('src/components/activity/MilkTeaActivityPanel.vue')
+  const chuanshu = read('src/components/activity/gameplays/chuanshu/ChuanshuTripTab.vue')
+  const syncPanel = read('src/components/settings/GameResourceSyncPanel.vue')
+  const mainEntry = read('src/main.ts')
+
+  // 危险操作：按住 1.2 秒灌满才触发；滑动拖到头才触发。都不再弹确认框。
+  assert.match(hold, /holdMs: 1200/)
+  assert.match(hold, /clip-path: inset\(0 calc\(100% - var\(--p\) \* 100%\) 0 0 round 999px\)/)
+  assert.match(analytics, /<HoldToConfirm[\s\S]{0,200}@confirm="handleClearBlacklist"/)
+  assert.match(slide, /const MAX = TRACK - THUMB - PAD \* 2/)
+  assert.match(settings, /<SlideToConfirm[\s\S]{0,200}@confirm="handleResetSystemConfig"/)
+
+  // 图标提示：指令已注册，三个图标按钮都挂了；带 title 的原生提示已去掉。
+  assert.match(mainEntry, /app\.directive\('glide-tooltip', vGlideTooltip\)/)
+  assert.match(glide, /const DELAY = 450/)
+  assert.match(layout, /v-glide-tooltip="loggingOut \? '正在退出' : '退出验证'"/)
+  assert.match(sidebar, /v-glide-tooltip="rail \? '展开侧栏' : '折叠侧栏'"/)
+  assert.match(themeToggle, /v-glide-tooltip:bottom="appStore\.showThemePanel \? '' : '主题设置'"/)
+
+  // 复制：图标变对勾 + 气泡；写入剪贴板的逻辑抽成函数，失败仍出全局提示。
+  assert.match(copy, /\.copy-button\.is-copied \.copy-button__check path/)
+  assert.match(syncPanel, /<CopyButton[\s\S]{0,260}:copy="writeQqSettingsDir"/)
+  assert.match(syncPanel, /@fail="toast\.warning/)
+
+  // 日期：弹层 Teleport 到 body，奶茶日志不再用原生日期框。
+  assert.match(datePicker, /<Teleport to="body">/)
+  assert.match(milkTeaContent, /<DatePicker v-model="logDate" :max="logDateMax"/)
+  assert.doesNotMatch(milkTeaContent, /type="date"/)
+
+  // 滑块：两处原生滑块都已换掉。
+  assert.match(range, /rotate\(var\(--tilt, 0deg\)\)/)
+  assert.match(milkTeaPanel, /<RangeSlider v-model="purchaseCount"/)
+  assert.match(chuanshu, /<RangeSlider[\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*v-model="buyCount"/)
+  assert.doesNotMatch(milkTeaPanel, /type="range"/)
+  assert.doesNotMatch(chuanshu, /type="range"/)
+
+  // 登录页：出错时卡片摇头、提示剩余次数、锁定时显示环形倒计时；密码可见性开关换成会眨眼的眼睛。
+  assert.match(login, /\.login-card\.is-shaking \{[\s\S]{0,80}animation: login-shake/)
+  assert.match(login, /还剩 \{\{ remainingAttempts \}\} 次/)
+  assert.match(login, /class="lockout__ring"/)
+  assert.match(login, /lockoutUntil\.value = Date\.now\(\) \+ result\.remainingMs/, '锁定时要拿到剩余毫秒才能倒计时')
+  assert.match(baseInput, /class="base-input__lid"/)
 })
 
 test('基础组件是原生控件，不再套 naive-ui', () => {

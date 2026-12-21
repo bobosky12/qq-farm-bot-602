@@ -1451,7 +1451,6 @@
 .tea-purchase-range {
   display: block;
   width: 100%;
-  accent-color: var(--tea-primary);
   margin: 20px 0;
 }
 .tea-purchase-costs {

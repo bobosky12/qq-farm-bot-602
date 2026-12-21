@@ -313,6 +313,7 @@ watch(
     </nav>
 
     <button
+      v-glide-tooltip="rail ? '展开侧栏' : '折叠侧栏'"
       type="button"
       class="farm-nav-toggle"
       :aria-expanded="!rail"

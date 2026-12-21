@@ -1,12 +1,20 @@
 {
   "major": 3,
-  "minor": 68,
-  "patch": 5,
-  "build": 516,
-  "version": "3.68.5",
-  "updatedAt": "2026-12-20T09:14:04.447Z",
+  "minor": 69,
+  "patch": 0,
+  "build": 517,
+  "version": "3.69.0",
+  "updatedAt": "2026-12-21T00:06:55.691Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.69.0",
+      "build": 517,
+      "date": "2026-12-21",
+      "summary": "第二批 Lucian 移植：危险操作、图标提示、复制、日期、滑块、登录反馈",
+      "commit": "—",
+      "type": "minor"
+    },
     {
       "version": "3.68.5",
       "build": 516,
