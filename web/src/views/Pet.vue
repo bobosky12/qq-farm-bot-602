@@ -12,6 +12,7 @@ import PetTravelPanel from '@/components/pet/PetTravelPanel.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseSwitch from '@/components/ui/BaseSwitch.vue'
 import FarmPageHeader from '@/components/ui/FarmPageHeader.vue'
+import ListSkeleton from '@/components/ui/ListSkeleton.vue'
 import { useAccountStore } from '@/stores/account'
 import { useCommerceStore } from '@/stores/commerce'
 import { usePetStore } from '@/stores/pet'
@@ -327,12 +328,7 @@ onMounted(load)
       </p>
     </div>
 
-    <div v-else-if="loading && !dogs.length" class="min-h-72 flex flex-1 flex-col items-center justify-center farm-card rounded-lg p-8 text-center" role="status">
-      <span class="i-svg-spinners-ring-resize mb-3 text-3xl text-[var(--theme-primary)]" />
-      <p class="text-sm text-[var(--muted-text)]">
-        正在加载宠物信息
-      </p>
-    </div>
+    <ListSkeleton v-else-if="loading && !dogs.length" :rows="5" />
 
     <template v-else-if="tab === 'pets'">
       <div class="pet-workspace flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,0.85fr)] lg:min-h-0 lg:flex-1">

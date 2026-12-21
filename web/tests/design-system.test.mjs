@@ -392,6 +392,7 @@ test('第四批 Lucian：程序更新 #004 进度按钮、排序 #317 分段控�
 test('第五批 Lucian：异步按钮 #438、列表骨架 #439', () => {
   const asyncBtn = read('src/components/ui/AsyncActionButton.vue')
   const skeleton = read('src/components/ui/ListSkeleton.vue')
+  const illustratedPanel = read('src/components/IllustratedPanel.vue')
 
   // #438：收缩成圆转圈 → 变绿画对勾 → 展开复原；完成态是脉冲，会自己复位。
   assert.match(asyncBtn, /class="async-btn__spinner"/)
@@ -407,6 +408,11 @@ test('第五批 Lucian：异步按钮 #438、列表骨架 #439', () => {
   assert.match(skeleton, /list-skeleton-sh/)
   assert.match(friends, /<ListSkeleton v-if="loading \|\| interactLoading"/)
   assert.doesNotMatch(friends, /NSpin/, '好友页不再用 naive 的 spinner')
+  // 图鉴与宠物也有整页加载态，同样换成骨架；图鉴用方块网格版式。
+  assert.match(skeleton, /grid-template-columns: repeat\(auto-fill, minmax\(112px, 1fr\)\)/, '图鉴是方块网格')
+  assert.match(illustratedPanel, /<ListSkeleton v-else-if="loading && !data" layout="grid"/)
+  assert.match(pet, /<ListSkeleton v-else-if="loading && !dogs\.length"/)
+  assert.doesNotMatch(illustratedPanel, /i-svg-spinners-90-ring-with-bg/)
 })
 
 test('第五批 Lucian：危险确认 #269、放宽筛选 #092、失败重试 #090', () => {

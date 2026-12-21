@@ -11,6 +11,7 @@ import BookToolbar from '@/components/illustrated/BookToolbar.vue'
 import IllustratedAutomationSwitches from '@/components/illustrated/IllustratedAutomationSwitches.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
+import ListSkeleton from '@/components/ui/ListSkeleton.vue'
 import QuantityStepper from '@/components/ui/QuantityStepper.vue'
 import { vLazySrc } from '@/directives/lazy-src'
 import { useAccountStore } from '@/stores/account'
@@ -343,9 +344,7 @@ watch([currentAccountId, isConnected], refresh, { immediate: true })
   <div class="book-page">
     <EmptyState v-if="!currentAccountId" title="请先选择账号" description="在左侧选择账号后查看图鉴进度" icon="i-carbon-user-avatar" />
     <EmptyState v-else-if="!isConnected" title="账号未运行" description="启动账号后会读取图鉴进度" icon="i-carbon-connection-signal-off" />
-    <div v-else-if="loading && !data" class="book-loading" role="status" aria-label="正在读取图鉴">
-      <span class="i-svg-spinners-90-ring-with-bg" />
-    </div>
+    <ListSkeleton v-else-if="loading && !data" layout="grid" :rows="18" :with-action="false" />
     <EmptyState v-else-if="error" tone="error" title="图鉴读取失败" :description="error" icon="i-carbon-warning-alt">
       <BaseButton variant="secondary" @click="refresh">
         重新读取
@@ -569,14 +568,6 @@ watch([currentAccountId, isConnected], refresh, { immediate: true })
   flex-direction: column;
   gap: 16px;
   padding-bottom: 24px;
-}
-
-.book-loading {
-  display: grid;
-  min-height: 240px;
-  place-items: center;
-  color: var(--ui-primary);
-  font-size: 28px;
 }
 
 .seed-purchase {

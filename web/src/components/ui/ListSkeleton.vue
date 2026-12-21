@@ -10,14 +10,17 @@ withDefaults(defineProps<{
   rows?: number
   /** 每行右侧是否留一个按钮位。 */
   withAction?: boolean
+  /** list = 一行行的列表；grid = 图鉴那种方块卡片网格。 */
+  layout?: 'list' | 'grid'
 }>(), {
   rows: 6,
   withAction: true,
+  layout: 'list',
 })
 </script>
 
 <template>
-  <div class="list-skeleton" role="status" aria-label="正在加载">
+  <div class="list-skeleton" :class="`is-${layout}`" role="status" aria-label="正在加载">
     <div v-for="row in rows" :key="row" class="list-skeleton__row">
       <i class="list-skeleton__avatar" />
       <div class="list-skeleton__lines">
@@ -96,6 +99,34 @@ withDefaults(defineProps<{
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+/* 图鉴那种方块卡片网格：与 .book-section__grid 的列宽保持一致 */
+.list-skeleton.is-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+.list-skeleton.is-grid .list-skeleton__row {
+  display: block;
+  height: 0;
+  padding: 0 0 100%;
+  border-radius: var(--ui-radius-inner, 14px);
+  background-color: var(--surface-3);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, #ffffff 75%, transparent) 50%,
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+  background-size: 220% 100%;
+  animation: list-skeleton-sh 1.25s ease-in-out infinite;
+  overflow: hidden;
+}
+.list-skeleton.is-grid .list-skeleton__avatar,
+.list-skeleton.is-grid .list-skeleton__lines,
+.list-skeleton.is-grid .list-skeleton__action {
+  display: none;
 }
 @keyframes list-skeleton-sh {
   from {
