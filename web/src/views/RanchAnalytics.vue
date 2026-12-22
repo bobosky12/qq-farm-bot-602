@@ -234,22 +234,40 @@ function expPerHour(row: AnimalRow) {
   width: 100%;
   white-space: nowrap;
   text-align: left;
-  font-size: 13px;
+  font-size: 15px;
 }
 .analytics-table th,
 .analytics-table td {
   padding: 12px 14px;
+  min-height: 44px;
 }
 .analytics-table thead {
   background: var(--surface-2);
+  /* 表头比正文小一档并压低颜色：它是索引，不是内容 */
   color: var(--muted-text);
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.02em;
 }
-.analytics-table tbody tr:not(:last-child) {
+/* 分隔线画在行之间，原来写成 :not(:last-child) 会让首行也带上边线 */
+.analytics-table tbody tr + tr {
   border-top: 1px solid var(--surface-border);
 }
 .analytics-name {
+  /* 名称列是这张表的主键，最大最重 */
+  font-size: 16px;
   font-weight: 600;
+  color: var(--theme-text);
+}
+/* 数值列右对齐 + 等宽，方便纵向比较 */
+.analytics-table td.tabular-nums {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-text);
+  font-weight: 600;
+}
+.analytics-table tbody tr:hover {
+  background: color-mix(in srgb, var(--theme-text) 4%, transparent);
 }
 .analytics-empty {
   padding: 28px;
