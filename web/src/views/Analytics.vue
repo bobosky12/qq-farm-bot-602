@@ -213,25 +213,25 @@ function getColorClass(color: string, type: 'bg' | 'text' | 'border' | 'gradient
     purple: {
       bg: 'bg-[var(--ui-violet-soft)]',
       text: 'text-[var(--ui-violet)]',
-      border: 'border-[color-mix(in_srgb,var(--ui-violet)_40%,transparent)]',
+      border: 'border-[var(--surface-border)]',
       gradient: 'from-[var(--ui-violet)] to-[var(--ui-violet)]',
     },
     blue: {
       bg: 'bg-[var(--ui-blue-soft)]',
       text: 'text-[var(--ui-blue)]',
-      border: 'border-[color-mix(in_srgb,var(--ui-blue)_40%,transparent)]',
+      border: 'border-[var(--surface-border)]',
       gradient: 'from-[var(--ui-blue)] to-[var(--ui-blue)]',
     },
     amber: {
       bg: 'bg-[var(--ui-warning-soft)]',
       text: 'text-[var(--ui-warning)]',
-      border: 'border-[color-mix(in_srgb,var(--ui-warning-fill)_40%,transparent)]',
+      border: 'border-[var(--surface-border)]',
       gradient: 'from-[var(--ui-warning-fill)] to-[var(--ui-warning-fill)]',
     },
     green: {
       bg: 'bg-[var(--ui-success-soft)]',
       text: 'text-[var(--ui-success)]',
-      border: 'border-[color-mix(in_srgb,var(--ui-success)_40%,transparent)]',
+      border: 'border-[var(--surface-border)]',
       gradient: 'from-[var(--ui-success)] to-[var(--ui-success)]',
     },
     rose: {
@@ -345,11 +345,11 @@ function getSeedNameById(seedId: number) {
             aria-label="作物排序方式"
           />
         </div>
-        <div class="overflow-hidden border farm-card border-[color-mix(in_srgb,var(--ui-blue)_40%,transparent)] rounded-2xl from-[var(--ui-blue)] to-[var(--ui-blue)] bg-gradient-to-r shadow-md">
+        <div class="overflow-hidden border farm-card border-[var(--surface-border)] rounded-2xl bg-[var(--surface-1)] shadow-md">
           <div class="p-4">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
-                <span class="i-carbon-center-circle text-xl text-[var(--ui-blue)]" />
+                <span class="i-carbon-center-circle text-xl text-[var(--theme-primary)]" />
                 <div>
                   <h3 class="text-[var(--theme-text)] font-semibold">
                     当前策略: {{ currentStrategyLabel }}
@@ -365,7 +365,7 @@ function getSeedNameById(seedId: number) {
               背包种子优先策略：优先使用背包中的种子，按背包优先级排序，用完后回退到商店购买。具体种植内容取决于背包中实际持有的种子。
             </div>
             <div v-else-if="currentStrategyBestPlant" class="mt-3 flex items-center gap-3">
-              <div class="h-12 w-12 flex shrink-0 items-center justify-center overflow-hidden border border-[color-mix(in_srgb,var(--ui-blue)_40%,transparent)] rounded-lg bg-[var(--surface-1)]">
+              <div class="h-12 w-12 flex shrink-0 items-center justify-center overflow-hidden border border-[var(--surface-border)] rounded-lg bg-[var(--surface-1)]">
                 <img
                   v-if="currentStrategyBestPlant.image && !imageErrors[currentStrategyBestPlant.seedId]"
                   :src="currentStrategyBestPlant.image"
@@ -430,7 +430,7 @@ function getSeedNameById(seedId: number) {
                 class="overflow-hidden border cartoon-card rounded-2xl bg-[var(--surface-1)] transition-shadow hover:shadow-md"
                 :class="[
                   getColorClass(strategy.color, 'border'),
-                  currentStrategy === strategy.key ? 'ring-2 ring-[color-mix(in_srgb,var(--ui-blue)_40%,transparent)]' : '',
+                  currentStrategy === strategy.key ? 'ring-2 ring-[color-mix(in_srgb,var(--theme-primary)_45%,transparent)]' : '',
                 ]"
               >
                 <div class="p-3">
@@ -442,7 +442,7 @@ function getSeedNameById(seedId: number) {
                       <div class="text-sm" :class="strategy.icon" />
                     </div>
                     <div class="min-w-0 flex-1">
-                      <div class="truncate text-sm font-semibold" :class="getColorClass(strategy.color, 'text')">
+                      <div class="truncate text-sm text-[var(--theme-text)] font-semibold">
                         {{ strategy.label }}
                       </div>
                       <div v-if="currentStrategy === strategy.key" class="text-[10px] text-[var(--ui-blue)] font-medium">
@@ -475,7 +475,7 @@ function getSeedNameById(seedId: number) {
                     <div class="rounded-md bg-[var(--surface-2)] px-2 py-1.5">
                       <div class="flex items-baseline justify-between">
                         <span class="text-xs text-[var(--muted-text)]">{{ strategy.unit }}/时</span>
-                        <span class="text-base font-bold" :class="getColorClass(strategy.color, 'text')">
+                        <span class="text-base text-[var(--theme-text)] tabular-nums font-bold">
                           {{ getStrategyBestPlant(strategy.key)?.[strategy.metric] }}
                         </span>
                       </div>

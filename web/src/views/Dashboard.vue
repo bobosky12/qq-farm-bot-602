@@ -769,11 +769,12 @@ useIntervalFn(updateRuntimeCounters, 1000)
             >
               <div class="flex items-center gap-2">
                 <div class="text-base 2xl:text-lg" :class="[getOpIcon(key), getOpColor(key)]" />
-                <div class="text-xs text-[var(--muted-text)] 2xl:text-sm">
+                <div class="text-[var(--muted-text)] text-[var(--text-footnote,13px)] 2xl:text-sm">
                   {{ getOpName(key) }}
                 </div>
               </div>
-              <div class="text-sm font-bold 2xl:text-base">
+              <!-- 数字比标签大一档，并用等宽对齐，扫读时先看到值 -->
+              <div class="text-[var(--text-headline,17px)] text-[var(--theme-text)] tabular-nums font-semibold">
                 {{ val }}
               </div>
             </div>
