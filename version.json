@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 70,
-  "patch": 23,
-  "build": 552,
-  "version": "3.70.23",
-  "updatedAt": "2026-12-22T09:31:32.783Z",
+  "patch": 25,
+  "build": 553,
+  "version": "3.70.25",
+  "updatedAt": "2026-12-22T09:36:50.502Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.70.25",
+      "build": 553,
+      "date": "2026-12-22",
+      "summary": "前端 HIG 第十四批：收尾剩余文字项，明确不做的部分",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.70.23",
       "build": 552,

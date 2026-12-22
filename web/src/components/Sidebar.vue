@@ -396,9 +396,10 @@ watch(
 .farm-brand-caption {
   margin-top: 2px;
   color: var(--muted-text);
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  opacity: 0.65;
+  /* 原 9px 低于 HIG 的 11px 最小号，抬到 caption 档；用字距而非缩小字号来保持克制 */
+  font-size: var(--text-caption, 12px);
+  letter-spacing: 0.08em;
+  opacity: 0.8;
   /* 场景英文副标题必须单行：QQ RANCH ASSISTANT 比 FARM 长，
      换行会把品牌区撑高，导致农场/牧场左上角高度不一致。 */
   white-space: nowrap;
