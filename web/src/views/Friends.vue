@@ -1194,7 +1194,7 @@ async function handleBatchAddKnownFriendGids() {
           </p>
         </details>
 
-        <form v-if="currentAccountId && isQqAccount" class="mb-4 border farm-card border-[color-mix(in_srgb,var(--ui-warning-fill)_40%,transparent)] rounded-2xl bg-[var(--surface-1)] p-4 shadow-md" @submit.prevent="handleSaveKnownFriendSettings">
+        <form v-if="currentAccountId && isQqAccount" class="mb-4 border farm-card border-[var(--surface-border)] rounded-2xl bg-[var(--surface-1)] p-4 shadow-md" @submit.prevent="handleSaveKnownFriendSettings">
           <div class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
             <div>
               <div class="flex items-center gap-2">
@@ -1441,7 +1441,7 @@ async function handleBatchAddKnownFriendGids() {
                 >
                   <CareerHarvestSteal :career="friendCareer[friend.gid]" />
                 </div>
-                <div class="mb-3 border border-[color-mix(in_srgb,var(--ui-warning-fill)_40%,transparent)] rounded-xl bg-[color-mix(in_srgb,var(--ui-warning-soft)_80%,transparent)] p-3">
+                <div class="mb-3 border border-[var(--surface-border)] rounded-xl bg-[color-mix(in_srgb,var(--ui-warning-soft)_80%,transparent)] p-3">
                   <div v-if="interactionItemsLoading" class="flex items-center justify-center gap-2 py-2 text-sm text-[var(--ui-warning)]">
                     <span class="i-svg-spinners-90-ring-with-bg" />
                     正在读取特殊互动道具
@@ -1467,8 +1467,8 @@ async function handleBatchAddKnownFriendGids() {
                             type="button"
                             class="flex items-center gap-2 border rounded-lg bg-[var(--surface-1)] px-2.5 py-2 text-left transition"
                             :class="selectedInteractionItemId === item.itemId
-                              ? 'border-[color-mix(in_srgb,var(--ui-warning-fill)_40%,transparent)] ring-2 ring-[color-mix(in_srgb,var(--ui-warning-fill)_40%,transparent)]'
-                              : 'border-[color-mix(in_srgb,var(--ui-warning-fill)_40%,transparent)] hover:border-[color-mix(in_srgb,var(--ui-warning-fill)_40%,transparent)]'"
+                              ? 'border-[color-mix(in_srgb,var(--theme-primary)_45%,transparent)] ring-2 ring-[color-mix(in_srgb,var(--theme-primary)_45%,transparent)]'
+                              : 'border-[var(--surface-border)] hover:border-[var(--surface-border-strong)]'"
                             :aria-pressed="selectedInteractionItemId === item.itemId"
                             @click="toggleInteractionItem(item.itemId)"
                           >

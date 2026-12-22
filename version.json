@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 70,
-  "patch": 11,
-  "build": 530,
-  "version": "3.70.11",
-  "updatedAt": "2026-12-22T01:55:55.624Z",
+  "patch": 12,
+  "build": 531,
+  "version": "3.70.12",
+  "updatedAt": "2026-12-22T07:52:36.347Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.70.12",
+      "build": 531,
+      "date": "2026-12-22",
+      "summary": "前端 HIG 第四批：设置页与好友页收口，设计系统文档同步",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.70.11",
       "build": 530,
