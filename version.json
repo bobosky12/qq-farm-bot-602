@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 70,
-  "patch": 22,
-  "build": 551,
-  "version": "3.70.22",
-  "updatedAt": "2026-12-22T09:27:46.949Z",
+  "patch": 23,
+  "build": 552,
+  "version": "3.70.23",
+  "updatedAt": "2026-12-22T09:31:32.783Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.70.23",
+      "build": 552,
+      "date": "2026-12-22",
+      "summary": "前端 HIG 第十三批：外壳与倒计时组件字号收口",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.70.22",
       "build": 551,
