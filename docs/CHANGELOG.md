@@ -15,6 +15,7 @@
 
 | 版本 | 更新序号 | 日期 | 更新内容 | 提交 |
 | --- | --- | --- | --- | --- |
+| v3.70.21 | #550 | 2026-12-22 | 前端 HIG 第十一批：商城与交易组件字号收口 | — |
 | v3.70.20 | #539 | 2026-12-22 | 常规更新 | — |
 | v3.70.19 | #538 | 2026-12-22 | 前端 HIG 第十批：宠物页与总览剩余字号收口 | — |
 | v3.70.18 | #537 | 2026-12-22 | 前端 HIG 第九批：设置/好友/牧场分析收尾 | — |
@@ -401,6 +402,32 @@ flowchart TB
 ```
 
 ## 详细记录
+
+### 2026-12-22 · v3.70.21（#550） · 前端 HIG 第十一批：商城与交易组件字号收口
+
+组件层的第一批。之前只做了 view 层，弹窗和面板里还散着硬编码字号。
+
+- **新增令牌** `--text-subhead`（15px）。Apple 的 Dynamic Type 里本来就有这一档
+  （Body 17 / Callout 16 / Subhead 15 / Footnote 13），之前的令牌表漏了它，
+  导致 14~15px 的文字无处可归。
+- **商城与交易组件**：`MysteryShopPanel`（27 处）、`MallCatalogPanel`（11 处）、
+  `RareShopPanel`（16 处）、`PurchaseDialog`（12 处）、`ShopBuyDialog`（6 处）、
+  `DecorPanel`（6 处）、`PetShopPanel`（7 处）、`CommerceShopBar`（2 处）、
+  `MysteryArrivalBanner`（4 处）全部换到令牌。
+- **低于 HIG 最小号的清掉**：`DecorPanel` 与 `PetShopPanel` 里各有多处 10px、11px，
+  统一提到 `--text-caption`（12px）。
+- **保留**：`MysteryShopPanel` / `MallCatalogPanel` / `RareShopPanel` 各一处 28px，
+  是空态图标尺寸，不是文字。
+- **验证**：`design-system.test.mjs` 与 `mall-mystery.test.mjs` 共 30 项通过；
+  Web 全量 564 项（553 通过、11 个 POSIX-only 跳过、0 失败）；
+  `eslint src tests --max-warnings=0` 零错误零警告；Vite 生产构建成功并同步 `web/dist`。
+
+### 2026-12-22 · v3.70.20（#539） · 设计系统文档：完成度章节更新
+
+- 只改文档：把 `docs/frontend-design-system.md` 的 §10 完成度从"三条"更新为十批的实际情况，
+  写明功能视图字号已收口、剩余五处硬编码都是非文字尺寸、玩法页有意保留，
+  以及"下一步要不要把玩法页纳入统一体系"属于产品判断。
+- 这一版没有代码改动，因此单独记一条，避免版本总览里出现没有详细记录的空行。
 
 ### 2026-12-22 · v3.70.19（#538） · 前端 HIG 第十批：宠物页与总览剩余字号收口
 
