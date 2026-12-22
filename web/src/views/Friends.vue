@@ -1782,7 +1782,7 @@ async function handleBatchAddKnownFriendGids() {
   padding: 1.15rem;
   border-radius: 1rem;
   color: var(--muted-text);
-  font-size: 0.87rem;
+  font-size: var(--text-footnote, 13px);
 }
 
 .focus-tab:hover {
@@ -1802,7 +1802,7 @@ async function handleBatchAddKnownFriendGids() {
 
 .focus-tab strong {
   color: var(--theme-text);
-  font-size: 1.32rem;
+  font-size: var(--text-title, 20px);
   font-variant-numeric: tabular-nums;
   margin-left: auto;
 }
@@ -1814,7 +1814,7 @@ async function handleBatchAddKnownFriendGids() {
   height: 2.5rem;
   border-radius: 0.85rem;
   background: var(--surface-3);
-  font-size: 1.35rem;
+  font-size: var(--text-title, 20px);
 }
 
 .focus-icon.all {
@@ -1861,7 +1861,7 @@ async function handleBatchAddKnownFriendGids() {
   .focus-icon {
     width: 1.8rem;
     height: 1.8rem;
-    font-size: 1.1rem;
+    font-size: var(--text-headline, 17px);
   }
 }
 
@@ -1874,12 +1874,12 @@ async function handleBatchAddKnownFriendGids() {
     padding: 0.68rem 0.12rem;
     flex-direction: column;
     gap: 0.35rem;
-    font-size: 0.76rem;
+    font-size: var(--text-caption, 12px);
   }
 
   .focus-tab strong {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: var(--text-headline, 17px);
   }
 }
 
@@ -1943,7 +1943,7 @@ async function handleBatchAddKnownFriendGids() {
   border-radius: 16px;
   color: var(--ui-subtle);
   background: var(--ui-surface-soft);
-  font-size: 20px;
+  font-size: var(--text-title, 20px);
 }
 
 .friend-avatar img {
@@ -1967,7 +1967,7 @@ async function handleBatchAddKnownFriendGids() {
   min-width: 0;
   overflow: hidden;
   color: var(--ui-ink);
-  font-size: 15px;
+  font-size: var(--text-body, 16px);
   font-weight: var(--fw-650);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1976,7 +1976,7 @@ async function handleBatchAddKnownFriendGids() {
 .friend-gid {
   flex: none;
   color: var(--ui-subtle);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1997,7 +1997,7 @@ async function handleBatchAddKnownFriendGids() {
   border-radius: 999px;
   color: var(--ui-muted);
   background: var(--ui-surface-soft);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   line-height: 1;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -2010,7 +2010,7 @@ async function handleBatchAddKnownFriendGids() {
 }
 
 .f-tag > span {
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
 }
 
 .f-tag--level {
@@ -2083,7 +2083,7 @@ async function handleBatchAddKnownFriendGids() {
 .friend-chevron {
   justify-self: end;
   color: var(--ui-subtle);
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   transition: transform 0.2s ease;
 }
 

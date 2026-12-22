@@ -1378,7 +1378,7 @@ async function handleResetSystemConfig() {
 .settings-navigation-label {
   padding: 3px 12px 10px;
   color: var(--muted-text);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   letter-spacing: 0;
 }
 .settings-categories {
@@ -1396,7 +1396,7 @@ async function handleResetSystemConfig() {
   border-radius: 999px;
   text-align: left;
   color: var(--muted-text);
-  font-size: 13px;
+  font-size: var(--text-footnote, 13px);
   transition:
     background 150ms,
     color 150ms,
@@ -1411,7 +1411,7 @@ async function handleResetSystemConfig() {
   justify-content: center;
   width: 18px;
   height: 18px;
-  font-size: 18px;
+  font-size: var(--text-title, 20px);
 }
 .settings-category-label {
   min-width: 0;
@@ -1483,13 +1483,13 @@ async function handleResetSystemConfig() {
   .settings-category {
     gap: 4px;
     padding: 8px 4px;
-    font-size: 12px;
+    font-size: var(--text-caption, 12px);
   }
   .settings-category-icon {
     flex-basis: 16px;
     width: 16px;
     height: 16px;
-    font-size: 16px;
+    font-size: var(--text-body, 16px);
   }
 }
 </style>
