@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 70,
-  "patch": 13,
-  "build": 532,
-  "version": "3.70.13",
-  "updatedAt": "2026-12-22T07:58:30.300Z",
+  "patch": 15,
+  "build": 533,
+  "version": "3.70.15",
+  "updatedAt": "2026-12-22T08:07:44.965Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.70.15",
+      "build": 533,
+      "date": "2026-12-22",
+      "summary": "前端 HIG 第六批：登录页字号收口到令牌，配置表跟随",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.70.13",
       "build": 532,
