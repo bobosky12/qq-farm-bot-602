@@ -693,7 +693,7 @@ onMounted(load)
   align-items: center;
   padding: 0 6px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: var(--text-caption, 12px);
   font-weight: 500;
   line-height: 18px;
   white-space: nowrap;
@@ -852,11 +852,11 @@ select:focus-visible {
   .food-card > :first-child > :last-child > div > span {
     display: block;
     margin-top: 0.125rem;
-    font-size: 0.625rem;
+    font-size: var(--text-caption, 12px);
   }
 
   .food-card h3 {
-    font-size: 0.75rem;
+    font-size: var(--text-caption, 12px);
   }
 
   .guardian-strip {
