@@ -10,7 +10,8 @@
   --theme-text: #182b42;
   --theme-primary: #1d4ed8;
   --theme-secondary: #1e40af;
-  --theme-gradient: linear-gradient(135deg, #1d4ed8, #1e40af);
+  /* 与 theme.ts 对齐的兜底值：主题强调是实色，不是渐变 */
+  --theme-gradient: #1d4ed8;
   --theme-on-primary: #ffffff;
   --theme-on-gradient: #ffffff;
   --theme-primary-rgb: 29, 78, 216;
@@ -22,7 +23,8 @@
   --surface-border-strong: rgba(30, 48, 70, 0.18);
   --surface-shadow: 0 12px 32px rgba(24, 43, 66, 0.1);
   --surface-shadow-soft: 0 2px 8px rgba(24, 43, 66, 0.045);
-  --muted-text: #5b6b7f;
+  /* 次要文本抬到 7.03:1（白底）/ 6.26:1（浅灰底），小字也稳过 4.5:1 */
+  --muted-text: #4b5a6e;
   --input-bg: var(--surface-1);
   --panel-glow: color-mix(in srgb, var(--theme-primary) 6%, transparent);
 
@@ -183,13 +185,13 @@ body {
 #nprogress .bar {
   height: 3px !important;
   border-radius: 0;
-  background: var(--theme-gradient) !important;
+  /* 进度条用实色，去掉渐变 */
+  background: var(--theme-primary) !important;
 }
 
 #nprogress .peg {
-  box-shadow:
-    0 0 10px var(--theme-primary),
-    0 0 5px var(--theme-primary) !important;
+  /* 去掉发光，这是页面上最后一处霓虹效果 */
+  box-shadow: none !important;
 }
 
 .ui-card,
@@ -268,7 +270,7 @@ body {
 
 .btn-primary {
   border-color: var(--theme-primary);
-  background: var(--theme-gradient);
+  background: var(--theme-primary);
 }
 
 .btn-primary:hover {

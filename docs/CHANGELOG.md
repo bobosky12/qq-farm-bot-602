@@ -15,6 +15,7 @@
 
 | 版本 | 更新序号 | 日期 | 更新内容 | 提交 |
 | --- | --- | --- | --- | --- |
+| v3.70.9 | #528 | 2026-12-22 | 前端按 Apple HIG 收口：去渐变与发光，抬对比度，补排版层级 | — |
 | v3.70.8 | #527 | 2026-12-22 | 补全前端设计系统文档的 Lucian 组件清单 | — |
 | v3.70.7 | #526 | 2026-12-22 | 手机端确认弹窗改成从底部升起的面板 | — |
 | v3.70.6 | #525 | 2026-12-22 | 图鉴与宠物页加载态换成骨架屏 | — |
@@ -390,6 +391,28 @@ flowchart TB
 ```
 
 ## 详细记录
+
+### 2026-12-22 · v3.70.9（#528） · 前端按 Apple HIG 收口：去渐变与发光，抬对比度，补排版层级
+
+这是「保留 Lucian 体系 + 用 HIG 重做」的第一批：只动令牌层与外壳，不动逐字锁定的 evolution 组件。
+
+- **页面底色改实色**：`--app-bg` 从双色主题渐变改成 `var(--theme-bg)` 纯实色，八套主题差异交给
+  `--theme-bg` / `--theme-primary` 本身。`theme.ts` 与 `index.html` 首屏脚本里的 `gradient` 值一并从
+  `linear-gradient(...)` 换成实色，所有引用 `var(--theme-gradient)` 的地方（含被逐字锁定的
+  `DailyEarnings.vue`、`overview/FarmHeader.vue`）自动收敛，冻结文件一个字都不用改。
+  深色四个主题的实色压到 `#2563eb` / `#7e22ce` / `#0f766e` / `#b45309`，白字对比度全部 ≥ 4.5:1。
+- **去掉边缘高光**：`--glass-edge` 从四层 inset 高光改成 `0 0 0 0 transparent`。之所以不写 `none`，
+  是因为 `box-shadow: var(--glass-edge), var(--glass-shadow)` 这种组合里 `none, shadow` 是无效值，
+  会让整条阴影一起失效。阴影本身也从 `0 18px 40px` 收到 `0 8px 24px`。
+- **发光清掉**：`#nprogress .peg` 的 `box-shadow` 去掉，进度条与 `.btn-primary` 改实色。
+- **对比度**：`--muted-text` 从 `#5b6b7f` 提到 `#4b5a6e`（白底 7.03:1，浅灰底 6.26:1）。
+- **排版层级**：`liquid-glass.css` 新增一组字号令牌 —— `--text-large-title` 34px、`--text-title` 20px、
+  `--text-headline` 17px、`--text-body` 16px、`--text-footnote` 13px、`--text-caption` 12px、
+  `--text-hero` 44px（主数据专用，一页最多一个）。页头 `h1` 改用 `--text-large-title`。
+- **外壳**：侧栏导航项 40→44px（HIG 命中区），字号 13→15px、字重 600→500，选中态从"玻璃胶囊 + 内描边"
+  改成浅强调底；顶栏 70→56px 并加一条 1px 分隔线；手机底栏的选中气泡从渐变改成 `var(--theme-primary)` 实色。
+- **验证**：`design-system.test.mjs` 25/25；Web 全量 564 项（553 通过、11 个 POSIX-only 跳过、0 失败）；
+  `eslint src tests --max-warnings=0` 零错误零警告；Vite 生产构建成功并同步 `web/dist`。
 
 ### 2026-12-22 · v3.70.8（#527） · 补全前端设计系统文档的 Lucian 组件清单
 

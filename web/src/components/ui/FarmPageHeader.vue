@@ -51,15 +51,17 @@ defineProps<{
   font-size: 22px;
 }
 .farm-page-header h1 {
-  font-size: 28px;
+  /* 整页唯一的大标题档 */
+  font-size: var(--text-large-title, 34px);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 .farm-page-header p {
-  margin-top: 6px;
-  font-size: 13px;
+  margin-top: 4px;
+  font-size: var(--text-footnote, 13px);
+  line-height: 18px;
   color: var(--muted-text);
   overflow-wrap: anywhere;
 }
@@ -75,7 +77,7 @@ defineProps<{
     gap: 12px;
   }
   .farm-page-header h1 {
-    font-size: 24px;
+    font-size: 28px;
   }
   .farm-page-header-icon {
     width: 40px;
@@ -84,8 +86,8 @@ defineProps<{
     font-size: 20px;
   }
   .farm-page-header p {
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: var(--text-footnote, 13px);
+    line-height: 18px;
   }
 }
 .farm-page-header--scene {
@@ -93,7 +95,7 @@ defineProps<{
   border: 1px solid var(--glass-border);
   border-radius: var(--ui-radius-card);
   background: var(--surface-1);
-  box-shadow: var(--glass-edge), var(--glass-shadow);
+  box-shadow: var(--glass-shadow-soft);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }

@@ -161,10 +161,11 @@ async function logout() {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 70px;
-  padding: 6px 24px;
+  min-height: 56px;
+  padding: 6px 20px;
   flex-shrink: 0;
-  border-bottom: 0;
+  /* 顶栏用一条细分隔线，不再靠背景色或阴影区分 */
+  border-bottom: 1px solid var(--surface-border);
   background: transparent;
   position: relative;
   z-index: 30;
@@ -174,7 +175,7 @@ async function logout() {
   align-items: center;
   gap: 12px;
   min-width: 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted-text);
 }
 .farm-page-icon {

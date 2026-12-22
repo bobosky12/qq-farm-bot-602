@@ -426,10 +426,11 @@ watch(
   left: 2px;
   right: 2px;
   top: 0;
-  height: 40px;
+  height: 44px;
   border-radius: 11px;
-  background: var(--glass-fill-strong);
-  box-shadow: inset 0 0 0 1px var(--surface-border);
+  /* 浅强调底，不再叠内描边与高光 */
+  background: color-mix(in srgb, var(--theme-primary) 11%, transparent);
+  box-shadow: none;
   transform: translateY(var(--py, 0px));
   transition: transform 0.55s cubic-bezier(0.3, 1.45, 0.5, 1);
   pointer-events: none;
@@ -439,18 +440,21 @@ watch(
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 40px;
+  height: 44px;
   margin-bottom: 2px;
   padding: 0 10px 0 13px;
   border: 0;
   border-radius: 11px;
   color: var(--ui-subtle);
-  font-size: 13px;
-  font-weight: 600;
-  transition: color 0.2s;
+  font-size: 15px;
+  font-weight: 500;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
 }
 .farm-nav-item:hover {
   color: var(--theme-text);
+  background: color-mix(in srgb, var(--theme-text) 5%, transparent);
 }
 .farm-nav-icon {
   display: inline-grid;
@@ -468,6 +472,8 @@ watch(
 }
 .farm-nav-item.is-active {
   color: var(--theme-text);
+  /* 底色由 .farm-nav-pill 统一画，这里只加字重，避免双重叠色 */
+  font-weight: 600;
 }
 .farm-nav-item.is-active .farm-nav-icon {
   color: var(--theme-primary);

@@ -1,10 +1,10 @@
-/* 液态玻璃设计层（方向 D）
+/* 液态玻璃设计层（方向 D → HIG 收口）
  *
  * 在 evolution 令牌之上重定义形状、材质与控件外观：
- *   - 卡片与浮层改成实色表面（不做背景模糊，保留边缘高光与轻阴影），圆角放大到 28px；
+ *   - 卡片与浮层改成实色表面（不做背景模糊），圆角放大到 28px；
  *   - 墨线描边、可按压阴影、纸面材质全部停用（令牌归零，页面里引用它们的规则自动变平）；
  *   - 按钮、页签、分段控件统一成胶囊；
- *   - 保留八套主题：表面的底色与高光跟着主题走，页面底色只带一点主题色。
+ *   - 保留八套主题，但高光、渐变与发光一律去掉：层级只靠字号、字重与对比度。
  *
  * 必须在 game-design.css 之后导入：同名规则靠顺序覆盖。
  */
@@ -36,14 +36,12 @@
   --glass-fill: #ffffff;
   --glass-fill-strong: #ffffff;
   --glass-border: var(--surface-border);
-  --glass-edge:
-    inset 0 1px 0 color-mix(in srgb, #ffffff 95%, transparent),
-    inset 0 -1px 0 color-mix(in srgb, #ffffff 40%, transparent),
-    inset 1px 0 0 color-mix(in srgb, #ffffff 60%, transparent),
-    inset -1px 0 0 color-mix(in srgb, #ffffff 30%, transparent);
+  /* 边缘高光停用：保留一个全透明阴影占位，这样 `var(--glass-edge), var(--glass-shadow)`
+     组合写法仍然合法（`none, shadow` 是无效值，会让整条阴影失效）。 */
+  --glass-edge: 0 0 0 0 transparent;
   --glass-blur: none;
-  --glass-shadow: 0 18px 40px rgba(31, 45, 90, 0.12), 0 2px 6px rgba(31, 45, 90, 0.06);
-  --glass-shadow-soft: 0 6px 16px rgba(31, 45, 90, 0.08);
+  --glass-shadow: 0 8px 24px rgba(31, 45, 90, 0.07);
+  --glass-shadow-soft: 0 2px 8px rgba(31, 45, 90, 0.05);
 
   /* 表面：整体换成实色底 */
   --surface-1: var(--glass-fill);
@@ -68,13 +66,20 @@
   --tone-orange: color-mix(in srgb, var(--tint-orange) 12%, var(--glass-fill));
   --tone-pink: color-mix(in srgb, var(--tint-pink) 12%, var(--glass-fill));
 
-  /* 页面底色：只带一点主题色的浅色渐变，玻璃才有东西可透 */
-  --app-bg: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--theme-primary) 9%, #ffffff) 0%,
-    #ffffff 46%,
-    color-mix(in srgb, var(--theme-secondary) 8%, #ffffff) 100%
-  );
+  /* 页面底色：跟着主题走，但改成纯实色，不再用双色渐变铺底。
+     八套主题的差异靠 --theme-bg 本身，而不是渐变角度。 */
+  --app-bg: var(--theme-bg);
+
+  /* 排版层级：Apple Dynamic Type 默认档，只留三级（标题 / 正文 / 说明） */
+  --text-large-title: 2.125rem; /* 34px，整页只有一个 */
+  --text-title: 1.25rem; /* 20px，卡片标题 */
+  --text-headline: 1.0625rem; /* 17px 半粗，区块标题 */
+  --text-body: 1rem; /* 16px 正文 */
+  --text-footnote: 0.8125rem; /* 13px 说明与元信息 */
+  --text-caption: 0.75rem; /* 12px 最小，不再往下 */
+  --text-hero: 2.75rem; /* 44px，主数据专用，一页最多一个 */
+  --leading-tight: 1.15;
+  --leading-body: 1.45;
 
   /* 标题字体回到系统无衬线，不再用手写感衬线体 */
   --font-display: inherit;
@@ -97,13 +102,10 @@
   --glass-border: var(--surface-border);
   --surface-3: color-mix(in srgb, #ffffff 6%, #0b0d14);
   --input-bg: var(--glass-fill-strong);
-  --glass-edge:
-    inset 0 1px 0 color-mix(in srgb, #ffffff 28%, transparent),
-    inset 0 -1px 0 color-mix(in srgb, #ffffff 8%, transparent),
-    inset 1px 0 0 color-mix(in srgb, #ffffff 16%, transparent),
-    inset -1px 0 0 color-mix(in srgb, #ffffff 6%, transparent);
-  --glass-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  --glass-shadow-soft: 0 6px 16px rgba(0, 0, 0, 0.3);
+  /* 深色同样去掉边缘高光，只留一层低强度阴影 */
+  --glass-edge: 0 0 0 0 transparent;
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --glass-shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.22);
   --surface-border: rgba(255, 255, 255, 0.12);
   --surface-border-strong: rgba(255, 255, 255, 0.2);
   --chrome-bg: color-mix(in srgb, #ffffff 6%, #0b0d14);
@@ -111,12 +113,8 @@
   --tone-green: color-mix(in srgb, var(--tint-green) 20%, var(--glass-fill));
   --tone-orange: color-mix(in srgb, var(--tint-orange) 20%, var(--glass-fill));
   --tone-pink: color-mix(in srgb, var(--tint-pink) 20%, var(--glass-fill));
-  --app-bg: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--theme-primary) 14%, #0b0d14) 0%,
-    #0b0d14 50%,
-    color-mix(in srgb, var(--theme-secondary) 12%, #0b0d14) 100%
-  );
+  /* 深色页面底色同样纯实色，仍随主题 */
+  --app-bg: var(--theme-bg);
 }
 
 /* ---------- 卡片与浮层：玻璃 ---------- */

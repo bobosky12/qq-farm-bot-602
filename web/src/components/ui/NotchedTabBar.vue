@@ -132,8 +132,9 @@ onBeforeUnmount(() => observer?.disconnect())
   height: 62px;
   margin-left: -31px;
   border-radius: 50%;
-  background: var(--theme-gradient);
-  box-shadow: 0 14px 26px -12px color-mix(in srgb, var(--theme-primary) 70%, transparent);
+  /* 实色强调，不再用渐变和彩色投影 */
+  background: var(--theme-primary);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.35);
   transition:
     left 0.5s cubic-bezier(0.34, 1.45, 0.64, 1),
     box-shadow 0.3s;
