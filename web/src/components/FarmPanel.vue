@@ -650,8 +650,15 @@ useResizeObserver(gridEl, ([entry]) => {
 const GRID_GAP = 12
 const CARD_MIN = 128
 const CARD_MAX = 230
-const COMPACT_CARD_MIN = 96
-const COMPACT_CARD_MAX = 168
+/**
+ * 紧凑视图的卡片下限从 96 提到 112。
+ *
+ * 原来 96px 宽时，「#24」「意」这类两位编号 + 土地区域名只能排到 9px 才不溢出，
+ * 而 9px 低于 HIG 的 11px 最小号。提到 112 之后，同样的两列内容在 11px 下仍能排下，
+ * 并且因为卡片更高一点的容纳能力，「一屏多放列」的效果仍然优于默认视图（128/230）。
+ */
+const COMPACT_CARD_MIN = 112
+const COMPACT_CARD_MAX = 172
 const gridColumns = computed(() => {
   const width = gridWidth.value
   const count = (lands.value || []).length

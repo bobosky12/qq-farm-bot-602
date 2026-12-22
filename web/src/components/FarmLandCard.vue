@@ -761,19 +761,21 @@ const ariaLabel = computed(() => {
   border-radius: 10px;
 }
 .plot--compact .plot__top {
-  height: 16px;
+  /* 顶栏要容得下 11px 的编号与土地区域名，原来 16px 会把行高压到放不下 */
+  height: 19px;
   gap: 3px;
 }
 .plot--compact .plot__no {
-  font-size: 9px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
 }
 .plot--compact .plot__soil {
   padding: 0 4px;
-  font-size: 9px;
-  line-height: 13px;
+  font-size: 11px;
+  line-height: 15px;
 }
 .plot--compact .plot__joint {
-  font-size: 9px;
+  font-size: 11px;
 }
 .plot--compact .plot__check {
   width: 16px;
@@ -808,18 +810,18 @@ const ariaLabel = computed(() => {
 .plot--compact .plot__countdown-mutant,
 .plot--compact .plot__countdown-mutant img,
 .plot--compact .plot__countdown-mutant > span {
-  width: 9px;
-  height: 9px;
-  font-size: 9px;
+  width: 11px;
+  height: 11px;
+  font-size: 11px;
 }
 .plot--compact .plot__phase {
   margin-left: 2px;
-  font-size: 9px;
+  font-size: 11px;
 }
 .plot--compact .plot__state {
   padding: 0 5px;
-  font-size: 9px;
-  line-height: 14px;
+  font-size: 11px;
+  line-height: 16px;
 }
 .plot--compact .plot__bar {
   height: 3px;
@@ -832,26 +834,26 @@ const ariaLabel = computed(() => {
 }
 .plot--compact .plot__need,
 .plot--compact .plot__trait {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 .plot--compact .plot__need > span,
 .plot--compact .plot__trait > span {
-  width: 9px;
-  height: 9px;
+  width: 11px;
+  height: 11px;
 }
 .plot--compact .plot__trait img {
-  width: 9px;
-  height: 9px;
+  width: 11px;
+  height: 11px;
 }
 .plot--compact .plot__more {
-  height: 14px;
+  height: 16px;
   padding: 0 4px;
-  font-size: 9px;
-  line-height: 14px;
+  font-size: 11px;
+  line-height: 16px;
 }
 .plot--compact .plot__season {
   margin-left: 2px;
-  font-size: 9px;
+  font-size: 11px;
 }
 </style>

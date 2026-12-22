@@ -581,17 +581,18 @@ onUnmounted(() => {
 
 /* 窄屏：地块小、气泡容易叠在一起，收起「纯阶段名」与空地标签，
    但成熟倒计时必须保留（否则看不到还要等多久），只缩小字号。 */
-/* 注：下面气泡里的 6~9px 是盘面贴图上的标注，不是正文。
-   把地块塞进一屏就必须这个尺寸，抬到 11px 会让气泡互相压住。 */
+/* 注：气泡原来降到 6~9px，低于 HIG 的 11px 最小号，实际读不出来。
+   现在统一 11px，靠隐藏更多低优先级标签（纯阶段名 / 空地 / 需求 / 变异）来换空间，
+   而不是把字压到看不清。 */
 @container (max-width: 560px) {
   .scene-plot__bubble {
     padding: 0 5px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .scene-plot__bubble.is-countdown {
     padding: 0 4px;
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .scene-plot__bubble.is-growing:not(.is-countdown),
@@ -599,16 +600,16 @@ onUnmounted(() => {
     display: none;
   }
 
+  /* 11px 之后气泡更宽，窄屏优先保证倒计时与状态能读，
+     需求 / 变异图标让位——它们的含义在详情弹窗里仍然完整。 */
   .scene-plot__need {
-    width: 8px;
-    height: 8px;
-    font-size: 6px;
+    display: none;
   }
 
   .scene-plot__mutant {
-    width: 9px;
-    height: 9px;
-    font-size: 7px;
+    width: 13px;
+    height: 13px;
+    font-size: 11px;
   }
 }
 
