@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 70,
-  "patch": 28,
-  "build": 557,
-  "version": "3.70.28",
-  "updatedAt": "2026-12-22T10:31:38.897Z",
+  "patch": 29,
+  "build": 558,
+  "version": "3.70.29",
+  "updatedAt": "2026-12-22T17:14:29.561Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.70.29",
+      "build": 558,
+      "date": "2026-12-23",
+      "summary": "前端 HIG 第十七批：奶茶工作台死 CSS 的字号与溢出兜底",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.70.28",
       "build": 557,
