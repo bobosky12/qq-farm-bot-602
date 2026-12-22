@@ -15,6 +15,7 @@
 
 | 版本 | 更新序号 | 日期 | 更新内容 | 提交 |
 | --- | --- | --- | --- | --- |
+| v3.70.26 | #555 | 2026-12-22 | 前端 HIG 第十五批：清掉深色模式下会失效的硬编码色 | — |
 | v3.70.25 | #553 | 2026-12-22 | 前端 HIG 第十四批：收尾剩余文字项，明确不做的部分 | — |
 | v3.70.23 | #552 | 2026-12-22 | 前端 HIG 第十三批：外壳与倒计时组件字号收口 | — |
 | v3.70.22 | #551 | 2026-12-22 | 前端 HIG 第十二批：组件层大规模字号收口 | — |
@@ -405,6 +406,26 @@ flowchart TB
 ```
 
 ## 详细记录
+
+### 2026-12-22 · v3.70.26（#555） · 前端 HIG 第十五批：清掉深色模式下会失效的硬编码色
+
+这轮不改字号，改颜色。凡是**没有深浅两套值**的硬编码 hex，都会在暗色主题下失效。
+
+- **`DecorPanel`「已装备」标记**：`#e8801a` 硬编码橙 + `rgba(232,128,26,0.08)` 底，
+  暗色下对比度掉到看不清。改用 `--ui-warning` 与 `color-mix(in srgb, var(--ui-warning) 8%, transparent)`。
+- **`BagPanel` 缩略图兜底文字**：`#9ca3af` 在暗色卡片上几乎不可见，改用 `--muted-text`。
+- **`RanchOverview` 礼包链接就绪态**：`#b33750` / `#ffe3e8` 是固定浅底红字，
+  暗色下白得刺眼。改用 `--ui-danger` / `--ui-danger-soft`。
+- **`PersonalResourceStrip` 错误文字**：`#b45309` 换 `--ui-warning`。
+- **`AccountModal` 错误块**：行内 `style` 里的 `rgba(239,68,68,0.1)` + `#ef4444` 换
+  `var(--ui-danger-soft)` + `var(--ui-danger)`。
+- **`RanchCubPriority`**：12px 字号归到 `--text-caption`。
+- **`FarmScene` 提示行**：12px 归到 `--text-caption`；盘面气泡的 6~9px 加注释说明为何保留。
+- **保留**：`LandCard` / `FarmScene` / `FarmLandCard` 里的土地区域配色（`#257458` 等几十处）、
+  按钮上的 `color: #fff`、`RanchBookPanel` 的品质色阶——分别属于土地类型语义色、
+  彩色底上的白字、稀有度色阶，都是"一色一义"且自带深色版本。
+- **验证**：`design-system.test.mjs` 25/25；Web 全量 564 项（553 通过、11 个 POSIX-only 跳过、0 失败）；
+  `eslint src tests --max-warnings=0` 零错误零警告；Vite 生产构建成功并同步 `web/dist`。
 
 ### 2026-12-22 · v3.70.25（#553） · 前端 HIG 第十四批：收尾剩余文字项，明确不做的部分
 

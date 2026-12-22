@@ -264,8 +264,9 @@ onMounted(load)
     background 0.15s;
 }
 .decor-item--equipped {
-  border-color: #e8801a;
-  background: rgba(232, 128, 26, 0.08);
+  /* 「已装备」是一种状态，走 warning 令牌，深浅模式都自动适配 */
+  border-color: var(--ui-warning);
+  background: color-mix(in srgb, var(--ui-warning) 8%, transparent);
 }
 .decor-item--owned {
   border-color: var(--theme-primary);
@@ -299,7 +300,7 @@ onMounted(load)
   min-height: 18px;
 }
 .decor-item__tag .equipped {
-  color: #e8801a;
+  color: var(--ui-warning);
   font-weight: 600;
 }
 .decor-item__tag .equip-btn {

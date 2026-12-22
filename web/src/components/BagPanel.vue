@@ -1245,7 +1245,8 @@ watch(selectedCategory, () => {
   content: attr(data-fallback);
   font-size: 1.5rem;
   font-weight: var(--fw-700);
-  color: #9ca3af;
+  /* 硬编码灰在深色主题下会看不见，改用令牌 */
+  color: var(--muted-text);
   text-transform: uppercase;
 }
 

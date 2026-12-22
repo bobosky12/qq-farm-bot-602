@@ -575,12 +575,14 @@ onUnmounted(() => {
   max-width: 1200px;
   margin: 8px auto 0;
   color: var(--ui-muted);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   text-align: center;
 }
 
 /* 窄屏：地块小、气泡容易叠在一起，收起「纯阶段名」与空地标签，
    但成熟倒计时必须保留（否则看不到还要等多久），只缩小字号。 */
+/* 注：下面气泡里的 6~9px 是盘面贴图上的标注，不是正文。
+   把地块塞进一屏就必须这个尺寸，抬到 11px 会让气泡互相压住。 */
 @container (max-width: 560px) {
   .scene-plot__bubble {
     padding: 0 5px;

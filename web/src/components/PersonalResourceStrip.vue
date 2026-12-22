@@ -404,7 +404,7 @@ onUnmounted(() => {
 }
 .resource-strip__error {
   overflow: hidden;
-  color: #b45309;
+  color: var(--ui-warning);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
