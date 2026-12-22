@@ -1255,7 +1255,7 @@ onUnmounted(() => {
   border-radius: 8px;
   color: var(--ui-muted);
   background: transparent;
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   font-weight: var(--fw-600);
   line-height: 1;
   white-space: nowrap;
@@ -1330,7 +1330,7 @@ onUnmounted(() => {
   padding: 7px 6px;
   border-radius: 9px;
   color: var(--ui-muted);
-  font-size: 13px;
+  font-size: var(--text-footnote, 13px);
   line-height: 18px;
   white-space: nowrap;
 }
@@ -1353,7 +1353,7 @@ onUnmounted(() => {
   max-width: 420px;
   gap: 8px;
   color: var(--ui-muted);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   line-height: 1.6;
 }
 
@@ -1372,7 +1372,7 @@ onUnmounted(() => {
 
 .farm-item-hint {
   color: var(--ui-muted);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   line-height: 1.5;
 }
 
@@ -1397,7 +1397,7 @@ onUnmounted(() => {
   justify-content: space-between;
   gap: 12px;
   color: var(--ui-muted);
-  font-size: 13px;
+  font-size: var(--text-footnote, 13px);
   white-space: nowrap;
 }
 
@@ -1408,7 +1408,7 @@ onUnmounted(() => {
 }
 
 .farm-selectbar__coverage {
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
 }
 
 .farm-selectbar__links {
@@ -1419,7 +1419,7 @@ onUnmounted(() => {
 
 .farm-selectbar__links button {
   color: var(--ui-primary);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
 }
 
 .farm-mode-switch button:disabled,
@@ -1439,7 +1439,7 @@ onUnmounted(() => {
   margin-left: 10px;
   padding-left: 10px;
   border-left: 1px solid rgba(255, 255, 255, 0.35);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1489,7 +1489,7 @@ onUnmounted(() => {
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  font-size: 13px;
+  font-size: var(--text-footnote, 13px);
 }
 
 .farm-summary__states {
@@ -1544,7 +1544,7 @@ onUnmounted(() => {
 
 .ripen-progress {
   margin: 6px 0 0;
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   opacity: 0.7;
 }
 
@@ -1576,7 +1576,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 4px;
   color: var(--ui-muted);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   white-space: nowrap;
 }
 
@@ -1594,7 +1594,7 @@ onUnmounted(() => {
 
   .farm-heading h3 {
     flex: none;
-    font-size: 16px;
+    font-size: var(--text-body, 16px);
     white-space: nowrap;
   }
 
@@ -1646,7 +1646,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 8px;
   margin-top: 12px;
-  font-size: 13px;
+  font-size: var(--text-footnote, 13px);
   line-height: 1.5;
   color: var(--n-text-color-3);
   cursor: pointer;

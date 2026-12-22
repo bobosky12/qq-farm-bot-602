@@ -83,7 +83,7 @@ defineProps<{
     width: 40px;
     height: 40px;
     border-radius: 13px;
-    font-size: 20px;
+    font-size: var(--text-title, 20px);
   }
   .farm-page-header p {
     font-size: var(--text-footnote, 13px);

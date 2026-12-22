@@ -401,7 +401,7 @@ const ariaLabel = computed(() => {
 }
 .plot__no {
   color: var(--ui-subtle);
-  font-size: 10px;
+  font-size: var(--text-caption, 12px);
   font-variant-numeric: tabular-nums;
 }
 .plot__soil {
@@ -409,7 +409,7 @@ const ariaLabel = computed(() => {
   border-radius: 999px;
   color: var(--soil-ink);
   background: var(--soil-chip);
-  font-size: 10px;
+  font-size: var(--text-caption, 12px);
   font-weight: var(--fw-700);
   line-height: 16px;
   white-space: nowrap;
@@ -420,7 +420,7 @@ const ariaLabel = computed(() => {
   gap: 2px;
   margin-left: auto;
   color: var(--soil-ink);
-  font-size: 10px;
+  font-size: var(--text-caption, 12px);
   font-weight: var(--fw-700);
   font-variant-numeric: tabular-nums;
 }
@@ -439,7 +439,7 @@ const ariaLabel = computed(() => {
   background: var(--ui-surface-strong);
 
   background: color-mix(in srgb, var(--ui-surface-strong) 65%, transparent);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
 }
 .plot--selected .plot__check {
   border-color: var(--ui-primary-fill);
@@ -484,7 +484,7 @@ const ariaLabel = computed(() => {
   width: 100%;
   margin-top: 4px;
   overflow: hidden;
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   font-weight: var(--fw-650);
   line-height: 16px;
   text-align: center;
@@ -504,7 +504,7 @@ const ariaLabel = computed(() => {
   align-items: center;
   gap: 3px;
   color: var(--ui-warning);
-  font-size: 11px;
+  font-size: var(--text-caption, 12px);
   font-weight: var(--fw-700);
   font-variant-numeric: tabular-nums;
 }
@@ -516,7 +516,7 @@ const ariaLabel = computed(() => {
   align-items: center;
   justify-content: center;
   color: #c08a12;
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   line-height: 0;
   cursor: help;
 }
@@ -533,7 +533,7 @@ const ariaLabel = computed(() => {
   max-width: 40%;
   margin-left: 4px;
   color: var(--ui-subtle);
-  font-size: 10px;
+  font-size: var(--text-caption, 12px);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -545,7 +545,7 @@ const ariaLabel = computed(() => {
   overflow: hidden;
   padding: 0 7px;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: var(--text-caption, 12px);
   font-weight: var(--fw-700);
   line-height: 18px;
   white-space: nowrap;
@@ -607,7 +607,7 @@ const ariaLabel = computed(() => {
   flex: none;
   place-items: center;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: var(--text-caption, 12px);
   cursor: help;
 }
 /* 图标块级、固定尺寸，去掉行内元素的行高与基线留白，圆内上下居中 */
@@ -681,7 +681,7 @@ const ariaLabel = computed(() => {
   background: var(--ui-surface-soft);
 
   background: color-mix(in srgb, var(--ui-ink) 8%, transparent);
-  font-size: 10px;
+  font-size: var(--text-caption, 12px);
   font-weight: var(--fw-700);
   line-height: 18px;
   cursor: help;
@@ -690,7 +690,7 @@ const ariaLabel = computed(() => {
 .plot__season {
   margin-left: 4px;
   color: var(--ui-subtle);
-  font-size: 10px;
+  font-size: var(--text-caption, 12px);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -778,7 +778,7 @@ const ariaLabel = computed(() => {
 .plot--compact .plot__check {
   width: 16px;
   height: 16px;
-  font-size: 10px;
+  font-size: var(--text-caption, 12px);
 }
 .plot--compact .plot__crop {
   width: 30px;
@@ -790,11 +790,11 @@ const ariaLabel = computed(() => {
   max-height: 92%;
 }
 .plot--compact .plot__placeholder {
-  font-size: 17px;
+  font-size: var(--text-headline, 17px);
 }
 .plot--compact .plot__name {
   margin-top: 2px;
-  font-size: 11px;
+  font-size: var(--text-caption, 12px);
   line-height: 14px;
 }
 .plot--compact .plot__time {
@@ -803,7 +803,7 @@ const ariaLabel = computed(() => {
 }
 .plot--compact .plot__countdown {
   gap: 2px;
-  font-size: 10px;
+  font-size: var(--text-caption, 12px);
 }
 .plot--compact .plot__countdown-mutant,
 .plot--compact .plot__countdown-mutant img,

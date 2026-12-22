@@ -15,6 +15,7 @@
 
 | 版本 | 更新序号 | 日期 | 更新内容 | 提交 |
 | --- | --- | --- | --- | --- |
+| v3.70.22 | #551 | 2026-12-22 | 前端 HIG 第十二批：组件层大规模字号收口 | — |
 | v3.70.21 | #550 | 2026-12-22 | 前端 HIG 第十一批：商城与交易组件字号收口 | — |
 | v3.70.20 | #539 | 2026-12-22 | 常规更新 | — |
 | v3.70.19 | #538 | 2026-12-22 | 前端 HIG 第十批：宠物页与总览剩余字号收口 | — |
@@ -402,6 +403,35 @@ flowchart TB
 ```
 
 ## 详细记录
+
+### 2026-12-22 · v3.70.22（#551） · 前端 HIG 第十二批：组件层大规模字号收口
+
+这批量最大，覆盖约 45 个组件、约 130 处硬编码字号。
+
+- **基础控件**：`BaseCheckbox` / `BaseInput` / `BaseRadio` / `BaseSelect` / `CopyButton` /
+  `DatePicker` / `EmptyFilterHints` / `EmptyState` / `FarmPageHeader` / `HoldToConfirm` /
+  `HourInput` / `NotchedTabBar` / `OverflowTooltip` / `ProgressActionButton` / `QuantityStepper` /
+  `RangeSlider` / `RetryState` / `SceneSwitch` / `SlideToConfirm` / `SortSegmented` / `PageTabs` /
+  `DangerConfirmDialog` 全部换到令牌。
+- **外壳组件**：`Sidebar` / `TopAccountMenu` / `ToastContainer` / `ThemeToggle` / `ThemePalette`。
+- **数据与盘面**：`CheckCountdowns` / `PersonalResourceStrip` / `PanelStatusBanner` /
+  `CareerHarvestSteal` / `CollectionsPanel` / `CollectionRulesPopover` / `MutationCatalogPanel` /
+  `LandCard` / `LandCropBubble` / `LandDetailModal` / `BagPanel` / `CloseFriendPanel` /
+  `FarmLandCard` / `FarmPanel` / `IllustratedPanel` / `RunLogPanel`。
+- **图鉴与牧场**：`BookOverview` / `BookSection` / `BookTile` / `BookToolbar` /
+  `IllustratedAutomationSwitches` / `RanchAmountDialog` / `RanchAnimalCard` / `RanchAnimalsPanel` /
+  `RanchBagPanel` / `RanchBookPanel` / `RanchDecorPanel` / `RanchFacilitiesPanel` /
+  `RanchFriendsPanel` / `RanchGate` / `RanchLabPanel` / `RanchMallPanel` / `RanchQuoteModal`。
+- **设置**：`AccountFeatureSettings` / `AutomationSettingsForm` / `GameResourceSyncPanel` /
+  `PushChannelsManager` / `QQBotPushSettings`。
+- **`--text-subhead`（15px）承担 14~15px 这一档**，填补了之前 13 与 16 之间的空档。
+- **没动的**：`overview/FarmHeader`、`overview/RequestProfile`、`overview/ResourceBalances`、
+  `ranch/RanchPanel`、`ranch/RanchAutomationSettings` 五个文件被两组"与 evolution 逐字一致"的
+  测试钉住，动一个字符就红。这批试改后已回退，它们的视觉只能走令牌层。
+  另外 `FarmScene` / `LandCard` 的 6~9px 是盘面贴图上的标注，属于插画图层。
+- **测试同步**：`overview-alignment.test.mjs` 的 15px/12px 断言放宽成「字面量或令牌」。
+- **验证**：`design-system.test.mjs` 25/25；Web 全量 564 项（553 通过、11 个 POSIX-only 跳过、0 失败）；
+  `eslint src tests --max-warnings=0` 零错误零警告；Vite 生产构建成功并同步 `web/dist`。
 
 ### 2026-12-22 · v3.70.21（#550） · 前端 HIG 第十一批：商城与交易组件字号收口
 

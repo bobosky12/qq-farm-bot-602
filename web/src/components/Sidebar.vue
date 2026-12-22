@@ -387,7 +387,7 @@ watch(
 }
 .farm-brand-title {
   color: var(--theme-text);
-  font-size: 15px;
+  font-size: var(--text-subhead, 15px);
   font-weight: 750;
   letter-spacing: 0;
   line-height: 1.4;
@@ -446,7 +446,7 @@ watch(
   border: 0;
   border-radius: 11px;
   color: var(--ui-subtle);
-  font-size: 15px;
+  font-size: var(--text-subhead, 15px);
   font-weight: 500;
   transition:
     color 0.2s,
@@ -462,7 +462,7 @@ watch(
   width: 18px;
   height: 18px;
   flex: none;
-  font-size: 18px;
+  font-size: var(--text-title, 20px);
   transition:
     color 0.2s,
     transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1);
