@@ -1,12 +1,20 @@
 {
   "major": 3,
   "minor": 70,
-  "patch": 12,
-  "build": 531,
-  "version": "3.70.12",
-  "updatedAt": "2026-12-22T07:52:36.347Z",
+  "patch": 13,
+  "build": 532,
+  "version": "3.70.13",
+  "updatedAt": "2026-12-22T07:58:30.300Z",
   "lastCommit": "—",
   "history": [
+    {
+      "version": "3.70.13",
+      "build": 532,
+      "date": "2026-12-22",
+      "summary": "前端 HIG 第五批：宠物页标题层级落到令牌",
+      "commit": "—",
+      "type": "patch"
+    },
     {
       "version": "3.70.12",
       "build": 531,
